@@ -1,3 +1,9 @@
+
+> **Nawigacja po repozytorium:**
+> - Gałąź `mp2` — ukończony projekt MP2 (WordPress: motywy `mf-child` i `ziarno-i-kawa`).
+> - Gałąź `main` — kontynuacja prac: projekt MP3 (PrestaShop, L06–L07).
+
+
 ## Karta Projektu MP2 - Ziarno&Kawa
 
 ## MP2 — Podsumowanie własnych motywów (mf-child i ziarno-i-kawa L04–L05)
