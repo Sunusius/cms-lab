@@ -1,3 +1,23 @@
+# Sklep PrestaShop 9 – Ziarno i Kawa
+
+Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespaces.
+
+## Dane dostępowe:
+- **Panel admin:** /admin857moskbgtrzive5jet/
+- **Login:** demo@ziarnoikawa.pl
+- **Hasło:** kawa1234
+- **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
+
+## L06 G1
+## Zakres konfiguracji
+- Lokalizacja i waluta: Język polski, waluta PLN.
+- Podatki VAT: Reguły podatkowe 23%, 8% oraz 5% zweryfikowane w koszyku.
+- *Katalog produktów:*
+  - Produkty proste (*Kawa mielona Espresso Tradizionale*, *Zestaw filtrów papierowych V60*, *Poradnik domowego baristy*).
+  - Produkty z kombinacjami: *Kawa ziarnista Brazylia Santos 100% Arabica* (atrybut **Gramatura**: `250g`, `500g`, `1000g`) oraz *Kubek termiczny stalowy Barista* (atrybut **Kolor**: `Czarny`, `Biały`, `Srebrny`).
+## Użycie AI
+- Generowanie nazw produktów, zdjęć, indeksów i cen.
+
 
 > **Nawigacja po repozytorium:**
 > - Gałąź `mp2` — ukończony projekt MP2 (WordPress: motywy `mf-child` i `ziarno-i-kawa`).
