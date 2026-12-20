@@ -8,7 +8,7 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
-## L06 G1
+## L06 G2 G3
 ## Zakres konfiguracji
 - Lokalizacja i waluta: Język polski, waluta PLN.
 - Podatki VAT: Reguły podatkowe 23%, 8% oraz 5% zweryfikowane w koszyku.
