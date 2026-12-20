@@ -8,6 +8,22 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+## L06 G4
+- dodano strefę wysyłki z  dwiema metodami kurier oraz odbiór osobisty.
+- włączono płatności
+
+## Test w koszyku - zrzuty ekranu
+
+### Dostawa i próg darmowej wysyłki (powyżej 150 zł)
+![Metody dostawy w koszyku](screenshoots%20mp3/PShop%20koszyk%201.png)
+
+### Potwierdzenie zamówienia testowego
+![Potwierdzenie zamówienia](screenshoots%20mp3/Pshop%20koszyk%202.png)
+
+### Dane do przelewu testowego
+![Płatność przelewem testowym](screenshoots%20mp3/Pshop%20koszyk%203.png)
+
+
 ## L06 G1
 ## Zakres konfiguracji
 - Lokalizacja i waluta: Język polski, waluta PLN.
