@@ -958,7 +958,7 @@ CREATE TABLE `ps_address` (
   KEY `id_manufacturer` (`id_manufacturer`),
   KEY `id_supplier` (`id_supplier`),
   KEY `id_warehouse` (`id_warehouse`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -974,7 +974,8 @@ INSERT INTO `ps_address` VALUES
 (3,21,35,0,0,1,0,'supplier','Fashion','supplier','supplier','767 Fifth Ave.','','10153','New York','','(212) 336-1440','','','','2026-12-06 12:45:47','2026-12-06 12:45:47',1,0),
 (4,21,35,0,1,0,0,'manufacturer','Fashion','manufacturer','manufacturer','767 Fifth Ave.','','10154','New York','','(212) 336-1666','','','','2026-12-06 12:45:47','2026-12-06 12:45:47',1,0),
 (5,21,12,2,0,0,0,'My address','My Company','DOE','John','16, Main street','2nd floor','33133','Miami','','0102030405','','','','2026-12-06 12:45:47','2026-12-06 12:45:47',1,0),
-(6,8,0,0,0,2,0,'accessories_supplier','Accessories and Co','accessories','accessories','42 Avenue Maréchal Soult','','64990','Bayonne','','0102030405','','','','2026-12-06 12:45:47','2026-12-06 12:45:47',1,0);
+(6,8,0,0,0,2,0,'accessories_supplier','Accessories and Co','accessories','accessories','42 Avenue Maréchal Soult','','64990','Bayonne','','0102030405','','','','2026-12-06 12:45:47','2026-12-06 12:45:47',1,0),
+(7,14,0,3,0,0,0,'Mój adres','','Kowalski','Janusz','ul. Testowa 12','','62-256','Warszawa','','','','','','2026-12-20 09:33:35','2026-12-20 09:33:35',1,0);
 /*!40000 ALTER TABLE `ps_address` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -1015,7 +1016,7 @@ INSERT INTO `ps_address_format` VALUES
 (11,'firstname lastname\ncompany\nvat_number\naddress1\naddress2\npostcode city\nState:name\nCountry:name\nphone'),
 (12,'firstname lastname\ncompany\nvat_number\naddress1\naddress2\npostcode city\nCountry:name\nphone'),
 (13,'firstname lastname\ncompany\nvat_number\naddress1\naddress2\npostcode city\nCountry:name\nphone'),
-(14,'firstname lastname\ncompany\nvat_number\naddress1\naddress2\npostcode city\nCountry:name\nphone'),
+(14,'firstname lastname\r\ncompany\r\nvat_number\r\naddress1\r\naddress2\r\npostcode city\r\nCountry:name\r\nphone'),
 (15,'firstname lastname\ncompany\nvat_number\naddress1\naddress2\npostcode city\nCountry:name\nphone'),
 (16,'firstname lastname\ncompany\nvat_number\naddress1\naddress2\npostcode city\nCountry:name\nphone'),
 (17,'firstname lastname\ncompany\nvat_number\naddress1\naddress2\ncity\npostcode\nCountry:name\nphone'),
@@ -1265,7 +1266,7 @@ CREATE TABLE `ps_admin_filter` (
   `filter_id` varchar(191) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `admin_filter_search_id_idx` (`employee`,`shop`,`controller`,`action`,`filter_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1282,7 +1283,9 @@ INSERT INTO `ps_admin_filter` VALUES
 (4,1,1,'','','{\"limit\":50,\"orderBy\":\"position\",\"sortOrder\":\"asc\",\"filters\":[]}','attribute_group'),
 (5,1,1,'','','{\"limit\":50,\"orderBy\":\"id_image_type\",\"sortOrder\":\"ASC\",\"filters\":[]}','image_type'),
 (6,1,1,'','','{\"limit\":50,\"orderBy\":\"id_meta\",\"sortOrder\":\"asc\",\"filters\":[]}','meta'),
-(7,1,1,'','','{\"limit\":50,\"orderBy\":\"id_search_engine\",\"sortOrder\":\"asc\",\"filters\":[]}','search_engine');
+(7,1,1,'','','{\"limit\":50,\"orderBy\":\"id_search_engine\",\"sortOrder\":\"asc\",\"filters\":[]}','search_engine'),
+(8,1,1,'','','{\"limit\":50,\"orderBy\":\"id_zone\",\"sortOrder\":\"asc\",\"filters\":[]}','zone'),
+(9,1,1,'','','{\"limit\":50,\"orderBy\":\"position\",\"sortOrder\":\"asc\",\"filters\":[]}','carrier');
 /*!40000 ALTER TABLE `ps_admin_filter` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -2759,7 +2762,7 @@ CREATE TABLE `ps_carrier` (
   PRIMARY KEY (`id_carrier`),
   KEY `deleted` (`deleted`,`active`),
   KEY `reference` (`id_reference`,`deleted`,`active`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2770,10 +2773,12 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_carrier` WRITE;
 /*!40000 ALTER TABLE `ps_carrier` DISABLE KEYS */;
 INSERT INTO `ps_carrier` VALUES
-(1,1,'Click and collect','',1,0,0,0,0,1,0,0,'',0,0,0,0,0,0.000000,0),
-(2,2,'My carrier','',1,0,1,0,0,0,0,0,'',0,1,0,0,0,0.000000,0),
+(1,1,'Click and collect','',0,0,0,0,0,1,0,0,'',0,0,0,0,0,0.000000,0),
+(2,2,'My carrier','',0,0,1,0,0,0,0,0,'',0,1,0,0,0,0.000000,0),
 (3,3,'My cheap carrier','',0,0,1,0,0,0,0,0,'',2,2,0,0,0,0.000000,0),
-(4,4,'My light carrier','',0,0,1,0,0,0,0,0,'',1,3,0,0,0,0.000000,0);
+(4,4,'My light carrier','',0,0,1,0,0,0,0,0,'',1,3,0,0,0,0.000000,0),
+(5,5,'Kurier','',1,0,0,0,0,0,0,0,'',2,4,0,0,0,0.000000,9),
+(6,6,'Odbiór osobisty','',1,0,0,0,0,1,0,0,'',2,5,0,0,0,0.000000,0);
 /*!40000 ALTER TABLE `ps_carrier` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -2812,7 +2817,13 @@ INSERT INTO `ps_carrier_group` VALUES
 (3,3),
 (4,1),
 (4,2),
-(4,3);
+(4,3),
+(5,1),
+(5,2),
+(5,3),
+(6,1),
+(6,2),
+(6,3);
 /*!40000 ALTER TABLE `ps_carrier_group` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -2846,10 +2857,14 @@ INSERT INTO `ps_carrier_lang` VALUES
 (2,1,1,'Dostawa następnego dnia!'),
 (3,1,1,'Buy more to pay less!'),
 (4,1,1,'The lighter the cheaper!'),
+(5,1,1,'2 dni'),
+(6,1,1,'Gotowe w 24h'),
 (1,1,2,'Pick up in-store'),
 (2,1,2,'Delivery next day!'),
 (3,1,2,'Buy more to pay less!'),
-(4,1,2,'The lighter the cheaper!');
+(4,1,2,'The lighter the cheaper!'),
+(5,1,2,'2 dni'),
+(6,1,2,'Gotowe w 24h');
 /*!40000 ALTER TABLE `ps_carrier_lang` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -2881,7 +2896,9 @@ INSERT INTO `ps_carrier_shop` VALUES
 (1,1),
 (2,1),
 (3,1),
-(4,1);
+(4,1),
+(5,1),
+(6,1);
 /*!40000 ALTER TABLE `ps_carrier_shop` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -2913,7 +2930,9 @@ INSERT INTO `ps_carrier_tax_rules_group_shop` VALUES
 (1,1,1),
 (2,1,1),
 (3,1,1),
-(4,1,1);
+(4,1,1),
+(5,1,1),
+(6,0,1);
 /*!40000 ALTER TABLE `ps_carrier_tax_rules_group_shop` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -2947,7 +2966,9 @@ INSERT INTO `ps_carrier_zone` VALUES
 (3,1),
 (3,2),
 (4,1),
-(4,2);
+(4,2),
+(5,9),
+(6,9);
 /*!40000 ALTER TABLE `ps_carrier_zone` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -3008,7 +3029,7 @@ INSERT INTO `ps_cart` VALUES
 (3,1,1,2,'{\"3\":\"2,\"}',1,5,5,1,2,1,'b44a6d9efd7a0076a0fbce6b15eaf3b1',0,0,'',0,0,'2026-12-06 12:45:47','2026-12-06 12:45:47',NULL),
 (4,1,1,2,'{\"3\":\"2,\"}',1,5,5,1,2,1,'b44a6d9efd7a0076a0fbce6b15eaf3b1',0,0,'',0,0,'2026-12-06 12:45:47','2026-12-06 12:45:47',NULL),
 (5,1,1,2,'{\"3\":\"2,\"}',1,5,5,1,2,1,'b44a6d9efd7a0076a0fbce6b15eaf3b1',0,0,'',0,0,'2026-12-06 12:45:47','2026-12-06 12:45:47',NULL),
-(6,1,1,0,'',1,0,0,3,0,3,'',0,0,'',0,0,'2026-12-06 14:03:17','2026-12-06 14:03:33',NULL);
+(6,1,1,5,'{\"7\":\"5,\"}',1,7,7,3,3,3,'0826aa0894caf34be1c5b7639e9611cc',0,0,'',0,0,'2026-12-06 14:03:17','2026-12-20 09:34:22','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":true,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-payment-step\":{\"step_is_reachable\":true,\"step_is_complete\":false},\"checksum\":\"0dd6939d0ea93d540ca6952e8ecb012a5a38d31d\"}');
 /*!40000 ALTER TABLE `ps_cart` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -3993,7 +4014,7 @@ CREATE TABLE `ps_configuration` (
   KEY `name` (`name`),
   KEY `id_shop` (`id_shop`),
   KEY `id_shop_group` (`id_shop_group`)
-) ENGINE=InnoDB AUTO_INCREMENT=501 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=506 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4488,13 +4509,18 @@ INSERT INTO `ps_configuration` VALUES
 (491,NULL,NULL,'PS_PSX_FIREBASE_REFRESH_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-06 12:55:48'),
 (492,NULL,NULL,'PS_PSX_FIREBASE_REFRESH_DATE','2026-12-06 12:55:48','2026-12-06 12:55:48','2026-12-06 12:55:48'),
 (493,NULL,NULL,'PS_ACCOUNTS_FIREBASE_ID_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-06 12:55:48'),
-(494,NULL,NULL,'PS_ACCOUNTS_FIREBASE_REFRESH_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-06 14:12:06'),
+(494,NULL,NULL,'PS_ACCOUNTS_FIREBASE_REFRESH_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-20 09:34:39'),
 (495,NULL,NULL,'PS_SHOWCASECARD_ATTRIBUTES_CLOSED','1','2026-12-06 13:51:47','2026-12-06 13:51:47'),
 (496,NULL,NULL,'PS_ALLOW_ACCENTED_CHARS_URL',NULL,'2026-12-06 14:08:28','2026-12-06 14:08:48'),
 (497,NULL,NULL,'PS_HTACCESS_DISABLE_MULTIVIEWS',NULL,'2026-12-06 14:08:28','2026-12-06 14:08:48'),
 (498,NULL,NULL,'PS_HTACCESS_DISABLE_MODSEC',NULL,'2026-12-06 14:08:28','2026-12-06 14:08:48'),
 (499,NULL,NULL,'PS_CCCJS_VERSION','2','2026-12-06 14:08:28','2026-12-06 14:08:48'),
-(500,NULL,NULL,'PS_CCCCSS_VERSION','2','2026-12-06 14:08:28','2026-12-06 14:08:48');
+(500,NULL,NULL,'PS_CCCCSS_VERSION','2','2026-12-06 14:08:28','2026-12-06 14:08:48'),
+(501,NULL,NULL,'BANK_WIRE_DETAILS','00 1111 2222 3333 4444  5555 6666','2026-12-20 09:31:59','2026-12-20 09:31:59'),
+(502,NULL,NULL,'BANK_WIRE_OWNER','Ziarno i kawa test','2026-12-20 09:31:59','2026-12-20 09:31:59'),
+(503,NULL,NULL,'BANK_WIRE_ADDRESS','Bank testowy, ul. Testowa 1, Warszawa','2026-12-20 09:31:59','2026-12-20 09:31:59'),
+(504,NULL,NULL,'BANK_WIRE_RESERVATION_DAYS','0','2026-12-20 09:31:59','2026-12-20 09:31:59'),
+(505,NULL,NULL,'BANK_WIRE_CUSTOM_TEXT',NULL,'2026-12-20 09:31:59','2026-12-20 09:31:59');
 /*!40000 ALTER TABLE `ps_configuration` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4671,7 +4697,9 @@ INSERT INTO `ps_configuration_lang` VALUES
 (334,1,'Możesz zrezygnować w każdej chwili. W tym celu należy odnaleźć szczegóły w naszej informacji prawnej.','2026-12-06 12:45:37'),
 (334,2,'You may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.','2026-12-06 12:45:37'),
 (369,1,'The personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.','2026-12-06 12:45:42'),
-(369,2,'The personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.','2026-12-06 12:45:42');
+(369,2,'The personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.','2026-12-06 12:45:42'),
+(505,1,'','2026-12-20 09:31:59'),
+(505,2,'','2026-12-20 09:31:59');
 /*!40000 ALTER TABLE `ps_configuration_lang` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4697,7 +4725,7 @@ CREATE TABLE `ps_connections` (
   KEY `id_guest` (`id_guest`),
   KEY `date_add` (`date_add`),
   KEY `id_page` (`id_page`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4710,7 +4738,9 @@ LOCK TABLES `ps_connections` WRITE;
 INSERT INTO `ps_connections` VALUES
 (1,1,1,1,1,2130706433,'2026-12-06 12:45:48','https://www.prestashop.com'),
 (2,1,1,3,1,1393267863,'2026-12-06 12:50:01','https://congenial-zebra-q7jjrprgwj5rf466x.github.dev/'),
-(3,1,1,3,1,1393267863,'2026-12-06 13:39:13','https://congenial-zebra-q7jjrprgwj5rf466x.github.dev/');
+(3,1,1,3,1,1393267863,'2026-12-06 13:39:13','https://congenial-zebra-q7jjrprgwj5rf466x.github.dev/'),
+(4,1,1,3,1,1393269285,'2026-12-20 09:10:23','https://github.com/'),
+(5,1,1,4,2,1393269285,'2026-12-20 09:34:39','');
 /*!40000 ALTER TABLE `ps_connections` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4763,7 +4793,7 @@ CREATE TABLE `ps_connections_source` (
   KEY `orderby` (`date_add`),
   KEY `http_referer` (`http_referer`),
   KEY `request_uri` (`request_uri`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4789,7 +4819,10 @@ INSERT INTO `ps_connections_source` VALUES
 (13,3,'','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/wp-admin/admin857moskbgtrzive5jet','','2026-12-06 13:40:48'),
 (14,3,'https://congenial-zebra-q7jjrprgwj5rf466x.github.dev/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-06 13:41:40'),
 (15,3,'','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/wp-admin/','','2026-12-06 13:41:44'),
-(16,3,'https://congenial-zebra-q7jjrprgwj5rf466x.github.dev/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-06 13:42:22');
+(16,3,'https://congenial-zebra-q7jjrprgwj5rf466x.github.dev/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-06 13:42:22'),
+(17,4,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-20 09:10:23'),
+(18,4,'','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/wp-admin/','','2026-12-20 09:10:45'),
+(19,4,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-20 09:10:51');
 /*!40000 ALTER TABLE `ps_connections_source` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4935,7 +4968,7 @@ INSERT INTO `ps_country` VALUES
 (11,3,0,'JP',81,0,1,0,1,'NNN-NNNN',1),
 (12,1,0,'LU',352,0,0,0,1,'NNNN',1),
 (13,1,0,'NL',31,0,0,0,1,'NNNN LL',1),
-(14,1,0,'PL',48,1,0,0,1,'NN-NNN',1),
+(14,9,0,'PL',48,1,0,0,1,'NN-NNN',1),
 (15,1,0,'PT',351,0,0,0,1,'NNNN-NNN',1),
 (16,1,0,'CZ',420,0,0,0,1,'NNN NN',1),
 (17,7,0,'GB',44,0,0,0,1,'',1),
@@ -6102,7 +6135,7 @@ CREATE TABLE `ps_customer` (
   KEY `id_gender` (`id_gender`),
   KEY `id_shop_group` (`id_shop_group`),
   KEY `id_shop` (`id_shop`,`date_add`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6114,7 +6147,8 @@ LOCK TABLES `ps_customer` WRITE;
 /*!40000 ALTER TABLE `ps_customer` DISABLE KEYS */;
 INSERT INTO `ps_customer` VALUES
 (1,1,1,1,3,1,0,'','','','Anonymous','Anonymous','anonymous@psgdpr.com','$2y$12$5pFmN2d0EG7FOECXJ8A0YeeIta1QVH3ptMCbz6P7U4gbKFID4qhwW','2026-12-06 06:45:36','0000-00-00',0,'','0000-00-00 00:00:00',0,'',0.000000,0,0,'e37c5b4907e053dbe42bcc740b08e5b2','',0,0,0,'2026-12-06 12:45:36','2026-12-06 12:45:36','','0000-00-00 00:00:00'),
-(2,1,1,1,3,1,0,'','','','John','DOE','pub@prestashop.com','$2y$12$.PylCcHhWbf3gBMDe3oFdeHwCLwAB89M7cU9ySJfyQXiPcA1dEviy','2026-12-06 06:45:47','1970-01-15',1,'','2013-12-13 08:19:15',1,'',0.000000,0,0,'5eb197d967046096554b03bfb98e89f3','',1,0,0,'2026-12-06 12:45:47','2026-12-06 12:45:47','','0000-00-00 00:00:00');
+(2,1,1,1,3,1,0,'','','','John','DOE','pub@prestashop.com','$2y$12$.PylCcHhWbf3gBMDe3oFdeHwCLwAB89M7cU9ySJfyQXiPcA1dEviy','2026-12-06 06:45:47','1970-01-15',1,'','2013-12-13 08:19:15',1,'',0.000000,0,0,'5eb197d967046096554b03bfb98e89f3','',1,0,0,'2026-12-06 12:45:47','2026-12-06 12:45:47','','0000-00-00 00:00:00'),
+(3,1,1,1,2,1,0,'','','','Janusz','Kowalski','januszkowalski@gmail.com','$2y$12$W8rLY3evohvxOHzM7Kk7bOz/qPAXNHldsKF6i6hFL8Ut/FGUc6WNi','2026-12-20 03:33:04','0000-00-00',0,'','0000-00-00 00:00:00',0,'',0.000000,0,0,'0826aa0894caf34be1c5b7639e9611cc','',1,1,0,'2026-12-20 09:33:04','2026-12-20 09:33:04','','0000-00-00 00:00:00');
 /*!40000 ALTER TABLE `ps_customer` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -6144,6 +6178,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_customer_group` WRITE;
 /*!40000 ALTER TABLE `ps_customer_group` DISABLE KEYS */;
 INSERT INTO `ps_customer_group` VALUES
+(3,2),
 (1,3),
 (2,3);
 /*!40000 ALTER TABLE `ps_customer_group` ENABLE KEYS */;
@@ -6229,7 +6264,7 @@ CREATE TABLE `ps_customer_session` (
   `date_add` datetime NOT NULL,
   `date_upd` datetime NOT NULL,
   PRIMARY KEY (`id_customer_session`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6464,7 +6499,7 @@ CREATE TABLE `ps_delivery` (
   KEY `id_carrier` (`id_carrier`,`id_zone`),
   KEY `id_range_price` (`id_range_price`),
   KEY `id_range_weight` (`id_range_weight`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6490,7 +6525,9 @@ INSERT INTO `ps_delivery` VALUES
 (13,NULL,NULL,4,0,3,1,2.000000),
 (14,NULL,NULL,4,0,3,2,3.000000),
 (15,NULL,NULL,4,0,4,1,5.000000),
-(16,NULL,NULL,4,0,4,2,6.000000);
+(16,NULL,NULL,4,0,4,2,6.000000),
+(19,NULL,NULL,5,7,NULL,9,13.000000),
+(20,NULL,NULL,5,8,NULL,9,0.000000);
 /*!40000 ALTER TABLE `ps_delivery` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -6582,7 +6619,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_employee` WRITE;
 /*!40000 ALTER TABLE `ps_employee` DISABLE KEYS */;
 INSERT INTO `ps_employee` VALUES
-(1,1,1,'Doe','John','demo@ziarnoikawa.pl','$2y$12$9kKe7.SlD3MmX0jGe0sRhe89.jsoctSps6DYCYCIfFI/s48ux3jCu','2026-12-06 06:45:35','2026-11-06','2026-12-06','0000-00-00','0000-00-00',1,NULL,NULL,'default','theme.css',1,0,1,1,NULL,5,0,0,'2026-12-06',NULL,'0000-00-00 00:00:00',0);
+(1,1,1,'Doe','John','demo@ziarnoikawa.pl','$2y$12$9kKe7.SlD3MmX0jGe0sRhe89.jsoctSps6DYCYCIfFI/s48ux3jCu','2026-12-06 06:45:35','2026-11-06','2026-12-06','0000-00-00','0000-00-00',1,NULL,NULL,'default','theme.css',1,0,1,1,NULL,5,0,2,'2026-12-20',NULL,'0000-00-00 00:00:00',0);
 /*!40000 ALTER TABLE `ps_employee` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -7122,7 +7159,7 @@ CREATE TABLE `ps_ganalytics` (
   PRIMARY KEY (`id_google_analytics`),
   KEY `id_order` (`id_order`),
   KEY `sent` (`sent`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -7132,6 +7169,8 @@ CREATE TABLE `ps_ganalytics` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_ganalytics` WRITE;
 /*!40000 ALTER TABLE `ps_ganalytics` DISABLE KEYS */;
+INSERT INTO `ps_ganalytics` VALUES
+(1,6,0,1,0,NULL,'2026-12-20 08:34:39');
 /*!40000 ALTER TABLE `ps_ganalytics` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -7159,6 +7198,8 @@ CREATE TABLE `ps_ganalytics_data` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_ganalytics_data` WRITE;
 /*!40000 ALTER TABLE `ps_ganalytics_data` DISABLE KEYS */;
+INSERT INTO `ps_ganalytics_data` VALUES
+(6,1,'[\"gtag(\\\"event\\\", \\\"add_shipping_info\\\", {\\\"send_to\\\": false, \\\"currency\\\": \\\"PLN\\\", \\\"value\\\": 157.31999999999999, \\\"shipping_tier\\\": \\\"Kurier\\\"});\"]');
 /*!40000 ALTER TABLE `ps_ganalytics_data` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -7407,7 +7448,7 @@ CREATE TABLE `ps_guest` (
   KEY `id_customer` (`id_customer`),
   KEY `id_operating_system` (`id_operating_system`),
   KEY `id_web_browser` (`id_web_browser`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -7420,7 +7461,8 @@ LOCK TABLES `ps_guest` WRITE;
 INSERT INTO `ps_guest` VALUES
 (1,0,0,2,0,0,0,0,0,0,0,0,0,0,'',0),
 (2,0,0,0,0,0,0,0,0,0,0,0,0,0,'',0),
-(3,6,11,0,0,0,0,0,0,0,0,0,0,0,'pl',0);
+(3,6,11,3,0,0,0,0,0,0,0,0,0,0,'pl',0),
+(4,6,11,0,0,0,0,0,0,0,0,0,0,0,'pl',0);
 /*!40000 ALTER TABLE `ps_guest` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -10636,7 +10678,7 @@ CREATE TABLE `ps_log` (
   `date_add` datetime NOT NULL,
   `date_upd` datetime NOT NULL,
   PRIMARY KEY (`id_log`)
-) ENGINE=InnoDB AUTO_INCREMENT=176 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=179 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -10821,7 +10863,10 @@ INSERT INTO `ps_log` VALUES
 (172,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-06 14:08:30','2026-12-06 14:08:30'),
 (173,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-06 14:08:35','2026-12-06 14:08:35'),
 (174,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-06 14:08:48','2026-12-06 14:08:48'),
-(175,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-06 14:08:55','2026-12-06 14:08:55');
+(175,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-06 14:08:55','2026-12-06 14:08:55'),
+(176,1,0,'Country modyfikacja','Country',14,1,NULL,1,0,1,'2026-12-20 09:17:16','2026-12-20 09:17:16'),
+(177,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-20 09:34:39','2026-12-20 09:34:39'),
+(178,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-20 09:34:39','2026-12-20 09:34:39');
 /*!40000 ALTER TABLE `ps_log` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -11742,18 +11787,26 @@ INSERT INTO `ps_module_carrier` VALUES
 (34,1,2),
 (34,1,3),
 (34,1,4),
+(34,1,5),
+(34,1,6),
 (38,1,1),
 (38,1,2),
 (38,1,3),
 (38,1,4),
+(38,1,5),
+(38,1,6),
 (71,1,1),
 (71,1,2),
 (71,1,3),
 (71,1,4),
+(71,1,5),
+(71,1,6),
 (72,1,1),
 (72,1,2),
 (72,1,3),
-(72,1,4);
+(72,1,4),
+(72,1,5),
+(72,1,6);
 /*!40000 ALTER TABLE `ps_module_carrier` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -12298,7 +12351,7 @@ CREATE TABLE `ps_module_history` (
   `date_add` datetime NOT NULL,
   `date_upd` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -12308,6 +12361,9 @@ CREATE TABLE `ps_module_history` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_module_history` WRITE;
 /*!40000 ALTER TABLE `ps_module_history` DISABLE KEYS */;
+INSERT INTO `ps_module_history` VALUES
+(1,1,38,'2026-12-20 09:26:55','2026-12-20 09:26:55'),
+(2,1,34,'2026-12-20 09:30:23','2026-12-20 09:31:59');
 /*!40000 ALTER TABLE `ps_module_history` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -12536,7 +12592,7 @@ CREATE TABLE `ps_order_carrier` (
   KEY `id_order` (`id_order`),
   KEY `id_carrier` (`id_carrier`),
   KEY `id_order_invoice` (`id_order_invoice`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -12551,7 +12607,8 @@ INSERT INTO `ps_order_carrier` VALUES
 (2,2,2,0,0.000000,7.000000,8.400000,'','2026-12-06 12:45:48'),
 (3,3,2,0,0.000000,7.000000,8.400000,'','2026-12-06 12:45:48'),
 (4,4,2,0,0.000000,7.000000,8.400000,'','2026-12-06 12:45:48'),
-(5,5,2,0,0.000000,7.000000,8.400000,'','2026-12-06 12:45:48');
+(5,5,2,0,0.000000,7.000000,8.400000,'','2026-12-06 12:45:48'),
+(6,6,5,0,0.000000,0.000000,0.000000,'','2026-12-20 09:34:39');
 /*!40000 ALTER TABLE `ps_order_carrier` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -12655,7 +12712,7 @@ CREATE TABLE `ps_order_detail` (
   KEY `product_attribute_id` (`product_attribute_id`),
   KEY `id_tax_rules_group` (`id_tax_rules_group`),
   KEY `id_order_id_order_detail` (`id_order`,`id_order_detail`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -12672,7 +12729,10 @@ INSERT INTO `ps_order_detail` VALUES
 (4,2,0,0,1,8,0,0,'Mug Today is a good day',1,1,0,0,0,11.900000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','demo_13','',0.000000,0,0,'',0.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',11.900000,11.900000,11.900000,11.900000,0.000000,0.000000,0.000000,11.900000,5.490000,0.000000,0.000000),
 (5,3,0,0,1,16,28,0,'Mountain fox notebook Style : Ruled',1,1,0,0,0,12.900000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','demo_8','',0.000000,0,0,'',0.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',12.900000,12.900000,12.900000,12.900000,0.000000,0.000000,0.000000,12.900000,5.490000,0.000000,0.000000),
 (6,4,0,0,1,16,29,0,'Mountain fox notebook Style : Plain',1,1,0,0,0,12.900000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','demo_8','',0.000000,0,0,'',0.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',12.900000,12.900000,12.900000,12.900000,0.000000,0.000000,0.000000,12.900000,5.490000,0.000000,0.000000),
-(7,5,0,0,1,10,25,0,'Brown bear cushion Color : Black',1,1,0,0,0,18.900000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','demo_16','',0.000000,0,0,'',0.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',18.900000,18.900000,18.900000,18.900000,0.000000,0.000000,0.000000,18.900000,5.490000,0.000000,0.000000);
+(7,5,0,0,1,10,25,0,'Brown bear cushion Color : Black',1,1,0,0,0,18.900000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','demo_16','',0.000000,0,0,'',0.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',18.900000,18.900000,18.900000,18.900000,0.000000,0.000000,0.000000,18.900000,5.490000,0.000000,0.000000),
+(8,6,0,0,1,25,0,0,'Poradnik domowego baristy (wersja drukowana)',1,1,0,0,0,49.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','AKC-KS-04','',0.000000,3,0,'deprecated',5.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',51.450000,49.000000,51.450000,49.000000,0.000000,0.000000,0.000000,49.000000,0.000000,0.000000,0.000000),
+(9,6,0,0,1,27,43,0,'Kubek termiczny stalowy Barista (Kolor: czarny)',1,1,0,0,0,65.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','AKC-KUB-06-CZA','',0.000000,1,0,'deprecated',23.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',79.950000,65.000000,79.950000,65.000000,0.000000,0.000000,0.000000,65.000000,0.000000,0.000000,0.000000),
+(10,6,0,0,1,23,0,0,'Zestaw filtrów papierowych V60 (100 szt.)',1,1,0,0,0,24.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','AKC-FIL-03','',0.000000,2,0,'deprecated',8.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',25.920000,24.000000,25.920000,24.000000,0.000000,0.000000,0.000000,24.000000,0.000000,0.000000,0.000000);
 /*!40000 ALTER TABLE `ps_order_detail` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -12702,6 +12762,10 @@ CREATE TABLE `ps_order_detail_tax` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_order_detail_tax` WRITE;
 /*!40000 ALTER TABLE `ps_order_detail_tax` DISABLE KEYS */;
+INSERT INTO `ps_order_detail_tax` VALUES
+(9,1,14.950000,14.950000),
+(8,3,2.450000,2.450000),
+(10,2,1.920000,1.920000);
 /*!40000 ALTER TABLE `ps_order_detail_tax` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -12724,7 +12788,7 @@ CREATE TABLE `ps_order_history` (
   KEY `order_history_order` (`id_order`),
   KEY `id_employee` (`id_employee`),
   KEY `id_order_state` (`id_order_state`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -12741,7 +12805,8 @@ INSERT INTO `ps_order_history` VALUES
 (4,0,4,1,'2026-12-06 12:45:48'),
 (5,0,5,10,'2026-12-06 12:45:48'),
 (6,1,1,6,'2026-12-06 12:45:48'),
-(7,1,3,8,'2026-12-06 12:45:48');
+(7,1,3,8,'2026-12-06 12:45:48'),
+(8,0,6,10,'2026-12-20 09:34:39');
 /*!40000 ALTER TABLE `ps_order_history` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -13339,7 +13404,7 @@ CREATE TABLE `ps_orders` (
   KEY `id_shop` (`id_shop`),
   KEY `date_add` (`date_add`),
   KEY `invoice_date` (`invoice_date`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -13354,7 +13419,8 @@ INSERT INTO `ps_orders` VALUES
 (2,'OHSATSERP',1,1,2,1,2,2,1,5,5,1,'b44a6d9efd7a0076a0fbce6b15eaf3b1','Payment by check',1.000000,'ps_checkpayment',0,0,'',0,0.000000,0.000000,0.000000,169.900000,169.900000,169.900000,0.000000,169.900000,169.900000,0.000000,0.000000,0.000000,0.000,0.000000,0.000000,0.000000,0,0,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-06 12:45:48','2026-12-06 12:45:48',''),
 (3,'UOYEVOLI',1,1,2,1,2,3,1,5,5,8,'b44a6d9efd7a0076a0fbce6b15eaf3b1','Payment by check',1.000000,'ps_checkpayment',0,0,'',0,0.000000,0.000000,0.000000,14.900000,21.300000,19.900000,0.000000,12.900000,12.900000,7.000000,8.400000,7.000000,0.000,0.000000,0.000000,0.000000,0,0,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-06 12:45:48','2026-12-06 12:45:48',''),
 (4,'FFATNOMMJ',1,1,2,1,2,4,1,5,5,1,'b44a6d9efd7a0076a0fbce6b15eaf3b1','Payment by check',1.000000,'ps_checkpayment',0,0,'',0,0.000000,0.000000,0.000000,14.900000,21.300000,19.900000,0.000000,12.900000,12.900000,7.000000,8.400000,7.000000,0.000,0.000000,0.000000,0.000000,0,0,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-06 12:45:48','2026-12-06 12:45:48',''),
-(5,'KHWLILZLL',1,1,2,1,2,5,1,5,5,10,'b44a6d9efd7a0076a0fbce6b15eaf3b1','Bank wire',1.000000,'ps_wirepayment',0,0,'',0,0.000000,0.000000,0.000000,20.900000,27.300000,25.900000,0.000000,18.900000,18.900000,7.000000,8.400000,7.000000,0.000,0.000000,0.000000,0.000000,0,0,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-06 12:45:48','2026-12-06 12:45:48','');
+(5,'KHWLILZLL',1,1,2,1,2,5,1,5,5,10,'b44a6d9efd7a0076a0fbce6b15eaf3b1','Bank wire',1.000000,'ps_wirepayment',0,0,'',0,0.000000,0.000000,0.000000,20.900000,27.300000,25.900000,0.000000,18.900000,18.900000,7.000000,8.400000,7.000000,0.000,0.000000,0.000000,0.000000,0,0,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-06 12:45:48','2026-12-06 12:45:48',''),
+(6,'HHCGIWCET',1,1,5,1,3,6,3,7,7,10,'0826aa0894caf34be1c5b7639e9611cc','Płatności elektroniczne',1.000000,'ps_wirepayment',0,0,'',0,0.000000,0.000000,0.000000,157.320000,157.320000,138.000000,0.000000,138.000000,157.320000,0.000000,0.000000,0.000000,23.000,0.000000,0.000000,0.000000,2,2,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-20 09:34:39','2026-12-20 09:34:39','');
 /*!40000 ALTER TABLE `ps_orders` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -13406,7 +13472,7 @@ CREATE TABLE `ps_page` (
   PRIMARY KEY (`id_page`),
   KEY `id_page_type` (`id_page_type`),
   KEY `id_object` (`id_object`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -13417,7 +13483,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_page` WRITE;
 /*!40000 ALTER TABLE `ps_page` DISABLE KEYS */;
 INSERT INTO `ps_page` VALUES
-(1,1,NULL);
+(1,1,NULL),
+(2,2,NULL);
 /*!40000 ALTER TABLE `ps_page` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -13435,7 +13502,7 @@ CREATE TABLE `ps_page_type` (
   `name` varchar(255) NOT NULL,
   PRIMARY KEY (`id_page_type`),
   KEY `name` (`name`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -13446,7 +13513,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_page_type` WRITE;
 /*!40000 ALTER TABLE `ps_page_type` DISABLE KEYS */;
 INSERT INTO `ps_page_type` VALUES
-(1,'index');
+(1,'index'),
+(2,'orderconfirmation');
 /*!40000 ALTER TABLE `ps_page_type` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -13497,7 +13565,7 @@ CREATE TABLE `ps_pagenotfound` (
   `date_add` datetime NOT NULL,
   PRIMARY KEY (`id_pagenotfound`),
   KEY `date_add` (`date_add`)
-) ENGINE=InnoDB AUTO_INCREMENT=151 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=209 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -13657,7 +13725,65 @@ INSERT INTO `ps_pagenotfound` VALUES
 (147,1,1,'/25-home_default/kawa-mielona-bezkofeinowa-swiss-water.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-06 13:12:21'),
 (148,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-06 13:12:21'),
 (149,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-06 13:12:21'),
-(150,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-06 13:12:21');
+(150,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-06 13:12:21'),
+(151,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:24'),
+(152,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:24'),
+(153,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:24'),
+(154,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:24'),
+(155,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:25'),
+(156,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:25'),
+(157,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:25'),
+(158,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:25'),
+(159,1,1,'/wp-admin/','','2026-12-20 08:10:45'),
+(160,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:51'),
+(161,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:52'),
+(162,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:52'),
+(163,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:52'),
+(164,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:52'),
+(165,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:52'),
+(166,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:52'),
+(167,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:10:52'),
+(168,1,1,'/27-home_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:11:11'),
+(169,1,1,'/29-home_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:11:11'),
+(170,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:11:11'),
+(171,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:11:11'),
+(172,1,1,'/25-home_default/kawa-mielona-bezkofeinowa-swiss-water.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:11:11'),
+(173,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:11:11'),
+(174,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:11:11'),
+(175,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:11:11'),
+(176,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:14'),
+(177,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:14'),
+(178,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:15'),
+(179,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:15'),
+(180,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:15'),
+(181,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:15'),
+(182,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:15'),
+(183,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:15'),
+(184,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:17'),
+(185,1,1,'/29-home_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:17'),
+(186,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:17'),
+(187,1,1,'/27-home_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:17'),
+(188,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:19'),
+(189,1,1,'/25-home_default/kawa-mielona-bezkofeinowa-swiss-water.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:19'),
+(190,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:19'),
+(191,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-20 08:12:19'),
+(192,1,1,'/26-cart_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-20 08:23:39'),
+(193,1,1,'/27-cart_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-20 08:23:39'),
+(194,1,1,'/29-cart_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-20 08:23:39'),
+(195,1,1,'/29-cart_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-20 08:23:43'),
+(196,1,1,'/26-cart_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-20 08:23:44'),
+(197,1,1,'/27-cart_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-20 08:23:44'),
+(198,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:39'),
+(199,1,1,'/27-home_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(200,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(201,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(202,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(203,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(204,1,1,'/29-home_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(205,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(206,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(207,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(208,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40');
 /*!40000 ALTER TABLE `ps_pagenotfound` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -15414,7 +15540,7 @@ CREATE TABLE `ps_psgdpr_log` (
   PRIMARY KEY (`id_gdpr_log`),
   KEY `id_customer` (`id_customer`),
   KEY `idx_id_customer` (`id_customer`,`id_guest`,`client_name`,`id_module`,`date_add`,`date_upd`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -15424,6 +15550,8 @@ CREATE TABLE `ps_psgdpr_log` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_psgdpr_log` WRITE;
 /*!40000 ALTER TABLE `ps_psgdpr_log` DISABLE KEYS */;
+INSERT INTO `ps_psgdpr_log` VALUES
+(1,3,0,'Janusz Kowalski',0,1,'2026-12-20 09:33:04','2026-12-20 09:33:04');
 /*!40000 ALTER TABLE `ps_psgdpr_log` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -15653,7 +15781,7 @@ CREATE TABLE `ps_range_price` (
   `delimiter2` decimal(20,6) NOT NULL,
   PRIMARY KEY (`id_range_price`),
   UNIQUE KEY `id_carrier` (`id_carrier`,`delimiter1`,`delimiter2`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -15667,7 +15795,9 @@ INSERT INTO `ps_range_price` VALUES
 (1,2,0.000000,10000.000000),
 (2,3,0.000000,50.000000),
 (3,3,50.000000,100.000000),
-(4,3,100.000000,200.000000);
+(4,3,100.000000,200.000000),
+(7,5,1.000000,150.000000),
+(8,5,150.000000,10000.000000);
 /*!40000 ALTER TABLE `ps_range_price` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -17523,7 +17653,7 @@ CREATE TABLE `ps_search_word` (
   `word` varchar(30) NOT NULL,
   PRIMARY KEY (`id_word`),
   UNIQUE KEY `id_lang` (`id_lang`,`id_shop`,`word`)
-) ENGINE=InnoDB AUTO_INCREMENT=1605 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=1601 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -19044,15 +19174,15 @@ INSERT INTO `ps_stock_available` VALUES
 (59,20,0,1,0,0,0,0,0,2,''),
 (60,21,0,1,0,40,40,0,0,2,''),
 (61,22,0,1,0,25,25,0,0,2,''),
-(62,23,0,1,0,100,100,0,0,2,''),
+(62,23,0,1,0,99,100,1,0,2,''),
 (63,24,0,1,0,0,0,0,0,2,''),
-(64,25,0,1,0,30,30,0,0,2,''),
+(64,25,0,1,0,29,30,1,0,2,''),
 (65,26,0,1,0,65,0,0,0,2,''),
 (66,26,40,1,0,30,30,0,0,2,''),
 (67,26,41,1,0,20,20,0,0,2,''),
 (68,26,42,1,0,15,15,0,0,2,''),
-(69,27,0,1,0,45,0,0,0,2,''),
-(70,27,43,1,0,20,20,0,0,2,''),
+(69,27,0,1,0,44,44,0,0,2,''),
+(70,27,43,1,0,19,20,1,0,2,''),
 (71,27,44,1,0,15,15,0,0,2,''),
 (72,27,45,1,0,10,10,0,0,2,'');
 /*!40000 ALTER TABLE `ps_stock_available` ENABLE KEYS */;
@@ -21628,7 +21758,7 @@ CREATE TABLE `ps_zone` (
   `name` varchar(64) NOT NULL,
   `active` tinyint(1) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id_zone`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -21646,7 +21776,8 @@ INSERT INTO `ps_zone` VALUES
 (5,'Oceania',1),
 (6,'South America',1),
 (7,'Europe (non-EU)',1),
-(8,'Central America/Antilla',1);
+(8,'Central America/Antilla',1),
+(9,'Polska',1);
 /*!40000 ALTER TABLE `ps_zone` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -21682,7 +21813,8 @@ INSERT INTO `ps_zone_shop` VALUES
 (5,1),
 (6,1),
 (7,1),
-(8,1);
+(8,1),
+(9,1);
 /*!40000 ALTER TABLE `ps_zone_shop` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -21697,4 +21829,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-06 13:15:15
+-- Dump completed on 2026-12-20  9:18:39
