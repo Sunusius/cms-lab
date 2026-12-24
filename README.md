@@ -1,5 +1,5 @@
 ## Karta Projektu MP2 - Ziarno&Kawa
-
+## Aktualna baza danych projektu MP2 znajduje się w pliku `db-backup.sql`.
 ## MP2 — Podsumowanie własnych motywów (mf-child i ziarno-i-kawa L04–L05)
 W ramach laboratoriów L04–L05 przygotowałem dwa motywy w wp-content/themes/ : motyw potomny mf-child (na bazie Twenty Twenty-One) oraz motyw blokowy ziarno-i-kawa.
 
