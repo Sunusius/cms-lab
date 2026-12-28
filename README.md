@@ -26,6 +26,7 @@ Utworzono 3 polskie strony prawne w wersji edukacyjnej i wyłączono widocznoś�
 
 ### Zrzuty ekranu (`screenshoots mp3/`)
 - `Stopka-i-regulamin.png` – stopka i strona Regulaminu
+- `g5-Regulamin.png` - strona Regulaminu otwarta z linku
 - `g5-koszyk.png` – koszyk z produktami i cenami brutto
 - `g5-checkout-wybórkuriera.png` – checkout (wybór kuriera)
 - `g5-checkboxRegulaminu.png` – checkout (Hummingbird) z akceptacją warunków
