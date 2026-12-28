@@ -8,6 +8,31 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+## L06 G5 – Strony prawne i zamówienia testowe
+
+### Strony prawne (CMS)
+Utworzono 3 polskie strony prawne w wersji edukacyjnej i wyłączono widoczność domyślnych stron angielskich:
+- **Regulamin** (`regulamin`)
+- **Polityka prywatności** `polityka-prywatnosci`
+- **Prawo odstąpienia od umowy** `prawo-odstapienia-od-umowy`, wraz ze wzorem formularza
+
+### Integracja w sklepie
+- **Stopka:** wszystkie 3 strony podpięte w bloku *INFORMACJE*.
+- **Checkout:** włączone **Warunki korzystania z usługi** w **Ustawieniach zamówień** i powiązane ze stroną **Regulamin** (obowiązkowy checkbox akceptacji przed złożeniem zamówienia).
+
+### Zamówienia testowe
+- YADMKDKZZ: Brazylia Santos 250g (1 szt.), 55,35 zł brutto (VAT 10,35 zł), odbiór osobisty, płatność przy odbiorze.
+- XUNDAYDUF: Espresso Tradizionale (1 szt.) + filtry V60 (2 szt.), 110,88 zł brutto (VAT 14,88 zł), kurier 15,99 zł, przelew testowy.
+
+### Zrzuty ekranu (`screenshoots mp3/`)
+- `Stopka-i-regulamin.png` – stopka i strona Regulaminu
+- `g5-koszyk.png` – koszyk z produktami i cenami brutto
+- `g5-checkout-wybórkuriera.png` – checkout (wybór kuriera)
+- `g5-checkboxRegulaminu.png` – checkout (Hummingbird) z akceptacją warunków
+- `g5-zamówienie1.png` – potwierdzenie zamówieniaz danymi do przelewu testowego
+- `g5-zamówienie2.png` – potwierdzenie zamówienia odbiór osobisty
+
+
 ## L06 G4
 - dodano strefę wysyłki z  dwiema metodami kurier oraz odbiór osobisty.
 - włączono płatności

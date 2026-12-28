@@ -958,7 +958,7 @@ CREATE TABLE `ps_address` (
   KEY `id_manufacturer` (`id_manufacturer`),
   KEY `id_supplier` (`id_supplier`),
   KEY `id_warehouse` (`id_warehouse`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -975,7 +975,8 @@ INSERT INTO `ps_address` VALUES
 (4,21,35,0,1,0,0,'manufacturer','Fashion','manufacturer','manufacturer','767 Fifth Ave.','','10154','New York','','(212) 336-1666','','','','2026-12-06 12:45:47','2026-12-06 12:45:47',1,0),
 (5,21,12,2,0,0,0,'My address','My Company','DOE','John','16, Main street','2nd floor','33133','Miami','','0102030405','','','','2026-12-06 12:45:47','2026-12-06 12:45:47',1,0),
 (6,8,0,0,0,2,0,'accessories_supplier','Accessories and Co','accessories','accessories','42 Avenue Maréchal Soult','','64990','Bayonne','','0102030405','','','','2026-12-06 12:45:47','2026-12-06 12:45:47',1,0),
-(7,14,0,3,0,0,0,'Mój adres','','Kowalski','Janusz','ul. Testowa 12','','62-256','Warszawa','','','','','','2026-12-20 09:33:35','2026-12-20 09:33:35',1,0);
+(7,14,0,3,0,0,0,'Mój adres','','Kowalski','Janusz','ul. Testowa 12','','62-256','Warszawa','','','','','','2026-12-20 09:33:35','2026-12-20 09:33:35',1,0),
+(8,14,0,4,0,0,0,'Pan','','Graba','Andrzej','Testowa 8','','21-030','Testowe','','','','','','2026-12-28 13:29:38','2026-12-28 13:29:38',1,0);
 /*!40000 ALTER TABLE `ps_address` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -1266,7 +1267,7 @@ CREATE TABLE `ps_admin_filter` (
   `filter_id` varchar(191) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `admin_filter_search_id_idx` (`employee`,`shop`,`controller`,`action`,`filter_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1285,7 +1286,10 @@ INSERT INTO `ps_admin_filter` VALUES
 (6,1,1,'','','{\"limit\":50,\"orderBy\":\"id_meta\",\"sortOrder\":\"asc\",\"filters\":[]}','meta'),
 (7,1,1,'','','{\"limit\":50,\"orderBy\":\"id_search_engine\",\"sortOrder\":\"asc\",\"filters\":[]}','search_engine'),
 (8,1,1,'','','{\"limit\":50,\"orderBy\":\"id_zone\",\"sortOrder\":\"asc\",\"filters\":[]}','zone'),
-(9,1,1,'','','{\"limit\":50,\"orderBy\":\"position\",\"sortOrder\":\"asc\",\"filters\":[]}','carrier');
+(9,1,1,'','','{\"limit\":50,\"orderBy\":\"position\",\"sortOrder\":\"asc\",\"filters\":[]}','carrier'),
+(10,1,1,'','','{\"orderBy\":\"position\",\"sortOrder\":\"asc\",\"limit\":50,\"filters\":{\"id_cms_category_parent\":1}}','cms_page_category'),
+(11,1,1,'','','{\"orderBy\":\"position\",\"sortOrder\":\"asc\",\"limit\":50,\"filters\":{\"id_cms_category_parent\":1}}','cms_page'),
+(12,1,1,'','','{\"limit\":50,\"orderBy\":\"id_order\",\"sortOrder\":\"DESC\",\"filters\":[]}','order');
 /*!40000 ALTER TABLE `ps_admin_filter` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -3013,7 +3017,7 @@ CREATE TABLE `ps_cart` (
   KEY `id_shop_group` (`id_shop_group`),
   KEY `id_shop_2` (`id_shop`,`date_upd`),
   KEY `id_shop` (`id_shop`,`date_add`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3029,7 +3033,9 @@ INSERT INTO `ps_cart` VALUES
 (3,1,1,2,'{\"3\":\"2,\"}',1,5,5,1,2,1,'b44a6d9efd7a0076a0fbce6b15eaf3b1',0,0,'',0,0,'2026-12-06 12:45:47','2026-12-06 12:45:47',NULL),
 (4,1,1,2,'{\"3\":\"2,\"}',1,5,5,1,2,1,'b44a6d9efd7a0076a0fbce6b15eaf3b1',0,0,'',0,0,'2026-12-06 12:45:47','2026-12-06 12:45:47',NULL),
 (5,1,1,2,'{\"3\":\"2,\"}',1,5,5,1,2,1,'b44a6d9efd7a0076a0fbce6b15eaf3b1',0,0,'',0,0,'2026-12-06 12:45:47','2026-12-06 12:45:47',NULL),
-(6,1,1,5,'{\"7\":\"5,\"}',1,7,7,3,3,3,'0826aa0894caf34be1c5b7639e9611cc',0,0,'',0,0,'2026-12-06 14:03:17','2026-12-20 09:34:22','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":true,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-payment-step\":{\"step_is_reachable\":true,\"step_is_complete\":false},\"checksum\":\"0dd6939d0ea93d540ca6952e8ecb012a5a38d31d\"}');
+(6,1,1,5,'{\"7\":\"5,\"}',1,7,7,3,3,3,'0826aa0894caf34be1c5b7639e9611cc',0,0,'',0,0,'2026-12-06 14:03:17','2026-12-20 09:34:22','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":true,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-payment-step\":{\"step_is_reachable\":true,\"step_is_complete\":false},\"checksum\":\"0dd6939d0ea93d540ca6952e8ecb012a5a38d31d\"}'),
+(7,1,1,6,'{\"8\":\"6,\"}',1,8,8,3,4,4,'e418e5d476baf46ef00a5e3113b6b15d',0,0,'',0,0,'2026-12-28 13:28:09','2026-12-28 13:29:50','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":true,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-payment-step\":{\"step_is_reachable\":true,\"step_is_complete\":false},\"checksum\":\"9419a1285511f66e7c1429c13221d4bd9fbe1b06\"}'),
+(8,1,1,5,'{\"8\":\"5,\"}',1,8,8,3,4,4,'e418e5d476baf46ef00a5e3113b6b15d',0,0,'',0,0,'2026-12-28 13:33:36','2026-12-28 13:34:37','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":true,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-payment-step\":{\"step_is_reachable\":true,\"step_is_complete\":false},\"checksum\":\"dfb770e1ecd9e9787e1b20866f5a0c252889b1f1\"}');
 /*!40000 ALTER TABLE `ps_cart` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -3101,7 +3107,10 @@ INSERT INTO `ps_cart_product` VALUES
 (5,10,3,1,25,0,1,'0000-00-00 00:00:00'),
 (6,23,0,1,0,0,1,'2026-12-06 14:03:33'),
 (6,25,0,1,0,0,1,'2026-12-06 14:03:17'),
-(6,27,0,1,43,0,1,'2026-12-06 14:03:26');
+(6,27,0,1,43,0,1,'2026-12-06 14:03:26'),
+(7,26,0,1,40,0,1,'2026-12-28 13:28:09'),
+(8,21,0,1,0,0,1,'2026-12-28 13:33:36'),
+(8,23,0,1,0,0,2,'2026-12-28 13:33:47');
 /*!40000 ALTER TABLE `ps_cart_product` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -3740,7 +3749,7 @@ CREATE TABLE `ps_cms` (
   `active` tinyint(1) unsigned NOT NULL DEFAULT 0,
   `indexation` tinyint(1) unsigned NOT NULL DEFAULT 1,
   PRIMARY KEY (`id_cms`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3751,11 +3760,14 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_cms` WRITE;
 /*!40000 ALTER TABLE `ps_cms` DISABLE KEYS */;
 INSERT INTO `ps_cms` VALUES
-(1,1,0,1,0),
-(2,1,1,1,0),
-(3,1,2,1,0),
-(4,1,3,1,0),
-(5,1,4,1,0);
+(1,1,0,0,0),
+(2,1,1,0,0),
+(3,1,2,0,0),
+(4,1,3,0,0),
+(5,1,4,0,0),
+(6,1,5,1,0),
+(7,1,6,1,0),
+(8,1,7,1,0);
 /*!40000 ALTER TABLE `ps_cms` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -3897,7 +3909,13 @@ INSERT INTO `ps_cms_lang` VALUES
 (4,1,1,'About us','','Learn more about us','<h2>About us</h2>\r\n<h3>Our company</h3><p>Our company</p>\r\n<h3>Our team</h3><p>Our team</p>\r\n<h3>Informations</h3><p>Informations</p>','about-us'),
 (4,2,1,'About us','','Learn more about us','<h1 class=\"page-heading bottom-indent\">About us</h1>\n<div class=\"row\">\n<div class=\"col-xs-12 col-sm-4\">\n<div class=\"cms-block\">\n<h3 class=\"page-subheading\">Our company</h3>\n<p><strong class=\"dark\">Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididun.</strong></p>\n<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. Lorem ipsum dolor sit amet conse ctetur adipisicing elit.</p>\n<ul class=\"list-1\">\n<li><em class=\"icon-ok\"></em>Top quality products</li>\n<li><em class=\"icon-ok\"></em>Best customer service</li>\n<li><em class=\"icon-ok\"></em>30-days money back guarantee</li>\n</ul>\n</div>\n</div>\n<div class=\"col-xs-12 col-sm-4\">\n<div class=\"cms-box\">\n<h3 class=\"page-subheading\">Our team</h3>\n<p><strong class=\"dark\">Lorem set sint occaecat cupidatat non </strong></p>\n<p>Eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>\n</div>\n</div>\n<div class=\"col-xs-12 col-sm-4\">\n<div class=\"cms-box\">\n<h3 class=\"page-subheading\">Testimonials</h3>\n<div class=\"testimonials\">\n<div class=\"inner\"><span class=\"before\">“</span>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim.<span class=\"after\">”</span></div>\n</div>\n<p><strong class=\"dark\">Lorem ipsum dolor sit</strong></p>\n<div class=\"testimonials\">\n<div class=\"inner\"><span class=\"before\">“</span>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod.<span class=\"after\">”</span></div>\n</div>\n<p><strong class=\"dark\">Ipsum dolor sit</strong></p>\n</div>\n</div>\n</div>','about-us'),
 (5,1,1,'Secure payment','','Our secure payment mean','<h2>Secure payment</h2>\r\n<h3>Our secure payment</h3><p>With SSL</p>\r\n<h3>Using Visa/Mastercard/Paypal</h3><p>About this services</p>','secure-payment'),
-(5,2,1,'Secure payment','','Our secure payment method','<h2>Secure payment</h2>\r\n<h3>Our secure payment</h3><p>With SSL</p>\r\n<h3>Using Visa/Mastercard/Paypal</h3><p>About this service</p>','secure-payment');
+(5,2,1,'Secure payment','','Our secure payment method','<h2>Secure payment</h2>\r\n<h3>Our secure payment</h3><p>With SSL</p>\r\n<h3>Using Visa/Mastercard/Paypal</h3><p>About this service</p>','secure-payment'),
+(6,1,1,'Regulamin','Regulamin - wersja edukacyjna','Regulamin sklepu internetowego Ziarno&Kawa','<p>Regulamin sklepu Ziarno &amp; Kawa (wersja edukacyjna)<br />1. Sklep ma charakter wyłącznie testowy / edukacyjny na potrzeby zajęć CMS Lab.<br />2. Zamówienia składane w sklepie nie są realizowane, a płatności mają charakter testowy.<br />3. Wszystkie ceny podane w sklepie są cenami brutto wyrażonymi w PLN (zawierają VAT).<br />4. Konsument ma prawo do odstąpienia od umowy w terminie 14 dni bez podania przyczyny.</p>','regulamin'),
+(6,2,1,'Regulamin','','','','regulamin'),
+(7,1,1,'Polityka prywatności','Polityka prywatności - wersja edukacyjna','polityka-prywatności','<p>Polityka prywatności (wersja edukacyjna)<br />1. Administratorem danych testowych jest fikcyjna firma Ziarno &amp; Kawa.<br />2. Dane wprowadzane podczas składania zamówień testowych służą wyłącznie do prezentacji działania sklepu.<br />3. Nie należy podawać prawdziwych danych osobowych ani danych kart płatniczych.<br />4. Dane są przechowywane wyłącznie w lokalnej bazie danych środowiska laboratoryjnego.</p>','polityka-prywatnosci'),
+(7,2,1,'Polityka prywatności','','','','polityka-prywatnosci'),
+(8,1,1,'Prawo odstąpienia od umowy','Prawo odstąpienia od umowy - wersja edukacyjna','prawo-odstapienia-od-umowy','<p>Prawo odstąpienia od umowy (wersja edukacyjna) Konsument ma prawo odstąpić od niniejszej umowy w terminie 14 dni bez podania jakiejkolwiek przyczyny.</p>\n<p>Wzór formularza odstąpienia od umowy:</p>\n<p>- Adresat: Ziarno &amp; Kawa (sklep testowy), ul. Testowa 1, Warszawa, demo@ziarnoikawa.pl<br />- Ja/My(*) niniejszym informuję/informujemy(*) o moim/naszym odstąpieniu od umowy sprzedaży następujących rzeczy: [...]<br />- Data zawarcia umowy(*)/odbioru(*): [...] <br />- Imię i nazwisko konsumenta(-ów): [...]<br />- Adres konsumenta(-ów): [...]<br />- Podpis konsumenta(-ów) / Data: [...] <br />(*) Niepotrzebne skreślić.</p>','prawo-odstapienia-od-umowy'),
+(8,2,1,'Prawo odstąpienia od umowy','','','','prawo-odstapienia-od-umowy');
 /*!40000 ALTER TABLE `ps_cms_lang` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -3989,7 +4007,10 @@ INSERT INTO `ps_cms_shop` VALUES
 (2,1),
 (3,1),
 (4,1),
-(5,1);
+(5,1),
+(6,1),
+(7,1),
+(8,1);
 /*!40000 ALTER TABLE `ps_cms_shop` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4014,7 +4035,7 @@ CREATE TABLE `ps_configuration` (
   KEY `name` (`name`),
   KEY `id_shop` (`id_shop`),
   KEY `id_shop_group` (`id_shop_group`)
-) ENGINE=InnoDB AUTO_INCREMENT=506 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=508 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4036,7 +4057,7 @@ INSERT INTO `ps_configuration` VALUES
 (9,NULL,NULL,'PS_DEFAULT_LANGUAGE_URL_PREFIX',NULL,'0000-00-00 00:00:00','2026-12-06 14:08:48'),
 (10,NULL,NULL,'PS_ORDER_OUT_OF_STOCK','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (11,NULL,NULL,'PS_LAST_QTIES','3','0000-00-00 00:00:00','0000-00-00 00:00:00'),
-(12,NULL,NULL,'PS_CONDITIONS','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
+(12,NULL,NULL,'PS_CONDITIONS','1','0000-00-00 00:00:00','2026-12-28 13:25:48'),
 (13,NULL,NULL,'PS_RECYCLABLE_PACK','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (14,NULL,NULL,'PS_GIFT_WRAPPING','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (15,NULL,NULL,'PS_GIFT_WRAPPING_PRICE','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
@@ -4101,7 +4122,7 @@ INSERT INTO `ps_configuration` VALUES
 (74,NULL,NULL,'PS_1_3_UPDATE_DATE','2011-12-27 10:20:42','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (75,NULL,NULL,'PS_PRICE_ROUND_MODE','2','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (76,NULL,NULL,'PS_1_3_2_UPDATE_DATE','2011-12-27 10:20:42','0000-00-00 00:00:00','0000-00-00 00:00:00'),
-(77,NULL,NULL,'PS_CONDITIONS_CMS_ID','3','0000-00-00 00:00:00','0000-00-00 00:00:00'),
+(77,NULL,NULL,'PS_CONDITIONS_CMS_ID','6','0000-00-00 00:00:00','2026-12-28 13:25:48'),
 (78,NULL,NULL,'PS_VOLUME_UNIT','L','0000-00-00 00:00:00','2026-12-06 13:08:23'),
 (79,NULL,NULL,'PS_CIPHER_ALGORITHM','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (80,NULL,NULL,'PS_ATTRIBUTE_CATEGORY_DISPLAY','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
@@ -4133,7 +4154,7 @@ INSERT INTO `ps_configuration` VALUES
 (106,NULL,NULL,'PS_JS_THEME_CACHE','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (107,NULL,NULL,'PS_HTACCESS_CACHE_CONTROL','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (108,NULL,NULL,'PS_DIMENSION_UNIT','cm','0000-00-00 00:00:00','0000-00-00 00:00:00'),
-(109,NULL,NULL,'PS_GUEST_CHECKOUT_ENABLED','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
+(109,NULL,NULL,'PS_GUEST_CHECKOUT_ENABLED','1','0000-00-00 00:00:00','2026-12-28 13:25:48'),
 (110,NULL,NULL,'PS_DISPLAY_SUPPLIERS','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (111,NULL,NULL,'PS_DISPLAY_MANUFACTURERS','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (112,NULL,NULL,'PS_DISPLAY_BEST_SELLERS','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
@@ -4300,10 +4321,10 @@ INSERT INTO `ps_configuration` VALUES
 (273,NULL,NULL,'PS_CUSTOMER_BIRTHDATE','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (274,NULL,NULL,'PS_PACK_STOCK_TYPE','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (275,NULL,NULL,'PS_LOG_MODULE_PERFS_MODULO','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
-(276,NULL,NULL,'PS_DISALLOW_HISTORY_REORDERING','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
+(276,NULL,NULL,'PS_DISALLOW_HISTORY_REORDERING',NULL,'0000-00-00 00:00:00','2026-12-28 13:25:48'),
 (277,NULL,NULL,'PS_DISPLAY_PRODUCT_WEIGHT','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (278,NULL,NULL,'PS_PRODUCT_WEIGHT_PRECISION','2','0000-00-00 00:00:00','0000-00-00 00:00:00'),
-(279,NULL,NULL,'PS_ORDER_RECALCULATE_SHIPPING','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
+(279,NULL,NULL,'PS_ORDER_RECALCULATE_SHIPPING','1','0000-00-00 00:00:00','2026-12-28 13:25:48'),
 (280,NULL,NULL,'PS_MAINTENANCE_TEXT','','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (281,NULL,NULL,'PS_PRODUCT_SHORT_DESC_LIMIT','800','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (282,NULL,NULL,'PS_LABEL_IN_STOCK_PRODUCTS','In Stock','0000-00-00 00:00:00','0000-00-00 00:00:00'),
@@ -4319,7 +4340,7 @@ INSERT INTO `ps_configuration` VALUES
 (292,NULL,NULL,'PS_SECURITY_PASSWORD_POLICY_MAXIMUM_LENGTH','72','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (293,NULL,NULL,'PS_SECURITY_PASSWORD_POLICY_MINIMUM_LENGTH','8','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (294,NULL,NULL,'PS_SECURITY_PASSWORD_POLICY_MINIMUM_SCORE','3','0000-00-00 00:00:00','0000-00-00 00:00:00'),
-(295,NULL,NULL,'PS_ENABLE_BACKORDER_STATUS','0','0000-00-00 00:00:00','0000-00-00 00:00:00'),
+(295,NULL,NULL,'PS_ENABLE_BACKORDER_STATUS',NULL,'0000-00-00 00:00:00','2026-12-28 13:25:48'),
 (296,NULL,NULL,'PS_PRODUCT_REDIRECTION_DEFAULT','404','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (297,NULL,NULL,'PS_AVIF_QUALITY','90','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 (298,NULL,NULL,'PS_IMAGE_FORMAT','jpg','0000-00-00 00:00:00','0000-00-00 00:00:00'),
@@ -4509,7 +4530,7 @@ INSERT INTO `ps_configuration` VALUES
 (491,NULL,NULL,'PS_PSX_FIREBASE_REFRESH_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-06 12:55:48'),
 (492,NULL,NULL,'PS_PSX_FIREBASE_REFRESH_DATE','2026-12-06 12:55:48','2026-12-06 12:55:48','2026-12-06 12:55:48'),
 (493,NULL,NULL,'PS_ACCOUNTS_FIREBASE_ID_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-06 12:55:48'),
-(494,NULL,NULL,'PS_ACCOUNTS_FIREBASE_REFRESH_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-20 09:34:39'),
+(494,NULL,NULL,'PS_ACCOUNTS_FIREBASE_REFRESH_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-28 13:34:50'),
 (495,NULL,NULL,'PS_SHOWCASECARD_ATTRIBUTES_CLOSED','1','2026-12-06 13:51:47','2026-12-06 13:51:47'),
 (496,NULL,NULL,'PS_ALLOW_ACCENTED_CHARS_URL',NULL,'2026-12-06 14:08:28','2026-12-06 14:08:48'),
 (497,NULL,NULL,'PS_HTACCESS_DISABLE_MULTIVIEWS',NULL,'2026-12-06 14:08:28','2026-12-06 14:08:48'),
@@ -4520,7 +4541,9 @@ INSERT INTO `ps_configuration` VALUES
 (502,NULL,NULL,'BANK_WIRE_OWNER','Ziarno i kawa test','2026-12-20 09:31:59','2026-12-20 09:31:59'),
 (503,NULL,NULL,'BANK_WIRE_ADDRESS','Bank testowy, ul. Testowa 1, Warszawa','2026-12-20 09:31:59','2026-12-20 09:31:59'),
 (504,NULL,NULL,'BANK_WIRE_RESERVATION_DAYS','0','2026-12-20 09:31:59','2026-12-20 09:31:59'),
-(505,NULL,NULL,'BANK_WIRE_CUSTOM_TEXT',NULL,'2026-12-20 09:31:59','2026-12-20 09:31:59');
+(505,NULL,NULL,'BANK_WIRE_CUSTOM_TEXT',NULL,'2026-12-20 09:31:59','2026-12-20 09:31:59'),
+(506,NULL,NULL,'PS_FINAL_SUMMARY_ENABLED',NULL,'2026-12-28 13:25:48','2026-12-28 13:25:48'),
+(507,NULL,NULL,'PS_SHIP_WHEN_AVAILABLE',NULL,'2026-12-28 13:25:48','2026-12-28 13:25:48');
 /*!40000 ALTER TABLE `ps_configuration` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4545,7 +4568,7 @@ CREATE TABLE `ps_configuration_kpi` (
   KEY `name` (`name`),
   KEY `id_shop` (`id_shop`),
   KEY `id_shop_group` (`id_shop_group`)
-) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4599,7 +4622,15 @@ INSERT INTO `ps_configuration_kpi` VALUES
 (41,NULL,NULL,'EMPTY_CATEGORIES','3','2026-12-06 13:10:13','2026-12-06 13:13:46'),
 (42,NULL,NULL,'EMPTY_CATEGORIES_EXPIRE','1796566426','2026-12-06 13:10:13','2026-12-06 13:13:46'),
 (43,NULL,NULL,'TOP_CATEGORY',NULL,'2026-12-06 13:10:13','2026-12-06 13:10:13'),
-(44,NULL,NULL,'TOP_CATEGORY_EXPIRE',NULL,'2026-12-06 13:10:13','2026-12-06 13:10:13');
+(44,NULL,NULL,'TOP_CATEGORY_EXPIRE',NULL,'2026-12-06 13:10:13','2026-12-06 13:10:13'),
+(45,NULL,NULL,'NETPROFIT_VISIT','0,00 zł','2026-12-28 13:24:35','2026-12-28 13:24:35'),
+(46,NULL,NULL,'NETPROFIT_VISIT_EXPIRE','1798498800','2026-12-28 13:24:35','2026-12-28 13:24:35'),
+(47,NULL,NULL,'ABANDONED_CARTS','0','2026-12-28 13:24:35','2026-12-28 13:24:35'),
+(48,NULL,NULL,'ABANDONED_CARTS_EXPIRE','1798464275','2026-12-28 13:24:35','2026-12-28 13:24:35'),
+(49,NULL,NULL,'AVG_ORDER_VALUE','0,00 zł','2026-12-28 13:24:35','2026-12-28 13:24:35'),
+(50,NULL,NULL,'AVG_ORDER_VALUE_EXPIRE','1798498800','2026-12-28 13:24:35','2026-12-28 13:24:35'),
+(51,NULL,NULL,'CONVERSION_RATE','0%','2026-12-28 13:24:35','2026-12-28 13:24:35'),
+(52,NULL,NULL,'CONVERSION_RATE_EXPIRE','1798498800','2026-12-28 13:24:35','2026-12-28 13:24:35');
 /*!40000 ALTER TABLE `ps_configuration_kpi` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4725,7 +4756,7 @@ CREATE TABLE `ps_connections` (
   KEY `id_guest` (`id_guest`),
   KEY `date_add` (`date_add`),
   KEY `id_page` (`id_page`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4740,7 +4771,9 @@ INSERT INTO `ps_connections` VALUES
 (2,1,1,3,1,1393267863,'2026-12-06 12:50:01','https://congenial-zebra-q7jjrprgwj5rf466x.github.dev/'),
 (3,1,1,3,1,1393267863,'2026-12-06 13:39:13','https://congenial-zebra-q7jjrprgwj5rf466x.github.dev/'),
 (4,1,1,3,1,1393269285,'2026-12-20 09:10:23','https://github.com/'),
-(5,1,1,4,2,1393269285,'2026-12-20 09:34:39','');
+(5,1,1,4,2,1393269285,'2026-12-20 09:34:39',''),
+(6,1,1,4,1,1393269285,'2026-12-28 13:11:29','https://github.com/'),
+(7,1,1,4,2,1393269285,'2026-12-28 13:32:36','');
 /*!40000 ALTER TABLE `ps_connections` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4793,7 +4826,7 @@ CREATE TABLE `ps_connections_source` (
   KEY `orderby` (`date_add`),
   KEY `http_referer` (`http_referer`),
   KEY `request_uri` (`request_uri`)
-) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4822,7 +4855,9 @@ INSERT INTO `ps_connections_source` VALUES
 (16,3,'https://congenial-zebra-q7jjrprgwj5rf466x.github.dev/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-06 13:42:22'),
 (17,4,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-20 09:10:23'),
 (18,4,'','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/wp-admin/','','2026-12-20 09:10:45'),
-(19,4,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-20 09:10:51');
+(19,4,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-20 09:10:51'),
+(20,6,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-28 13:11:29'),
+(21,6,'','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71087026ea20674','','2026-12-28 13:21:54');
 /*!40000 ALTER TABLE `ps_connections_source` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -6135,7 +6170,7 @@ CREATE TABLE `ps_customer` (
   KEY `id_gender` (`id_gender`),
   KEY `id_shop_group` (`id_shop_group`),
   KEY `id_shop` (`id_shop`,`date_add`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6148,7 +6183,8 @@ LOCK TABLES `ps_customer` WRITE;
 INSERT INTO `ps_customer` VALUES
 (1,1,1,1,3,1,0,'','','','Anonymous','Anonymous','anonymous@psgdpr.com','$2y$12$5pFmN2d0EG7FOECXJ8A0YeeIta1QVH3ptMCbz6P7U4gbKFID4qhwW','2026-12-06 06:45:36','0000-00-00',0,'','0000-00-00 00:00:00',0,'',0.000000,0,0,'e37c5b4907e053dbe42bcc740b08e5b2','',0,0,0,'2026-12-06 12:45:36','2026-12-06 12:45:36','','0000-00-00 00:00:00'),
 (2,1,1,1,3,1,0,'','','','John','DOE','pub@prestashop.com','$2y$12$.PylCcHhWbf3gBMDe3oFdeHwCLwAB89M7cU9ySJfyQXiPcA1dEviy','2026-12-06 06:45:47','1970-01-15',1,'','2013-12-13 08:19:15',1,'',0.000000,0,0,'5eb197d967046096554b03bfb98e89f3','',1,0,0,'2026-12-06 12:45:47','2026-12-06 12:45:47','','0000-00-00 00:00:00'),
-(3,1,1,1,2,1,0,'','','','Janusz','Kowalski','januszkowalski@gmail.com','$2y$12$W8rLY3evohvxOHzM7Kk7bOz/qPAXNHldsKF6i6hFL8Ut/FGUc6WNi','2026-12-20 03:33:04','0000-00-00',0,'','0000-00-00 00:00:00',0,'',0.000000,0,0,'0826aa0894caf34be1c5b7639e9611cc','',1,1,0,'2026-12-20 09:33:04','2026-12-20 09:33:04','','0000-00-00 00:00:00');
+(3,1,1,1,2,1,0,'','','','Janusz','Kowalski','januszkowalski@gmail.com','$2y$12$W8rLY3evohvxOHzM7Kk7bOz/qPAXNHldsKF6i6hFL8Ut/FGUc6WNi','2026-12-20 03:33:04','0000-00-00',0,'','0000-00-00 00:00:00',0,'',0.000000,0,0,'0826aa0894caf34be1c5b7639e9611cc','',1,1,0,'2026-12-20 09:33:04','2026-12-20 09:33:04','','0000-00-00 00:00:00'),
+(4,1,1,1,3,1,0,'','','','Andrzej','Graba','Andrzejgraba@gmail.com','$2y$12$A8GW3vu9.o6EfjiXRwrUz.VNJ0yzIo.XGxi3qeeU9yG.ejc2/eFxq','2026-12-28 07:27:34','1992-02-08',0,'','0000-00-00 00:00:00',0,'',0.000000,0,0,'e418e5d476baf46ef00a5e3113b6b15d','',1,0,0,'2026-12-28 13:27:34','2026-12-28 13:27:34','','0000-00-00 00:00:00');
 /*!40000 ALTER TABLE `ps_customer` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -6180,7 +6216,8 @@ LOCK TABLES `ps_customer_group` WRITE;
 INSERT INTO `ps_customer_group` VALUES
 (3,2),
 (1,3),
-(2,3);
+(2,3),
+(4,3);
 /*!40000 ALTER TABLE `ps_customer_group` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -6264,7 +6301,7 @@ CREATE TABLE `ps_customer_session` (
   `date_add` datetime NOT NULL,
   `date_upd` datetime NOT NULL,
   PRIMARY KEY (`id_customer_session`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6274,6 +6311,8 @@ CREATE TABLE `ps_customer_session` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_customer_session` WRITE;
 /*!40000 ALTER TABLE `ps_customer_session` DISABLE KEYS */;
+INSERT INTO `ps_customer_session` VALUES
+(3,4,'8bed5184fb2f7caee73ea1d9742941a9a60142a4','2026-12-28 13:33:19','2026-12-28 13:34:52');
 /*!40000 ALTER TABLE `ps_customer_session` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -6619,7 +6658,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_employee` WRITE;
 /*!40000 ALTER TABLE `ps_employee` DISABLE KEYS */;
 INSERT INTO `ps_employee` VALUES
-(1,1,1,'Doe','John','demo@ziarnoikawa.pl','$2y$12$9kKe7.SlD3MmX0jGe0sRhe89.jsoctSps6DYCYCIfFI/s48ux3jCu','2026-12-06 06:45:35','2026-11-06','2026-12-06','0000-00-00','0000-00-00',1,NULL,NULL,'default','theme.css',1,0,1,1,NULL,5,0,2,'2026-12-20',NULL,'0000-00-00 00:00:00',0);
+(1,1,1,'Doe','John','demo@ziarnoikawa.pl','$2y$12$9kKe7.SlD3MmX0jGe0sRhe89.jsoctSps6DYCYCIfFI/s48ux3jCu','2026-12-06 06:45:35','2026-11-06','2026-12-06','0000-00-00','0000-00-00',1,NULL,NULL,'default','theme.css',1,0,1,1,NULL,5,0,2,'2026-12-28',NULL,'0000-00-00 00:00:00',0);
 /*!40000 ALTER TABLE `ps_employee` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -7159,7 +7198,7 @@ CREATE TABLE `ps_ganalytics` (
   PRIMARY KEY (`id_google_analytics`),
   KEY `id_order` (`id_order`),
   KEY `sent` (`sent`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -7170,7 +7209,9 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_ganalytics` WRITE;
 /*!40000 ALTER TABLE `ps_ganalytics` DISABLE KEYS */;
 INSERT INTO `ps_ganalytics` VALUES
-(1,6,0,1,0,NULL,'2026-12-20 08:34:39');
+(1,6,0,1,0,NULL,'2026-12-20 08:34:39'),
+(2,7,0,1,0,NULL,'2026-12-28 12:31:54'),
+(3,8,0,1,0,NULL,'2026-12-28 12:34:50');
 /*!40000 ALTER TABLE `ps_ganalytics` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -7199,7 +7240,9 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_ganalytics_data` WRITE;
 /*!40000 ALTER TABLE `ps_ganalytics_data` DISABLE KEYS */;
 INSERT INTO `ps_ganalytics_data` VALUES
-(6,1,'[\"gtag(\\\"event\\\", \\\"add_shipping_info\\\", {\\\"send_to\\\": false, \\\"currency\\\": \\\"PLN\\\", \\\"value\\\": 157.31999999999999, \\\"shipping_tier\\\": \\\"Kurier\\\"});\"]');
+(6,1,'[\"gtag(\\\"event\\\", \\\"add_shipping_info\\\", {\\\"send_to\\\": false, \\\"currency\\\": \\\"PLN\\\", \\\"value\\\": 157.31999999999999, \\\"shipping_tier\\\": \\\"Kurier\\\"});\"]'),
+(7,1,'[\"gtag(\\\"event\\\", \\\"add_shipping_info\\\", {\\\"send_to\\\": false, \\\"currency\\\": \\\"PLN\\\", \\\"value\\\": 55.350000000000001, \\\"shipping_tier\\\": \\\"Odbi\\u00f3r osobisty\\\"});\"]'),
+(8,1,'[\"gtag(\\\"event\\\", \\\"add_shipping_info\\\", {\\\"send_to\\\": false, \\\"currency\\\": \\\"PLN\\\", \\\"value\\\": 110.88, \\\"shipping_tier\\\": \\\"Kurier\\\"});\"]');
 /*!40000 ALTER TABLE `ps_ganalytics_data` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -7448,7 +7491,7 @@ CREATE TABLE `ps_guest` (
   KEY `id_customer` (`id_customer`),
   KEY `id_operating_system` (`id_operating_system`),
   KEY `id_web_browser` (`id_web_browser`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -7462,7 +7505,7 @@ INSERT INTO `ps_guest` VALUES
 (1,0,0,2,0,0,0,0,0,0,0,0,0,0,'',0),
 (2,0,0,0,0,0,0,0,0,0,0,0,0,0,'',0),
 (3,6,11,3,0,0,0,0,0,0,0,0,0,0,'pl',0),
-(4,6,11,0,0,0,0,0,0,0,0,0,0,0,'pl',0);
+(4,6,11,4,0,0,0,0,0,0,0,0,0,0,'pl',0);
 /*!40000 ALTER TABLE `ps_guest` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -10029,6 +10072,12 @@ CREATE TABLE `ps_layered_filter_block` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_layered_filter_block` WRITE;
 /*!40000 ALTER TABLE `ps_layered_filter_block` DISABLE KEYS */;
+INSERT INTO `ps_layered_filter_block` VALUES
+('2a89220913d268276100b52f3a150d27','a:1:{s:7:\"filters\";a:10:{i:0;a:7:{s:9:\"type_lite\";s:12:\"availability\";s:4:\"type\";s:12:\"availability\";s:6:\"id_key\";i:0;s:4:\"name\";s:13:\"Dostępność\";s:6:\"values\";a:2:{i:2;a:2:{s:4:\"name\";s:11:\"W magazynie\";s:3:\"nbr\";i:8;}i:0;a:2:{s:4:\"name\";s:12:\"Niedostępne\";s:3:\"nbr\";i:0;}}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:1;a:7:{s:9:\"type_lite\";s:6:\"extras\";s:4:\"type\";s:6:\"extras\";s:6:\"id_key\";i:0;s:4:\"name\";s:6:\"Wybory\";s:6:\"values\";a:3:{s:4:\"sale\";a:2:{s:4:\"name\";s:10:\"Wyprzedaż\";s:3:\"nbr\";i:0;}s:3:\"new\";a:2:{s:4:\"name\";s:12:\"Nowy produkt\";s:3:\"nbr\";i:0;}s:8:\"discount\";a:2:{s:4:\"name\";s:11:\"Przeceniony\";s:3:\"nbr\";i:0;}}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:2;a:12:{s:9:\"type_lite\";s:5:\"price\";s:4:\"type\";s:5:\"price\";s:6:\"id_key\";i:0;s:4:\"name\";s:4:\"Cena\";s:3:\"max\";d:0;s:3:\"min\";d:0;s:4:\"unit\";s:3:\"zł\";s:14:\"specifications\";a:11:{s:6:\"symbol\";a:11:{i:0;s:1:\",\";i:1;s:2:\" \";i:2;s:1:\";\";i:3;s:1:\"%\";i:4;s:1:\"-\";i:5;s:1:\"+\";i:6;s:1:\"E\";i:7;s:2:\"×\";i:8;s:3:\"‰\";i:9;s:3:\"∞\";i:10;s:3:\"NaN\";}s:12:\"currencyCode\";s:3:\"PLN\";s:14:\"currencySymbol\";s:3:\"zł\";s:13:\"numberSymbols\";a:11:{i:0;s:1:\",\";i:1;s:2:\" \";i:2;s:1:\";\";i:3;s:1:\"%\";i:4;s:1:\"-\";i:5;s:1:\"+\";i:6;s:1:\"E\";i:7;s:2:\"×\";i:8;s:3:\"‰\";i:9;s:3:\"∞\";i:10;s:3:\"NaN\";}s:15:\"positivePattern\";s:12:\"#,##0.00 ¤\";s:15:\"negativePattern\";s:13:\"-#,##0.00 ¤\";s:17:\"maxFractionDigits\";i:2;s:17:\"minFractionDigits\";i:2;s:12:\"groupingUsed\";b:1;s:16:\"primaryGroupSize\";i:3;s:18:\"secondaryGroupSize\";i:3;}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:3;s:3:\"nbr\";i:8;s:5:\"value\";N;}i:3;a:7:{s:9:\"type_lite\";s:8:\"category\";s:4:\"type\";s:8:\"category\";s:6:\"id_key\";i:0;s:4:\"name\";s:9:\"Kategorie\";s:6:\"values\";a:0:{}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:4;a:10:{s:9:\"type_lite\";s:18:\"id_attribute_group\";s:4:\"type\";s:18:\"id_attribute_group\";s:6:\"id_key\";i:2;s:4:\"name\";s:5:\"Kolor\";s:14:\"is_color_group\";b:1;s:6:\"values\";a:2:{i:8;a:5:{s:4:\"name\";s:6:\"Biały\";s:3:\"nbr\";i:3;s:8:\"url_name\";N;s:10:\"meta_title\";N;s:5:\"color\";s:7:\"#ffffff\";}i:11;a:5:{s:4:\"name\";s:6:\"czarny\";s:3:\"nbr\";i:3;s:8:\"url_name\";N;s:10:\"meta_title\";N;s:5:\"color\";s:7:\"#434A54\";}}s:8:\"url_name\";N;s:10:\"meta_title\";N;s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:5;a:9:{s:9:\"type_lite\";s:10:\"id_feature\";s:4:\"type\";s:10:\"id_feature\";s:6:\"id_key\";i:1;s:6:\"values\";a:2:{i:3;a:4:{s:3:\"nbr\";i:4;s:4:\"name\";s:7:\"Ceramic\";s:8:\"url_name\";N;s:10:\"meta_title\";N;}i:1;a:4:{s:3:\"nbr\";i:3;s:4:\"name\";s:9:\"Poliester\";s:8:\"url_name\";N;s:10:\"meta_title\";N;}}s:4:\"name\";s:11:\"Composition\";s:8:\"url_name\";N;s:10:\"meta_title\";N;s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:6;a:9:{s:9:\"type_lite\";s:10:\"id_feature\";s:4:\"type\";s:10:\"id_feature\";s:6:\"id_key\";i:2;s:6:\"values\";a:1:{i:9;a:4:{s:3:\"nbr\";i:3;s:4:\"name\";s:15:\"Removable cover\";s:8:\"url_name\";N;s:10:\"meta_title\";N;}}s:4:\"name\";s:14:\"Właściwość\";s:8:\"url_name\";N;s:10:\"meta_title\";N;s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:7;a:7:{s:9:\"type_lite\";s:12:\"manufacturer\";s:4:\"type\";s:12:\"manufacturer\";s:6:\"id_key\";i:0;s:4:\"name\";s:5:\"Marka\";s:6:\"values\";a:1:{i:1;a:2:{s:4:\"name\";s:13:\"Studio Design\";s:3:\"nbr\";i:7;}}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:8;a:7:{s:9:\"type_lite\";s:9:\"condition\";s:4:\"type\";s:9:\"condition\";s:6:\"id_key\";i:0;s:4:\"name\";s:5:\"Stan:\";s:6:\"values\";a:3:{s:3:\"new\";a:2:{s:4:\"name\";s:4:\"Nowy\";s:3:\"nbr\";i:8;}s:4:\"used\";a:2:{s:4:\"name\";s:8:\"Używane\";s:3:\"nbr\";i:0;}s:11:\"refurbished\";a:2:{s:4:\"name\";s:9:\"Odnowione\";s:3:\"nbr\";i:0;}}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:9;a:12:{s:9:\"type_lite\";s:6:\"weight\";s:4:\"type\";s:6:\"weight\";s:6:\"id_key\";i:0;s:4:\"name\";s:4:\"Waga\";s:3:\"max\";d:0.29999999999999999;s:3:\"min\";d:0.29999999999999999;s:4:\"unit\";s:2:\"kg\";s:14:\"specifications\";N;s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:3;s:5:\"value\";N;s:3:\"nbr\";i:8;}}}'),
+('4fba7f4aad66ea36a9e706aad8268d5c','a:1:{s:7:\"filters\";a:0:{}}'),
+('a25abd208bf09fdf30a19813276e9ac3','a:1:{s:7:\"filters\";a:0:{}}'),
+('bd01531495ee50ecf2e9e530071a519c','a:1:{s:7:\"filters\";a:0:{}}'),
+('ebc1837d84d648bfd8ddc62c2679f2cc','a:1:{s:7:\"filters\";a:11:{i:0;a:7:{s:9:\"type_lite\";s:12:\"availability\";s:4:\"type\";s:12:\"availability\";s:6:\"id_key\";i:0;s:4:\"name\";s:13:\"Dostępność\";s:6:\"values\";a:2:{i:2;a:2:{s:4:\"name\";s:11:\"W magazynie\";s:3:\"nbr\";i:11;}i:0;a:2:{s:4:\"name\";s:12:\"Niedostępne\";s:3:\"nbr\";i:0;}}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:1;a:7:{s:9:\"type_lite\";s:6:\"extras\";s:4:\"type\";s:6:\"extras\";s:6:\"id_key\";i:0;s:4:\"name\";s:6:\"Wybory\";s:6:\"values\";a:3:{s:4:\"sale\";a:2:{s:4:\"name\";s:10:\"Wyprzedaż\";s:3:\"nbr\";i:0;}s:3:\"new\";a:2:{s:4:\"name\";s:12:\"Nowy produkt\";s:3:\"nbr\";i:0;}s:8:\"discount\";a:2:{s:4:\"name\";s:11:\"Przeceniony\";s:3:\"nbr\";i:0;}}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:2;a:12:{s:9:\"type_lite\";s:5:\"price\";s:4:\"type\";s:5:\"price\";s:6:\"id_key\";i:0;s:4:\"name\";s:4:\"Cena\";s:3:\"max\";d:0;s:3:\"min\";d:0;s:4:\"unit\";s:3:\"zł\";s:14:\"specifications\";a:11:{s:6:\"symbol\";a:11:{i:0;s:1:\",\";i:1;s:2:\" \";i:2;s:1:\";\";i:3;s:1:\"%\";i:4;s:1:\"-\";i:5;s:1:\"+\";i:6;s:1:\"E\";i:7;s:2:\"×\";i:8;s:3:\"‰\";i:9;s:3:\"∞\";i:10;s:3:\"NaN\";}s:12:\"currencyCode\";s:3:\"PLN\";s:14:\"currencySymbol\";s:3:\"zł\";s:13:\"numberSymbols\";a:11:{i:0;s:1:\",\";i:1;s:2:\" \";i:2;s:1:\";\";i:3;s:1:\"%\";i:4;s:1:\"-\";i:5;s:1:\"+\";i:6;s:1:\"E\";i:7;s:2:\"×\";i:8;s:3:\"‰\";i:9;s:3:\"∞\";i:10;s:3:\"NaN\";}s:15:\"positivePattern\";s:12:\"#,##0.00 ¤\";s:15:\"negativePattern\";s:13:\"-#,##0.00 ¤\";s:17:\"maxFractionDigits\";i:2;s:17:\"minFractionDigits\";i:2;s:12:\"groupingUsed\";b:1;s:16:\"primaryGroupSize\";i:3;s:18:\"secondaryGroupSize\";i:3;}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:3;s:3:\"nbr\";i:11;s:5:\"value\";N;}i:3;a:7:{s:9:\"type_lite\";s:8:\"category\";s:4:\"type\";s:8:\"category\";s:6:\"id_key\";i:0;s:4:\"name\";s:9:\"Kategorie\";s:6:\"values\";a:2:{i:7;a:2:{s:4:\"name\";s:10:\"Stationery\";s:3:\"nbr\";i:3;}i:8;a:2:{s:4:\"name\";s:16:\"Home Accessories\";s:3:\"nbr\";i:8;}}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:4;a:10:{s:9:\"type_lite\";s:18:\"id_attribute_group\";s:4:\"type\";s:18:\"id_attribute_group\";s:6:\"id_key\";i:2;s:4:\"name\";s:5:\"Kolor\";s:14:\"is_color_group\";b:1;s:6:\"values\";a:2:{i:8;a:5:{s:4:\"name\";s:6:\"Biały\";s:3:\"nbr\";i:3;s:8:\"url_name\";N;s:10:\"meta_title\";N;s:5:\"color\";s:7:\"#ffffff\";}i:11;a:5:{s:4:\"name\";s:6:\"czarny\";s:3:\"nbr\";i:3;s:8:\"url_name\";N;s:10:\"meta_title\";N;s:5:\"color\";s:7:\"#434A54\";}}s:8:\"url_name\";N;s:10:\"meta_title\";N;s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:5;a:9:{s:9:\"type_lite\";s:10:\"id_feature\";s:4:\"type\";s:10:\"id_feature\";s:6:\"id_key\";i:1;s:6:\"values\";a:3:{i:3;a:4:{s:3:\"nbr\";i:4;s:4:\"name\";s:7:\"Ceramic\";s:8:\"url_name\";N;s:10:\"meta_title\";N;}i:1;a:4:{s:3:\"nbr\";i:3;s:4:\"name\";s:9:\"Poliester\";s:8:\"url_name\";N;s:10:\"meta_title\";N;}i:5;a:4:{s:3:\"nbr\";i:3;s:4:\"name\";s:18:\"Recycled cardboard\";s:8:\"url_name\";N;s:10:\"meta_title\";N;}}s:4:\"name\";s:11:\"Composition\";s:8:\"url_name\";N;s:10:\"meta_title\";N;s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:6;a:9:{s:9:\"type_lite\";s:10:\"id_feature\";s:4:\"type\";s:10:\"id_feature\";s:6:\"id_key\";i:2;s:6:\"values\";a:2:{i:10;a:4:{s:3:\"nbr\";i:3;s:4:\"name\";s:9:\"120 pages\";s:8:\"url_name\";N;s:10:\"meta_title\";N;}i:9;a:4:{s:3:\"nbr\";i:3;s:4:\"name\";s:15:\"Removable cover\";s:8:\"url_name\";N;s:10:\"meta_title\";N;}}s:4:\"name\";s:14:\"Właściwość\";s:8:\"url_name\";N;s:10:\"meta_title\";N;s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:7;a:7:{s:9:\"type_lite\";s:12:\"manufacturer\";s:4:\"type\";s:12:\"manufacturer\";s:6:\"id_key\";i:0;s:4:\"name\";s:5:\"Marka\";s:6:\"values\";a:2:{i:1;a:2:{s:4:\"name\";s:13:\"Studio Design\";s:3:\"nbr\";i:7;}i:2;a:2:{s:4:\"name\";s:14:\"Graphic Corner\";s:3:\"nbr\";i:3;}}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:8;a:7:{s:9:\"type_lite\";s:9:\"condition\";s:4:\"type\";s:9:\"condition\";s:6:\"id_key\";i:0;s:4:\"name\";s:5:\"Stan:\";s:6:\"values\";a:3:{s:3:\"new\";a:2:{s:4:\"name\";s:4:\"Nowy\";s:3:\"nbr\";i:11;}s:4:\"used\";a:2:{s:4:\"name\";s:8:\"Używane\";s:3:\"nbr\";i:0;}s:11:\"refurbished\";a:2:{s:4:\"name\";s:9:\"Odnowione\";s:3:\"nbr\";i:0;}}s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}i:9;a:12:{s:9:\"type_lite\";s:6:\"weight\";s:4:\"type\";s:6:\"weight\";s:6:\"id_key\";i:0;s:4:\"name\";s:4:\"Waga\";s:3:\"max\";d:0.29999999999999999;s:3:\"min\";d:0.29999999999999999;s:4:\"unit\";s:2:\"kg\";s:14:\"specifications\";N;s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:3;s:5:\"value\";N;s:3:\"nbr\";i:11;}i:10;a:10:{s:9:\"type_lite\";s:18:\"id_attribute_group\";s:4:\"type\";s:18:\"id_attribute_group\";s:6:\"id_key\";i:4;s:4:\"name\";s:10:\"Paper Type\";s:14:\"is_color_group\";b:0;s:6:\"values\";a:4:{i:22;a:4:{s:4:\"name\";s:5:\"Ruled\";s:3:\"nbr\";i:3;s:8:\"url_name\";N;s:10:\"meta_title\";N;}i:23;a:4:{s:4:\"name\";s:5:\"Plain\";s:3:\"nbr\";i:3;s:8:\"url_name\";N;s:10:\"meta_title\";N;}i:24;a:4:{s:4:\"name\";s:7:\"Squared\";s:3:\"nbr\";i:3;s:8:\"url_name\";N;s:10:\"meta_title\";N;}i:25;a:4:{s:4:\"name\";s:5:\"Doted\";s:3:\"nbr\";i:3;s:8:\"url_name\";N;s:10:\"meta_title\";N;}}s:8:\"url_name\";N;s:10:\"meta_title\";N;s:17:\"filter_show_limit\";i:0;s:11:\"filter_type\";i:0;}}}');
 /*!40000 ALTER TABLE `ps_layered_filter_block` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -10530,7 +10579,7 @@ LOCK TABLES `ps_link_block` WRITE;
 /*!40000 ALTER TABLE `ps_link_block` DISABLE KEYS */;
 INSERT INTO `ps_link_block` VALUES
 (1,50,0,'{\"cms\":[false],\"product\":[\"prices-drop\",\"new-products\",\"best-sales\"],\"static\":[false]}'),
-(2,50,1,'{\"cms\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"product\":[false],\"static\":[\"contact\",\"sitemap\",\"stores\"]}');
+(2,50,1,'{\"cms\":[6,7,8],\"static\":[\"contact\",\"sitemap\",\"stores\"],\"product\":[false],\"category\":[false]}');
 /*!40000 ALTER TABLE `ps_link_block` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -10562,7 +10611,7 @@ LOCK TABLES `ps_link_block_lang` WRITE;
 INSERT INTO `ps_link_block_lang` VALUES
 (1,1,'Products',NULL),
 (1,2,'Products',NULL),
-(2,1,'Our company',NULL),
+(2,1,'Informacje',NULL),
 (2,2,'Our company',NULL);
 /*!40000 ALTER TABLE `ps_link_block_lang` ENABLE KEYS */;
 UNLOCK TABLES;
@@ -10678,7 +10727,7 @@ CREATE TABLE `ps_log` (
   `date_add` datetime NOT NULL,
   `date_upd` datetime NOT NULL,
   PRIMARY KEY (`id_log`)
-) ENGINE=InnoDB AUTO_INCREMENT=179 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=183 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -10866,7 +10915,11 @@ INSERT INTO `ps_log` VALUES
 (175,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-06 14:08:55','2026-12-06 14:08:55'),
 (176,1,0,'Country modyfikacja','Country',14,1,NULL,1,0,1,'2026-12-20 09:17:16','2026-12-20 09:17:16'),
 (177,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-20 09:34:39','2026-12-20 09:34:39'),
-(178,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-20 09:34:39','2026-12-20 09:34:39');
+(178,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-20 09:34:39','2026-12-20 09:34:39'),
+(179,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-28 13:27:34','2026-12-28 13:27:34'),
+(180,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-28 13:31:54','2026-12-28 13:31:54'),
+(181,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-28 13:34:50','2026-12-28 13:34:50'),
+(182,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-28 13:34:50','2026-12-28 13:34:50');
 /*!40000 ALTER TABLE `ps_log` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -12592,7 +12645,7 @@ CREATE TABLE `ps_order_carrier` (
   KEY `id_order` (`id_order`),
   KEY `id_carrier` (`id_carrier`),
   KEY `id_order_invoice` (`id_order_invoice`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -12608,7 +12661,9 @@ INSERT INTO `ps_order_carrier` VALUES
 (3,3,2,0,0.000000,7.000000,8.400000,'','2026-12-06 12:45:48'),
 (4,4,2,0,0.000000,7.000000,8.400000,'','2026-12-06 12:45:48'),
 (5,5,2,0,0.000000,7.000000,8.400000,'','2026-12-06 12:45:48'),
-(6,6,5,0,0.000000,0.000000,0.000000,'','2026-12-20 09:34:39');
+(6,6,5,0,0.000000,0.000000,0.000000,'','2026-12-20 09:34:39'),
+(7,7,6,0,0.000000,0.000000,0.000000,'','2026-12-28 13:31:54'),
+(8,8,5,0,0.000000,13.000000,15.990000,'','2026-12-28 13:34:50');
 /*!40000 ALTER TABLE `ps_order_carrier` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -12712,7 +12767,7 @@ CREATE TABLE `ps_order_detail` (
   KEY `product_attribute_id` (`product_attribute_id`),
   KEY `id_tax_rules_group` (`id_tax_rules_group`),
   KEY `id_order_id_order_detail` (`id_order`,`id_order_detail`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -12732,7 +12787,10 @@ INSERT INTO `ps_order_detail` VALUES
 (7,5,0,0,1,10,25,0,'Brown bear cushion Color : Black',1,1,0,0,0,18.900000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','demo_16','',0.000000,0,0,'',0.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',18.900000,18.900000,18.900000,18.900000,0.000000,0.000000,0.000000,18.900000,5.490000,0.000000,0.000000),
 (8,6,0,0,1,25,0,0,'Poradnik domowego baristy (wersja drukowana)',1,1,0,0,0,49.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','AKC-KS-04','',0.000000,3,0,'deprecated',5.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',51.450000,49.000000,51.450000,49.000000,0.000000,0.000000,0.000000,49.000000,0.000000,0.000000,0.000000),
 (9,6,0,0,1,27,43,0,'Kubek termiczny stalowy Barista (Kolor: czarny)',1,1,0,0,0,65.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','AKC-KUB-06-CZA','',0.000000,1,0,'deprecated',23.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',79.950000,65.000000,79.950000,65.000000,0.000000,0.000000,0.000000,65.000000,0.000000,0.000000,0.000000),
-(10,6,0,0,1,23,0,0,'Zestaw filtrów papierowych V60 (100 szt.)',1,1,0,0,0,24.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','AKC-FIL-03','',0.000000,2,0,'deprecated',8.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',25.920000,24.000000,25.920000,24.000000,0.000000,0.000000,0.000000,24.000000,0.000000,0.000000,0.000000);
+(10,6,0,0,1,23,0,0,'Zestaw filtrów papierowych V60 (100 szt.)',1,1,0,0,0,24.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','AKC-FIL-03','',0.000000,2,0,'deprecated',8.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',25.920000,24.000000,25.920000,24.000000,0.000000,0.000000,0.000000,24.000000,0.000000,0.000000,0.000000),
+(11,7,0,0,1,26,40,0,'Kawa ziarnista Brazylia Santos 100% Arabica (Gramatura: 250g)',1,1,0,0,0,45.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','KAWA-Z-05-250','',0.000000,1,0,'deprecated',23.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',55.350000,45.000000,55.350000,45.000000,0.000000,0.000000,0.000000,45.000000,0.000000,0.000000,0.000000),
+(12,8,0,0,1,21,0,0,'Kawa mielona Espresso Tradizionale',1,1,0,0,0,35.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','KAWA-M-01','',0.000000,1,0,'deprecated',23.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',43.050000,35.000000,43.050000,35.000000,0.000000,0.000000,0.000000,35.000000,0.000000,0.000000,0.000000),
+(13,8,0,0,1,23,0,0,'Zestaw filtrów papierowych V60 (100 szt.)',2,2,0,0,0,24.000000,0.00,0.000000,0.000000,0.000000,0.00,0.000000,'','','','','AKC-FIL-03','',0.000000,2,0,'deprecated',8.000,0.000000,0.000,0,'',0,'0000-00-00 00:00:00',51.840000,48.000000,25.920000,24.000000,0.000000,0.000000,0.000000,24.000000,0.000000,0.000000,0.000000);
 /*!40000 ALTER TABLE `ps_order_detail` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -12765,7 +12823,10 @@ LOCK TABLES `ps_order_detail_tax` WRITE;
 INSERT INTO `ps_order_detail_tax` VALUES
 (9,1,14.950000,14.950000),
 (8,3,2.450000,2.450000),
-(10,2,1.920000,1.920000);
+(10,2,1.920000,1.920000),
+(11,1,10.350000,10.350000),
+(13,2,1.920000,3.840000),
+(12,1,8.050000,8.050000);
 /*!40000 ALTER TABLE `ps_order_detail_tax` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -12788,7 +12849,7 @@ CREATE TABLE `ps_order_history` (
   KEY `order_history_order` (`id_order`),
   KEY `id_employee` (`id_employee`),
   KEY `id_order_state` (`id_order_state`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -12806,7 +12867,9 @@ INSERT INTO `ps_order_history` VALUES
 (5,0,5,10,'2026-12-06 12:45:48'),
 (6,1,1,6,'2026-12-06 12:45:48'),
 (7,1,3,8,'2026-12-06 12:45:48'),
-(8,0,6,10,'2026-12-20 09:34:39');
+(8,0,6,10,'2026-12-20 09:34:39'),
+(9,0,7,13,'2026-12-28 13:31:54'),
+(10,0,8,10,'2026-12-28 13:34:50');
 /*!40000 ALTER TABLE `ps_order_history` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -13404,7 +13467,7 @@ CREATE TABLE `ps_orders` (
   KEY `id_shop` (`id_shop`),
   KEY `date_add` (`date_add`),
   KEY `invoice_date` (`invoice_date`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -13420,7 +13483,9 @@ INSERT INTO `ps_orders` VALUES
 (3,'UOYEVOLI',1,1,2,1,2,3,1,5,5,8,'b44a6d9efd7a0076a0fbce6b15eaf3b1','Payment by check',1.000000,'ps_checkpayment',0,0,'',0,0.000000,0.000000,0.000000,14.900000,21.300000,19.900000,0.000000,12.900000,12.900000,7.000000,8.400000,7.000000,0.000,0.000000,0.000000,0.000000,0,0,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-06 12:45:48','2026-12-06 12:45:48',''),
 (4,'FFATNOMMJ',1,1,2,1,2,4,1,5,5,1,'b44a6d9efd7a0076a0fbce6b15eaf3b1','Payment by check',1.000000,'ps_checkpayment',0,0,'',0,0.000000,0.000000,0.000000,14.900000,21.300000,19.900000,0.000000,12.900000,12.900000,7.000000,8.400000,7.000000,0.000,0.000000,0.000000,0.000000,0,0,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-06 12:45:48','2026-12-06 12:45:48',''),
 (5,'KHWLILZLL',1,1,2,1,2,5,1,5,5,10,'b44a6d9efd7a0076a0fbce6b15eaf3b1','Bank wire',1.000000,'ps_wirepayment',0,0,'',0,0.000000,0.000000,0.000000,20.900000,27.300000,25.900000,0.000000,18.900000,18.900000,7.000000,8.400000,7.000000,0.000,0.000000,0.000000,0.000000,0,0,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-06 12:45:48','2026-12-06 12:45:48',''),
-(6,'HHCGIWCET',1,1,5,1,3,6,3,7,7,10,'0826aa0894caf34be1c5b7639e9611cc','Płatności elektroniczne',1.000000,'ps_wirepayment',0,0,'',0,0.000000,0.000000,0.000000,157.320000,157.320000,138.000000,0.000000,138.000000,157.320000,0.000000,0.000000,0.000000,23.000,0.000000,0.000000,0.000000,2,2,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-20 09:34:39','2026-12-20 09:34:39','');
+(6,'HHCGIWCET',1,1,5,1,3,6,3,7,7,10,'0826aa0894caf34be1c5b7639e9611cc','Płatności elektroniczne',1.000000,'ps_wirepayment',0,0,'',0,0.000000,0.000000,0.000000,157.320000,157.320000,138.000000,0.000000,138.000000,157.320000,0.000000,0.000000,0.000000,23.000,0.000000,0.000000,0.000000,2,2,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-20 09:34:39','2026-12-20 09:34:39',''),
+(7,'YADMKDKZZ',1,1,6,1,4,7,3,8,8,13,'e418e5d476baf46ef00a5e3113b6b15d','Płatność przy odbiorze',1.000000,'ps_cashondelivery',0,0,'',0,0.000000,0.000000,0.000000,55.350000,55.350000,45.000000,0.000000,45.000000,55.350000,0.000000,0.000000,0.000000,0.000,0.000000,0.000000,0.000000,2,2,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-28 13:31:54','2026-12-28 13:31:54',''),
+(8,'XUNDAYDUF',1,1,5,1,4,8,3,8,8,10,'e418e5d476baf46ef00a5e3113b6b15d','Płatności elektroniczne',1.000000,'ps_wirepayment',0,0,'',0,0.000000,0.000000,0.000000,110.880000,110.880000,96.000000,0.000000,83.000000,94.890000,15.990000,15.990000,13.000000,23.000,0.000000,0.000000,0.000000,2,2,0,0,'0000-00-00 00:00:00','0000-00-00 00:00:00',0,'2026-12-28 13:34:50','2026-12-28 13:34:50','');
 /*!40000 ALTER TABLE `ps_orders` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -13565,7 +13630,7 @@ CREATE TABLE `ps_pagenotfound` (
   `date_add` datetime NOT NULL,
   PRIMARY KEY (`id_pagenotfound`),
   KEY `date_add` (`date_add`)
-) ENGINE=InnoDB AUTO_INCREMENT=209 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=374 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -13783,7 +13848,172 @@ INSERT INTO `ps_pagenotfound` VALUES
 (205,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
 (206,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
 (207,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
-(208,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40');
+(208,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=6&id_module=34&id_order=6&key=0826aa0894caf34be1c5b7639e9611cc','2026-12-20 08:34:40'),
+(209,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:11:30'),
+(210,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:11:30'),
+(211,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:11:31'),
+(212,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:11:31'),
+(213,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:11:31'),
+(214,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:11:31'),
+(215,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:11:32'),
+(216,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:11:32'),
+(217,1,1,'/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71087026ea20674','','2026-12-28 12:21:54'),
+(218,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:32'),
+(219,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:32'),
+(220,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:32'),
+(221,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:32'),
+(222,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:32'),
+(223,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:32'),
+(224,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:32'),
+(225,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:32'),
+(226,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:33'),
+(227,1,1,'/27-home_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:33'),
+(228,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:33'),
+(229,1,1,'/29-home_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:33'),
+(230,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:33'),
+(231,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:33'),
+(232,1,1,'/25-home_default/kawa-mielona-bezkofeinowa-swiss-water.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:33'),
+(233,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:23:33'),
+(234,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:34'),
+(235,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:35'),
+(236,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:35'),
+(237,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:35'),
+(238,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:35'),
+(239,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:35'),
+(240,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:35'),
+(241,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:35'),
+(242,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:48'),
+(243,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:48'),
+(244,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:49'),
+(245,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:49'),
+(246,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:49'),
+(247,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:49'),
+(248,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:49'),
+(249,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:27:49'),
+(250,1,1,'/c/6-category_default/accessories.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:27:59'),
+(251,1,1,'/c/7_thumb-category_default/stationery.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:27:59'),
+(252,1,1,'/19-home_default/brown-bear-notebook.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:27:59'),
+(253,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(254,1,1,'/23-home_default/pack-mug-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(255,1,1,'/11-home_default/brown-bear-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(256,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(257,1,1,'/9-home_default/mountain-fox-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(258,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(259,1,1,'/20-home_default/hummingbird-notebook.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(260,1,1,'/18-home_default/mountain-fox-notebook.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(261,1,1,'/13-home_default/hummingbird-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(262,1,1,'/22-home_default/customizable-mug.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(263,1,1,'/c/8_thumb-category_default/home-accessories.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:28:00'),
+(264,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/10-kawa-ziarnista','2026-12-28 12:28:04'),
+(265,1,1,'/28-medium_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/26-40-kawa-ziarnista-brazylia-santos-100-arabica.html','2026-12-28 12:28:07'),
+(266,1,1,'/28-small_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/26-40-kawa-ziarnista-brazylia-santos-100-arabica.html','2026-12-28 12:28:07'),
+(267,1,1,'/28-large_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/26-40-kawa-ziarnista-brazylia-santos-100-arabica.html','2026-12-28 12:28:07'),
+(268,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/26-40-kawa-ziarnista-brazylia-santos-100-arabica.html','2026-12-28 12:28:07'),
+(269,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/26-40-kawa-ziarnista-brazylia-santos-100-arabica.html','2026-12-28 12:28:07'),
+(270,1,1,'/27-home_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/26-40-kawa-ziarnista-brazylia-santos-100-arabica.html','2026-12-28 12:28:07'),
+(271,1,1,'/29-home_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/26-40-kawa-ziarnista-brazylia-santos-100-arabica.html','2026-12-28 12:28:07'),
+(272,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/26-40-kawa-ziarnista-brazylia-santos-100-arabica.html','2026-12-28 12:28:10'),
+(273,1,1,'/28-cart_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-28 12:28:23'),
+(274,1,1,'/28-small_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/zamowienie','2026-12-28 12:28:56'),
+(275,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:31:54'),
+(276,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:31:54'),
+(277,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:31:54'),
+(278,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:31:54'),
+(279,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:31:55'),
+(280,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:31:55'),
+(281,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:31:55'),
+(282,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:31:55'),
+(283,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:31:55'),
+(284,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:32:36'),
+(285,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:32:36'),
+(286,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:32:36'),
+(287,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:32:37'),
+(288,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:32:37'),
+(289,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:32:37'),
+(290,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:32:37'),
+(291,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:32:37'),
+(292,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=7&id_module=72&id_order=7&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:32:37'),
+(293,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:19'),
+(294,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:19'),
+(295,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:19'),
+(296,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:19'),
+(297,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:20'),
+(298,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:20'),
+(299,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:20'),
+(300,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:20'),
+(301,1,1,'/c/8-category_default/home-accessories.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 12:33:30'),
+(302,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 12:33:30'),
+(303,1,1,'/9-home_default/mountain-fox-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 12:33:30'),
+(304,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 12:33:30'),
+(305,1,1,'/11-home_default/brown-bear-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 12:33:31'),
+(306,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 12:33:31'),
+(307,1,1,'/22-home_default/customizable-mug.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 12:33:31'),
+(308,1,1,'/23-home_default/pack-mug-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 12:33:31'),
+(309,1,1,'/13-home_default/hummingbird-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 12:33:31'),
+(310,1,1,'/25-home_default/kawa-mielona-bezkofeinowa-swiss-water.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/11-kawa-mielona','2026-12-28 12:33:33'),
+(311,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/11-kawa-mielona','2026-12-28 12:33:33'),
+(312,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:35'),
+(313,1,1,'/24-large_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:35'),
+(314,1,1,'/24-small_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:35'),
+(315,1,1,'/24-medium_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:35'),
+(316,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:35'),
+(317,1,1,'/29-home_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:35'),
+(318,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:35'),
+(319,1,1,'/25-home_default/kawa-mielona-bezkofeinowa-swiss-water.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:35'),
+(320,1,1,'/27-home_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:35'),
+(321,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:36'),
+(322,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:39'),
+(323,1,1,'/24-large_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:39'),
+(324,1,1,'/24-small_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/21-kawa-mielona-espresso-tradizionale.html','2026-12-28 12:33:39'),
+(325,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:41'),
+(326,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:41'),
+(327,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:41'),
+(328,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:41'),
+(329,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:41'),
+(330,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:41'),
+(331,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:41'),
+(332,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 12:33:41'),
+(333,1,1,'/c/6-category_default/accessories.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:42'),
+(334,1,1,'/22-home_default/customizable-mug.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:42'),
+(335,1,1,'/c/7_thumb-category_default/stationery.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:42'),
+(336,1,1,'/c/8_thumb-category_default/home-accessories.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:42'),
+(337,1,1,'/11-home_default/brown-bear-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:42'),
+(338,1,1,'/9-home_default/mountain-fox-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:42'),
+(339,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:42'),
+(340,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:42'),
+(341,1,1,'/13-home_default/hummingbird-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:42'),
+(342,1,1,'/20-home_default/hummingbird-notebook.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:43'),
+(343,1,1,'/18-home_default/mountain-fox-notebook.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:43'),
+(344,1,1,'/19-home_default/brown-bear-notebook.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:43'),
+(345,1,1,'/23-home_default/pack-mug-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:43'),
+(346,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/6-accessories','2026-12-28 12:33:43'),
+(347,1,1,'/27-home_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/12-akcesoria','2026-12-28 12:33:43'),
+(348,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/12-akcesoria','2026-12-28 12:33:43'),
+(349,1,1,'/29-home_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/12-akcesoria','2026-12-28 12:33:43'),
+(350,1,1,'/26-large_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:46'),
+(351,1,1,'/26-medium_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:46'),
+(352,1,1,'/26-small_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:46'),
+(353,1,1,'/29-home_default/kubek-termiczny-stalowy-barista.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:46'),
+(354,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:46'),
+(355,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:46'),
+(356,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:46'),
+(357,1,1,'/27-home_default/poradnik-domowego-baristy-wersja-drukowana.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:46'),
+(358,1,1,'/26-small_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:47'),
+(359,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:47'),
+(360,1,1,'/26-large_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:48'),
+(361,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/23-zestaw-filtrow-papierowych-v60-100-szt.html','2026-12-28 12:33:48'),
+(362,1,1,'/24-cart_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-28 12:34:00'),
+(363,1,1,'/26-cart_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-28 12:34:00'),
+(364,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:51'),
+(365,1,1,'/24-home_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:51'),
+(366,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:51'),
+(367,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:51'),
+(368,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:51'),
+(369,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:51'),
+(370,1,1,'/26-home_default/zestaw-filtrow-papierowych-v60-100-szt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:51'),
+(371,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:51'),
+(372,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:51'),
+(373,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/potwierdzenie-zamowienia?id_cart=8&id_module=34&id_order=8&key=e418e5d476baf46ef00a5e3113b6b15d','2026-12-28 12:34:52');
 /*!40000 ALTER TABLE `ps_pagenotfound` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -15540,7 +15770,7 @@ CREATE TABLE `ps_psgdpr_log` (
   PRIMARY KEY (`id_gdpr_log`),
   KEY `id_customer` (`id_customer`),
   KEY `idx_id_customer` (`id_customer`,`id_guest`,`client_name`,`id_module`,`date_add`,`date_upd`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -15551,7 +15781,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_psgdpr_log` WRITE;
 /*!40000 ALTER TABLE `ps_psgdpr_log` DISABLE KEYS */;
 INSERT INTO `ps_psgdpr_log` VALUES
-(1,3,0,'Janusz Kowalski',0,1,'2026-12-20 09:33:04','2026-12-20 09:33:04');
+(1,3,0,'Janusz Kowalski',0,1,'2026-12-20 09:33:04','2026-12-20 09:33:04'),
+(2,4,0,'Andrzej Graba',0,1,'2026-12-28 13:27:34','2026-12-28 13:27:34');
 /*!40000 ALTER TABLE `ps_psgdpr_log` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -19172,13 +19403,13 @@ INSERT INTO `ps_stock_available` VALUES
 (57,18,38,1,0,300,0,0,0,2,''),
 (58,18,39,1,0,300,0,0,0,2,''),
 (59,20,0,1,0,0,0,0,0,2,''),
-(60,21,0,1,0,40,40,0,0,2,''),
+(60,21,0,1,0,39,40,1,0,2,''),
 (61,22,0,1,0,25,25,0,0,2,''),
-(62,23,0,1,0,99,100,1,0,2,''),
+(62,23,0,1,0,97,100,3,0,2,''),
 (63,24,0,1,0,0,0,0,0,2,''),
 (64,25,0,1,0,29,30,1,0,2,''),
-(65,26,0,1,0,65,0,0,0,2,''),
-(66,26,40,1,0,30,30,0,0,2,''),
+(65,26,0,1,0,64,64,0,0,2,''),
+(66,26,40,1,0,29,30,1,0,2,''),
 (67,26,41,1,0,20,20,0,0,2,''),
 (68,26,42,1,0,15,15,0,0,2,''),
 (69,27,0,1,0,44,44,0,0,2,''),
@@ -21674,7 +21905,7 @@ CREATE TABLE `ps_wishlist` (
   `date_upd` datetime NOT NULL,
   `default` int(10) unsigned DEFAULT 0,
   PRIMARY KEY (`id_wishlist`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -21684,6 +21915,8 @@ CREATE TABLE `ps_wishlist` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_wishlist` WRITE;
 /*!40000 ALTER TABLE `ps_wishlist` DISABLE KEYS */;
+INSERT INTO `ps_wishlist` VALUES
+(1,4,1,1,'2D4AFB21DCFDEDA1','My wishlist',NULL,'2026-12-28 13:27:34','2026-12-28 13:27:34',1);
 /*!40000 ALTER TABLE `ps_wishlist` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -21829,4 +22062,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-20  9:18:39
+-- Dump completed on 2026-12-28 12:51:08
