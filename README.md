@@ -19,21 +19,21 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
       <td>Samodzielna aplikacja</td></tr>
     <tr><th scope="row">Środowisko lab</th><td>Playground</td>
       <td>Codespaces + Docker</td></tr>
-    <tr><th scope="row">Warianty produktu</th><td>Atrybuty i wariacje ustawiane w produkcie (np. cena i stan dla każdego)</td>
+    <tr><th scope="row">Warianty produktu</th><td>Atrybuty i wariacje ustawiane w produkcie np cena i stan dla każdego</td>
       <td>Kombinacje generowane z atrybutów i wartości w panelu produktu</td></tr>
     <tr><th scope="row">Motyw / checkout</th><td>Motywy WP i checkout blokowy albo ze shortcode</td>
       <td>Motyw Hummingbird/Classic z gotowym checkoutem i linkami prawnymi w stopce</td></tr>
-    <tr><th scope="row">API</th><td>REST API (plus Store API pod koszyk i checkout)</td>
-      <td>Webservice API (XML/JSON) i nowe Admin API</td></tr>
+    <tr><th scope="row">API</th><td>REST API plus Store API pod koszyk i checkout</td>
+      <td>Webservice API XML/JSON i nowe Admin API</td></tr>
     <tr><th scope="row">Rozszerzenia i koszty</th><td>Sam plugin darmowy, sporo darmowych wtyczek, ale lepsze dodatki są płatne</td>
-      <td>Silnik darmowy, ale sporo podstawowych modułów (np. Omnibus, płatności) trzeba dokupić</td></tr>
+      <td>Silnik darmowy, ale sporo podstawowych modułów np Omnibus, płatności, trzeba dokupić</td></tr>
     <tr><th scope="row">Treści / blog</th><td>Pełny CMS i blog z WordPressa od razu</td>
       <td>Tylko proste strony CMS typu regulamin, polityka prywatności, bez bloga w standardzie</td></tr>
-    <tr><th scope="row">Wymagania serwera</th><td>Zwykły hosting PHP + MySQL/MariaDB, lżejszy na start</td>
-      <td>PHP + MariaDB/MySQL, większe zużycie zasobów i trudniejsza konfiguracja</td></tr>
+    <tr><th scope="row">Wymagania serwera</th><td>Zwykły hosting PHP + MySQL i MariaDB, lżejszy na start</td>
+      <td>PHP + MariaDB i MySQL, większe zużycie zasobów i trudniejsza konfiguracja</td></tr>
   </tbody>
 </table>
-```[cite: 18]
+
 
 Małej firmie z blogiem poleciłbym WooCommerce, bo to wtyczka do WordPressa i od razu ma się wygodny blog oraz edytor treści, a przy małej liczbie produktów łatwiej to utrzymać. Do sklepu na ok. 5000 produktów lepszy będzie PrestaShop 9. Jest stworzony pod e-commerce, ma lepiej poukładany katalog, kombinacje, ceny specyficzne i reguły koszyka, więc łatwiej zarządzać większym asortymentem.
 
