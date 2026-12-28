@@ -8,6 +8,19 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+## L06 B3 Dostępność checkoutu
+# Wybór sposobu dostawy z klawiatury 2.4.7 Widoczny fokus (AA)
+- Na początku wydawało się, że nie da się przełączyć kuriera klawiszem `Tab`, ale po wejściu do grupy opcji dostawy zmiana działa poprawnie strzałkami (`↑`/`↓`). Jedyny problem to słabo widoczny fokus na wybranej opcji, więc łatwo przeoczyć, że jest już aktywna.
+Poprawa: Dodanie wyraźniejszego `outline` na `:focus-visible` dla kontrolek i etykiet dostawy w CSS.
+# checkbox WCAG 2.2: 2.1.1 Klawiatura A
+- Brak mozliwości zaznaczenia checkboxa w celu zfinalizowania zakupów. `Tab` podświetla jedynie link do regulaminu a nie do pola checkbox
+  Poprawa: Nalezy sprawić, żeby checkbox nie był ukryty przez `display: none`(bo wtedy Tab go pomija) tylko schowany wizualnie w CSS aby dalej działał dla klawiatury.
+# Okno modalne regulaminu WCAG 2.2: 2.4.3 Kolejność fokusu, A
+- Po otwarciu linku *warunkami świadczenia usług* klawiszem `Enter` wyskakuje okienko z regulaminem, ale fokus nie przenosi się do środka okna. Żeby go zamknąć klawiaturą, trzeba przeklikać `Tabem` całą stronę od początku, żeby w końcu trafić na przycisk `×`.
+Poprawa: Po otwarciu okna modalnego fokus powinien automatycznie przeskakiwać na przycisk zamykania `×` (albo do wnętrza okna), a po zamknięciu wracać do linku, który je otworzył. Dodatkowo warto obsłużyć zamykanie klawiszem `Esc`.
+
+## L06 B2 Tabela porównawcza
+
 <table>
   <caption>WooCommerce vs PrestaShop 9 - porównanie (MP3)</caption>
   <thead>
