@@ -8,6 +8,33 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+## L06 B1 - Kupon, promocja i dyrektywa Omnibus
+
+### Kupon rabatowy i cena promocyjna
+- **Kupon `KAWA10`:** rabat -10% na kategorię z kawą ziarnistą, limit 1 na klienta (100 sztuk łącznie).
+- **Cena promocyjna na produkcie:** na kawie *Brazylia Santos 100% Arabica (250g)* ustawiona czasowa ze zniżka -10% (od 28.12.2026 do 30.01.2027). Cena spadła z 55,35 zł na 49,82 zł brutto.
+
+### Jak liczy się VAT po rabacie
+PrestaShop przelicza VAT automatycznie od ceny po obniżce:
+- Po samej promocji na produkcie: **49,82 zł brutto** w tym 9,32 zł VAT.
+- Po dodaniu kuponu `KAWA10` (-4,98 zł): **44,84 zł brutto** (w tym **8,39 zł VAT**).
+
+### Dyrektywa Omnibus
+PrestaShop 9 w standardzie nie zapisuje historii cen i nie wyświetla najniższej ceny z ostatnich 30 dni przed obniżką, widać tylko przekreśloną cenę początkową i zniżkę -10%. Żeby spełnić wymóg Omnibusa, trzeba dograć osobny moduł - wtyczkę, który zapisuje zmiany cen w bazie i pokazuje ten komunikat na karcie produktu.
+
+### Zrzuty ekranu
+*(dopasuj nazwy plików, jeśli zapisałeś je inaczej)*
+
+- **Karta produktu w promocji (brak informacji Omnibus)**
+  ![Promocja na produkcie](screenshoots%20mp3/b1-produkt-promocja.png)
+
+- **Koszyk przed użyciem kuponu `KAWA10`**
+  ![Koszyk przed kuponem](screenshoots%20mp3/b1-koszyk-przed-kuponem.png)
+
+- **Koszyk po użyciu kuponu (nowa kwota i VAT)**
+  ![Koszyk po kuponie](screenshoots%20mp3/b1-koszyk-po-kuponie-vat.png)
+
+
 ## L06 G5 – Strony prawne i zamówienia testowe
 
 ### Strony prawne (CMS)
