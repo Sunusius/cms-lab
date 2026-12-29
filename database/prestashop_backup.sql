@@ -1892,10 +1892,6 @@ INSERT INTO `ps_authorization_role` VALUES
 (944,'ROLE_MOD_MODULE_PS_EVENTBUS_DELETE'),
 (942,'ROLE_MOD_MODULE_PS_EVENTBUS_READ'),
 (943,'ROLE_MOD_MODULE_PS_EVENTBUS_UPDATE'),
-(749,'ROLE_MOD_MODULE_PS_FACEBOOK_CREATE'),
-(752,'ROLE_MOD_MODULE_PS_FACEBOOK_DELETE'),
-(750,'ROLE_MOD_MODULE_PS_FACEBOOK_READ'),
-(751,'ROLE_MOD_MODULE_PS_FACEBOOK_UPDATE'),
 (945,'ROLE_MOD_MODULE_PS_FACETEDSEARCH_CREATE'),
 (948,'ROLE_MOD_MODULE_PS_FACETEDSEARCH_DELETE'),
 (946,'ROLE_MOD_MODULE_PS_FACETEDSEARCH_READ'),
@@ -1928,10 +1924,6 @@ INSERT INTO `ps_authorization_role` VALUES
 (524,'ROLE_MOD_MODULE_PS_MAINMENU_DELETE'),
 (522,'ROLE_MOD_MODULE_PS_MAINMENU_READ'),
 (523,'ROLE_MOD_MODULE_PS_MAINMENU_UPDATE'),
-(837,'ROLE_MOD_MODULE_PS_MBO_CREATE'),
-(840,'ROLE_MOD_MODULE_PS_MBO_DELETE'),
-(838,'ROLE_MOD_MODULE_PS_MBO_READ'),
-(839,'ROLE_MOD_MODULE_PS_MBO_UPDATE'),
 (553,'ROLE_MOD_MODULE_PS_NEWPRODUCTS_CREATE'),
 (556,'ROLE_MOD_MODULE_PS_NEWPRODUCTS_DELETE'),
 (554,'ROLE_MOD_MODULE_PS_NEWPRODUCTS_READ'),
@@ -1980,10 +1972,6 @@ INSERT INTO `ps_authorization_role` VALUES
 (676,'ROLE_MOD_MODULE_PSSHIPPING_DELETE'),
 (674,'ROLE_MOD_MODULE_PSSHIPPING_READ'),
 (675,'ROLE_MOD_MODULE_PSSHIPPING_UPDATE'),
-(885,'ROLE_MOD_MODULE_PSXMARKETINGWITHGOOGLE_CREATE'),
-(888,'ROLE_MOD_MODULE_PSXMARKETINGWITHGOOGLE_DELETE'),
-(886,'ROLE_MOD_MODULE_PSXMARKETINGWITHGOOGLE_READ'),
-(887,'ROLE_MOD_MODULE_PSXMARKETINGWITHGOOGLE_UPDATE'),
 (937,'ROLE_MOD_MODULE_STATSBESTCATEGORIES_CREATE'),
 (940,'ROLE_MOD_MODULE_STATSBESTCATEGORIES_DELETE'),
 (938,'ROLE_MOD_MODULE_STATSBESTCATEGORIES_READ'),
@@ -2084,18 +2072,10 @@ INSERT INTO `ps_authorization_role` VALUES
 (756,'ROLE_MOD_TAB_ADMINAJAXPSACCOUNTS_DELETE'),
 (754,'ROLE_MOD_TAB_ADMINAJAXPSACCOUNTS_READ'),
 (755,'ROLE_MOD_TAB_ADMINAJAXPSACCOUNTS_UPDATE'),
-(745,'ROLE_MOD_TAB_ADMINAJAXPSFACEBOOK_CREATE'),
-(748,'ROLE_MOD_TAB_ADMINAJAXPSFACEBOOK_DELETE'),
-(746,'ROLE_MOD_TAB_ADMINAJAXPSFACEBOOK_READ'),
-(747,'ROLE_MOD_TAB_ADMINAJAXPSFACEBOOK_UPDATE'),
 (493,'ROLE_MOD_TAB_ADMINAJAXPSGDPR_CREATE'),
 (496,'ROLE_MOD_TAB_ADMINAJAXPSGDPR_DELETE'),
 (494,'ROLE_MOD_TAB_ADMINAJAXPSGDPR_READ'),
 (495,'ROLE_MOD_TAB_ADMINAJAXPSGDPR_UPDATE'),
-(881,'ROLE_MOD_TAB_ADMINAJAXPSXMKTGWITHGOOGLE_CREATE'),
-(884,'ROLE_MOD_TAB_ADMINAJAXPSXMKTGWITHGOOGLE_DELETE'),
-(882,'ROLE_MOD_TAB_ADMINAJAXPSXMKTGWITHGOOGLE_READ'),
-(883,'ROLE_MOD_TAB_ADMINAJAXPSXMKTGWITHGOOGLE_UPDATE'),
 (757,'ROLE_MOD_TAB_ADMINAJAXV2PSACCOUNTS_CREATE'),
 (760,'ROLE_MOD_TAB_ADMINAJAXV2PSACCOUNTS_DELETE'),
 (758,'ROLE_MOD_TAB_ADMINAJAXV2PSACCOUNTS_READ'),
@@ -2476,30 +2456,6 @@ INSERT INTO `ps_authorization_role` VALUES
 (932,'ROLE_MOD_TAB_ADMINPSDISTRIBUTIONAPICLIENTCOMMUNITY_DELETE'),
 (930,'ROLE_MOD_TAB_ADMINPSDISTRIBUTIONAPICLIENTCOMMUNITY_READ'),
 (931,'ROLE_MOD_TAB_ADMINPSDISTRIBUTIONAPICLIENTCOMMUNITY_UPDATE'),
-(741,'ROLE_MOD_TAB_ADMINPSFACEBOOKMODULE_CREATE'),
-(744,'ROLE_MOD_TAB_ADMINPSFACEBOOKMODULE_DELETE'),
-(742,'ROLE_MOD_TAB_ADMINPSFACEBOOKMODULE_READ'),
-(743,'ROLE_MOD_TAB_ADMINPSFACEBOOKMODULE_UPDATE'),
-(813,'ROLE_MOD_TAB_ADMINPSMBOMODULE_CREATE'),
-(816,'ROLE_MOD_TAB_ADMINPSMBOMODULE_DELETE'),
-(814,'ROLE_MOD_TAB_ADMINPSMBOMODULE_READ'),
-(815,'ROLE_MOD_TAB_ADMINPSMBOMODULE_UPDATE'),
-(809,'ROLE_MOD_TAB_ADMINPSMBOMODULEPARENT_CREATE'),
-(812,'ROLE_MOD_TAB_ADMINPSMBOMODULEPARENT_DELETE'),
-(810,'ROLE_MOD_TAB_ADMINPSMBOMODULEPARENT_READ'),
-(811,'ROLE_MOD_TAB_ADMINPSMBOMODULEPARENT_UPDATE'),
-(821,'ROLE_MOD_TAB_ADMINPSMBORECOMMENDED_CREATE'),
-(824,'ROLE_MOD_TAB_ADMINPSMBORECOMMENDED_DELETE'),
-(822,'ROLE_MOD_TAB_ADMINPSMBORECOMMENDED_READ'),
-(823,'ROLE_MOD_TAB_ADMINPSMBORECOMMENDED_UPDATE'),
-(817,'ROLE_MOD_TAB_ADMINPSMBOSELECTION_CREATE'),
-(820,'ROLE_MOD_TAB_ADMINPSMBOSELECTION_DELETE'),
-(818,'ROLE_MOD_TAB_ADMINPSMBOSELECTION_READ'),
-(819,'ROLE_MOD_TAB_ADMINPSMBOSELECTION_UPDATE'),
-(825,'ROLE_MOD_TAB_ADMINPSMBOTHEME_CREATE'),
-(828,'ROLE_MOD_TAB_ADMINPSMBOTHEME_DELETE'),
-(826,'ROLE_MOD_TAB_ADMINPSMBOTHEME_READ'),
-(827,'ROLE_MOD_TAB_ADMINPSMBOTHEME_UPDATE'),
 (913,'ROLE_MOD_TAB_ADMINPSTHEMECUSTOADVANCED_CREATE'),
 (916,'ROLE_MOD_TAB_ADMINPSTHEMECUSTOADVANCED_DELETE'),
 (914,'ROLE_MOD_TAB_ADMINPSTHEMECUSTOADVANCED_READ'),
@@ -2508,10 +2464,6 @@ INSERT INTO `ps_authorization_role` VALUES
 (912,'ROLE_MOD_TAB_ADMINPSTHEMECUSTOCONFIGURATION_DELETE'),
 (910,'ROLE_MOD_TAB_ADMINPSTHEMECUSTOCONFIGURATION_READ'),
 (911,'ROLE_MOD_TAB_ADMINPSTHEMECUSTOCONFIGURATION_UPDATE'),
-(877,'ROLE_MOD_TAB_ADMINPSXMKTGWITHGOOGLEMODULE_CREATE'),
-(880,'ROLE_MOD_TAB_ADMINPSXMKTGWITHGOOGLEMODULE_DELETE'),
-(878,'ROLE_MOD_TAB_ADMINPSXMKTGWITHGOOGLEMODULE_READ'),
-(879,'ROLE_MOD_TAB_ADMINPSXMKTGWITHGOOGLEMODULE_UPDATE'),
 (309,'ROLE_MOD_TAB_ADMINREQUESTSQL_CREATE'),
 (312,'ROLE_MOD_TAB_ADMINREQUESTSQL_DELETE'),
 (310,'ROLE_MOD_TAB_ADMINREQUESTSQL_READ'),
@@ -2620,14 +2572,6 @@ INSERT INTO `ps_authorization_role` VALUES
 (404,'ROLE_MOD_TAB_ADMINZONES_DELETE'),
 (402,'ROLE_MOD_TAB_ADMINZONES_READ'),
 (403,'ROLE_MOD_TAB_ADMINZONES_UPDATE'),
-(829,'ROLE_MOD_TAB_APIPSMBO_CREATE'),
-(832,'ROLE_MOD_TAB_APIPSMBO_DELETE'),
-(830,'ROLE_MOD_TAB_APIPSMBO_READ'),
-(831,'ROLE_MOD_TAB_APIPSMBO_UPDATE'),
-(833,'ROLE_MOD_TAB_APISECURITYPSMBO_CREATE'),
-(836,'ROLE_MOD_TAB_APISECURITYPSMBO_DELETE'),
-(834,'ROLE_MOD_TAB_APISECURITYPSMBO_READ'),
-(835,'ROLE_MOD_TAB_APISECURITYPSMBO_UPDATE'),
 (405,'ROLE_MOD_TAB_CONFIGURE_CREATE'),
 (408,'ROLE_MOD_TAB_CONFIGURE_DELETE'),
 (406,'ROLE_MOD_TAB_CONFIGURE_READ'),
@@ -3036,7 +2980,7 @@ INSERT INTO `ps_cart` VALUES
 (6,1,1,5,'{\"7\":\"5,\"}',1,7,7,3,3,3,'0826aa0894caf34be1c5b7639e9611cc',0,0,'',0,0,'2026-12-06 14:03:17','2026-12-20 09:34:22','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":true,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-payment-step\":{\"step_is_reachable\":true,\"step_is_complete\":false},\"checksum\":\"0dd6939d0ea93d540ca6952e8ecb012a5a38d31d\"}'),
 (7,1,1,6,'{\"8\":\"6,\"}',1,8,8,3,4,4,'e418e5d476baf46ef00a5e3113b6b15d',0,0,'',0,0,'2026-12-28 13:28:09','2026-12-28 13:29:50','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":true,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-payment-step\":{\"step_is_reachable\":true,\"step_is_complete\":false},\"checksum\":\"9419a1285511f66e7c1429c13221d4bd9fbe1b06\"}'),
 (8,1,1,5,'{\"8\":\"5,\"}',1,8,8,3,4,4,'e418e5d476baf46ef00a5e3113b6b15d',0,0,'',0,0,'2026-12-28 13:33:36','2026-12-28 13:34:37','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":true,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-payment-step\":{\"step_is_reachable\":true,\"step_is_complete\":false},\"checksum\":\"dfb770e1ecd9e9787e1b20866f5a0c252889b1f1\"}'),
-(9,1,1,6,'{\"8\":\"6,\"}',1,8,8,3,4,4,'e418e5d476baf46ef00a5e3113b6b15d',0,0,'',0,0,'2026-12-28 13:51:46','2026-12-28 14:12:48','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":false,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":false,\"step_is_complete\":false},\"checkout-payment-step\":{\"step_is_reachable\":false,\"step_is_complete\":false},\"checksum\":\"f0d13853a634d913790cafd987a63c905d5e3558\"}');
+(9,1,1,5,'{\"8\":\"5,\"}',1,8,8,3,4,4,'e418e5d476baf46ef00a5e3113b6b15d',0,0,'',0,0,'2026-12-28 13:51:46','2026-12-28 17:41:23','{\"checkout-personal-information-step\":{\"step_is_reachable\":true,\"step_is_complete\":true},\"checkout-addresses-step\":{\"step_is_reachable\":true,\"step_is_complete\":true,\"use_same_address\":true},\"checkout-delivery-step\":{\"step_is_reachable\":true,\"step_is_complete\":false},\"checkout-payment-step\":{\"step_is_reachable\":false,\"step_is_complete\":false},\"checksum\":\"f0d13853a634d913790cafd987a63c905d5e3558\"}');
 /*!40000 ALTER TABLE `ps_cart` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4480,17 +4424,6 @@ INSERT INTO `ps_configuration` VALUES
 (426,NULL,NULL,'MA_LAST_QTIES','3','2026-12-06 12:45:44','2026-12-06 12:45:44'),
 (427,NULL,NULL,'MA_MERCHANT_COVERAGE','0','2026-12-06 12:45:44','2026-12-06 12:45:44'),
 (428,NULL,NULL,'MA_PRODUCT_COVERAGE','0','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(429,NULL,NULL,'0','PS_FACEBOOK_PIXEL_ID','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(430,NULL,NULL,'1','PS_FACEBOOK_ACCESS_TOKEN','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(431,NULL,NULL,'2','PS_FACEBOOK_PROFILES','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(432,NULL,NULL,'3','PS_FACEBOOK_PAGES','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(433,NULL,NULL,'4','PS_FACEBOOK_BUSINESS_MANAGER_ID','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(434,NULL,NULL,'5','PS_FACEBOOK_AD_ACCOUNT_ID','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(435,NULL,NULL,'6','PS_FACEBOOK_CATALOG_ID','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(436,NULL,NULL,'7','PS_FACEBOOK_EXTERNAL_BUSINESS_ID','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(437,NULL,NULL,'8','PS_FACEBOOK_PIXEL_ENABLED','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(438,NULL,NULL,'9','PS_FACEBOOK_PRODUCT_SYNC_FIRST_START','2026-12-06 12:45:44','2026-12-06 12:45:44'),
-(439,NULL,NULL,'10','PS_FACEBOOK_PRODUCT_SYNC_ON','2026-12-06 12:45:44','2026-12-06 12:45:44'),
 (440,NULL,NULL,'PS_ACCOUNTS_ACCOUNTS_CLIENT_FAILURE_COUNT','0','2026-12-06 12:45:45','2026-12-06 12:45:45'),
 (441,NULL,NULL,'PS_ACCOUNTS_ACCOUNTS_CLIENT_LAST_FAILURE_TIME',NULL,'2026-12-06 12:45:45','2026-12-06 12:45:45'),
 (442,NULL,NULL,'PS_ACCOUNTS_OAUTH2_SERVICE_FAILURE_COUNT','0','2026-12-06 12:45:45','2026-12-06 12:45:45'),
@@ -4545,7 +4478,7 @@ INSERT INTO `ps_configuration` VALUES
 (491,NULL,NULL,'PS_PSX_FIREBASE_REFRESH_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-06 12:55:48'),
 (492,NULL,NULL,'PS_PSX_FIREBASE_REFRESH_DATE','2026-12-06 12:55:48','2026-12-06 12:55:48','2026-12-06 12:55:48'),
 (493,NULL,NULL,'PS_ACCOUNTS_FIREBASE_ID_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-06 12:55:48'),
-(494,NULL,NULL,'PS_ACCOUNTS_FIREBASE_REFRESH_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-28 14:13:20'),
+(494,NULL,NULL,'PS_ACCOUNTS_FIREBASE_REFRESH_TOKEN',NULL,'2026-12-06 12:55:48','2026-12-29 11:08:27'),
 (495,NULL,NULL,'PS_SHOWCASECARD_ATTRIBUTES_CLOSED','1','2026-12-06 13:51:47','2026-12-06 13:51:47'),
 (496,NULL,NULL,'PS_ALLOW_ACCENTED_CHARS_URL',NULL,'2026-12-06 14:08:28','2026-12-06 14:08:48'),
 (497,NULL,NULL,'PS_HTACCESS_DISABLE_MULTIVIEWS',NULL,'2026-12-06 14:08:28','2026-12-06 14:08:48'),
@@ -4771,7 +4704,7 @@ CREATE TABLE `ps_connections` (
   KEY `id_guest` (`id_guest`),
   KEY `date_add` (`date_add`),
   KEY `id_page` (`id_page`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4788,7 +4721,9 @@ INSERT INTO `ps_connections` VALUES
 (4,1,1,3,1,1393269285,'2026-12-20 09:10:23','https://github.com/'),
 (5,1,1,4,2,1393269285,'2026-12-20 09:34:39',''),
 (6,1,1,4,1,1393269285,'2026-12-28 13:11:29','https://github.com/'),
-(7,1,1,4,2,1393269285,'2026-12-28 13:32:36','');
+(7,1,1,4,2,1393269285,'2026-12-28 13:32:36',''),
+(8,1,1,4,1,1393269285,'2026-12-28 17:37:29','https://github.com/'),
+(9,1,1,4,1,1393253807,'2026-12-29 10:52:09','https://github.com/');
 /*!40000 ALTER TABLE `ps_connections` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4841,7 +4776,7 @@ CREATE TABLE `ps_connections_source` (
   KEY `orderby` (`date_add`),
   KEY `http_referer` (`http_referer`),
   KEY `request_uri` (`request_uri`)
-) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4872,7 +4807,9 @@ INSERT INTO `ps_connections_source` VALUES
 (18,4,'','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/wp-admin/','','2026-12-20 09:10:45'),
 (19,4,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-20 09:10:51'),
 (20,6,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-28 13:11:29'),
-(21,6,'','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71087026ea20674','','2026-12-28 13:21:54');
+(21,6,'','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71087026ea20674','','2026-12-28 13:21:54'),
+(22,8,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-28 17:37:29'),
+(23,9,'https://github.com/','congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','','2026-12-29 10:52:09');
 /*!40000 ALTER TABLE `ps_connections_source` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -6327,7 +6264,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_customer_session` WRITE;
 /*!40000 ALTER TABLE `ps_customer_session` DISABLE KEYS */;
 INSERT INTO `ps_customer_session` VALUES
-(3,4,'8bed5184fb2f7caee73ea1d9742941a9a60142a4','2026-12-28 13:33:19','2026-12-28 14:13:20');
+(3,4,'8bed5184fb2f7caee73ea1d9742941a9a60142a4','2026-12-28 13:33:19','2026-12-29 10:52:15');
 /*!40000 ALTER TABLE `ps_customer_session` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -6673,7 +6610,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_employee` WRITE;
 /*!40000 ALTER TABLE `ps_employee` DISABLE KEYS */;
 INSERT INTO `ps_employee` VALUES
-(1,1,1,'Doe','John','demo@ziarnoikawa.pl','$2y$12$9kKe7.SlD3MmX0jGe0sRhe89.jsoctSps6DYCYCIfFI/s48ux3jCu','2026-12-06 06:45:35','2026-11-06','2026-12-06','0000-00-00','0000-00-00',1,NULL,NULL,'default','theme.css',1,0,1,1,NULL,5,0,2,'2026-12-28',NULL,'0000-00-00 00:00:00',0);
+(1,1,1,'Doe','John','demo@ziarnoikawa.pl','$2y$12$9kKe7.SlD3MmX0jGe0sRhe89.jsoctSps6DYCYCIfFI/s48ux3jCu','2026-12-06 06:45:35','2026-11-06','2026-12-06','0000-00-00','0000-00-00',1,NULL,NULL,'default','theme.css',1,0,1,1,NULL,5,0,2,'2026-12-29',NULL,'0000-00-00 00:00:00',0);
 /*!40000 ALTER TABLE `ps_employee` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -6877,38 +6814,6 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ps_eventbus_type_sync` WRITE;
 /*!40000 ALTER TABLE `ps_eventbus_type_sync` DISABLE KEYS */;
 /*!40000 ALTER TABLE `ps_eventbus_type_sync` ENABLE KEYS */;
-UNLOCK TABLES;
-COMMIT;
-SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `ps_fb_category_match`
---
-
-DROP TABLE IF EXISTS `ps_fb_category_match`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `ps_fb_category_match` (
-  `id_category` int(11) NOT NULL,
-  `google_category_id` int(64) NOT NULL,
-  `google_category_name` varchar(255) NOT NULL,
-  `google_category_parent_id` int(64) NOT NULL,
-  `google_category_parent_name` varchar(255) NOT NULL,
-  `is_parent_category` tinyint(1) DEFAULT NULL,
-  `id_shop` int(11) NOT NULL,
-  PRIMARY KEY (`id_category`,`id_shop`),
-  KEY `id_category` (`id_category`,`google_category_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `ps_fb_category_match`
---
-
-SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
-LOCK TABLES `ps_fb_category_match` WRITE;
-/*!40000 ALTER TABLE `ps_fb_category_match` DISABLE KEYS */;
-/*!40000 ALTER TABLE `ps_fb_category_match` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -9050,6 +8955,7 @@ INSERT INTO `ps_hook_module` VALUES
 (21,1,1001,1),
 (22,1,40,1),
 (22,1,148,1),
+(22,1,582,1),
 (22,1,1039,1),
 (23,1,20,1),
 (25,1,17,1),
@@ -9096,28 +9002,18 @@ INSERT INTO `ps_hook_module` VALUES
 (48,1,77,1),
 (48,1,128,1),
 (48,1,1016,1),
-(51,1,24,1),
-(51,1,1030,1),
-(51,1,1067,1),
-(51,1,1145,1),
-(51,1,1146,1),
-(51,1,1147,1),
 (52,1,127,1),
 (52,1,702,1),
 (52,1,1148,1),
 (52,1,1149,1),
 (52,1,1150,1),
 (57,1,26,1),
-(58,1,153,1),
-(58,1,707,1),
-(58,1,710,1),
-(58,1,711,1),
-(58,1,714,1),
-(58,1,718,1),
-(58,1,720,1),
-(58,1,721,1),
-(58,1,1032,1),
 (62,1,13,1),
+(64,1,1032,1),
+(68,1,1067,1),
+(73,1,710,1),
+(73,1,711,1),
+(73,1,714,1),
 (75,1,1151,1),
 (75,1,1152,1),
 (75,1,1153,1),
@@ -9244,15 +9140,10 @@ INSERT INTO `ps_hook_module` VALUES
 (62,1,1110,2),
 (63,1,1114,2),
 (63,1,1115,2),
-(64,1,1032,2),
-(68,1,1067,2),
 (69,1,13,2),
 (69,1,1111,2),
 (69,1,1112,2),
 (69,1,1113,2),
-(73,1,710,2),
-(73,1,711,2),
-(73,1,714,2),
 (75,1,1102,2),
 (75,1,1103,2),
 (75,1,1104,2),
@@ -9283,11 +9174,10 @@ INSERT INTO `ps_hook_module` VALUES
 (48,1,70,3),
 (48,1,1026,3),
 (48,1,1027,3),
-(51,1,56,3),
+(57,1,56,3),
 (59,1,1033,3),
 (59,1,1034,3),
-(66,1,33,3),
-(66,1,900,3),
+(67,1,33,3),
 (69,1,20,3),
 (71,1,11,3),
 (71,1,1136,3),
@@ -9310,13 +9200,11 @@ INSERT INTO `ps_hook_module` VALUES
 (37,1,67,4),
 (38,1,1007,4),
 (48,1,1125,4),
-(51,1,55,4),
-(51,1,83,4),
+(52,1,83,4),
 (53,1,40,4),
-(57,1,56,4),
 (63,1,70,4),
 (64,1,1034,4),
-(67,1,33,4),
+(72,1,55,4),
 (72,1,1136,4),
 (76,1,20,4),
 (16,1,22,5),
@@ -9325,30 +9213,22 @@ INSERT INTO `ps_hook_module` VALUES
 (39,1,67,5),
 (40,1,1007,5),
 (42,1,23,5),
-(51,1,50,5),
-(52,1,83,5),
 (53,1,27,5),
 (53,1,28,5),
+(61,1,83,5),
 (63,1,40,5),
-(66,1,55,5),
 (17,1,22,6),
 (43,1,67,6),
 (45,1,23,6),
 (48,1,36,6),
 (48,1,1007,6),
 (48,1,1009,6),
-(61,1,83,6),
-(72,1,55,6),
 (18,1,22,7),
 (44,1,67,7),
-(51,1,23,7),
-(51,1,1009,7),
 (53,1,36,7),
 (59,1,1007,7),
-(66,1,83,7),
 (46,1,67,8),
 (64,1,1007,8),
-(66,1,23,8),
 (47,1,67,9),
 (49,1,67,10),
 (50,1,67,11),
@@ -10075,7 +9955,7 @@ DROP TABLE IF EXISTS `ps_layered_filter_block`;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ps_layered_filter_block` (
   `hash` char(32) NOT NULL DEFAULT '',
-  `data` text DEFAULT NULL,
+  `data` longtext DEFAULT NULL,
   PRIMARY KEY (`hash`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -10743,7 +10623,7 @@ CREATE TABLE `ps_log` (
   `date_add` datetime NOT NULL,
   `date_upd` datetime NOT NULL,
   PRIMARY KEY (`id_log`)
-) ENGINE=InnoDB AUTO_INCREMENT=184 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=217 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -10936,7 +10816,40 @@ INSERT INTO `ps_log` VALUES
 (180,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-28 13:31:54','2026-12-28 13:31:54'),
 (181,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-28 13:34:50','2026-12-28 13:34:50'),
 (182,3,0,'Mailer Error: Connection to \"process /usr/sbin/sendmail -bs\" has been closed unexpectedly.','MailerMessage',0,1,NULL,1,0,0,'2026-12-28 13:34:50','2026-12-28 13:34:50'),
-(183,1,0,'dodanie CartRule','CartRule',1,1,NULL,1,0,1,'2026-12-28 14:08:17','2026-12-28 14:08:17');
+(183,1,0,'dodanie CartRule','CartRule',1,1,NULL,1,0,1,'2026-12-28 14:08:17','2026-12-28 14:08:17'),
+(184,1,0,'Start odinstalowania modułu: ps_facebook v1.38.17','Module',0,1,NULL,1,0,1,'2026-12-29 11:13:11','2026-12-29 11:13:11'),
+(185,1,0,'Pomyślnie odinstalowano moduł: ps_facebook v1.38.17','Module',0,1,NULL,1,0,1,'2026-12-29 11:13:11','2026-12-29 11:13:11'),
+(186,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-29 11:13:14','2026-12-29 11:13:14'),
+(187,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-29 11:13:25','2026-12-29 11:13:25'),
+(188,1,0,'Start odinstalowania modułu: psxmarketingwithgoogle v1.75.5','Module',0,1,NULL,1,0,1,'2026-12-29 11:13:36','2026-12-29 11:13:36'),
+(189,1,0,'Pomyślnie odinstalowano moduł: psxmarketingwithgoogle v1.75.5','Module',0,1,NULL,1,0,1,'2026-12-29 11:13:36','2026-12-29 11:13:36'),
+(190,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-29 11:13:39','2026-12-29 11:13:39'),
+(191,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-29 11:13:45','2026-12-29 11:13:45'),
+(192,1,0,'Start odinstalowania modułu: ps_mbo v5.2.2','Module',0,1,NULL,1,0,1,'2026-12-29 11:14:42','2026-12-29 11:14:42'),
+(193,1,0,'Pomyślnie odinstalowano moduł: ps_mbo v5.2.2','Module',0,1,NULL,1,0,1,'2026-12-29 11:14:42','2026-12-29 11:14:42'),
+(194,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-29 11:14:44','2026-12-29 11:14:44'),
+(195,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-29 11:14:48','2026-12-29 11:14:48'),
+(196,1,0,'Start aktualizacji modułu: psgdpr v1.4.3 do v1.4.6','Module',0,1,NULL,1,0,1,'2026-12-29 11:15:22','2026-12-29 11:15:22'),
+(197,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-29 11:15:23','2026-12-29 11:15:23'),
+(198,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-29 11:15:27','2026-12-29 11:15:27'),
+(199,1,0,'Start aktualizacji modułu: contactform v4.4.3 do v5.0.0','Module',0,1,NULL,1,0,1,'2026-12-29 11:15:34','2026-12-29 11:15:34'),
+(200,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-29 11:15:34','2026-12-29 11:15:34'),
+(201,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-29 11:15:38','2026-12-29 11:15:38'),
+(202,1,0,'Start aktualizacji modułu: ps_facetedsearch v4.0.3 do v5.1.0','Module',0,1,NULL,1,0,1,'2026-12-29 11:15:54','2026-12-29 11:15:54'),
+(203,1,0,'Pomyślnie zaktualizowano moduł: ps_facetedsearch do v4.0.4','Module',0,1,NULL,1,0,1,'2026-12-29 11:15:55','2026-12-29 11:15:55'),
+(204,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-29 11:15:55','2026-12-29 11:15:55'),
+(205,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-29 11:15:59','2026-12-29 11:15:59'),
+(206,1,0,'Start aktualizacji modułu: productcomments v8.0.0 do v9.0.1','Module',0,1,NULL,1,0,1,'2026-12-29 11:16:05','2026-12-29 11:16:05'),
+(207,1,0,'Pomyślnie zaktualizowano moduł: productcomments do v9.0.0','Module',0,1,NULL,1,0,1,'2026-12-29 11:16:06','2026-12-29 11:16:06'),
+(208,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-29 11:16:06','2026-12-29 11:16:06'),
+(209,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-29 11:16:09','2026-12-29 11:16:09'),
+(210,1,0,'Start aktualizacji modułu: ps_cashondelivery v2.0.1 do v3.0.0','Module',0,1,NULL,1,0,1,'2026-12-29 11:16:26','2026-12-29 11:16:26'),
+(211,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-29 11:16:27','2026-12-29 11:16:27'),
+(212,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-29 11:16:30','2026-12-29 11:16:30'),
+(213,1,0,'Start aktualizacji modułu: ps_wirepayment v2.2.1 do v3.0.0','Module',0,1,NULL,1,0,1,'2026-12-29 11:16:48','2026-12-29 11:16:48'),
+(214,1,0,'Pomyślnie zaktualizowano moduł: ps_wirepayment do v2.2.2','Module',0,1,NULL,1,0,1,'2026-12-29 11:16:48','2026-12-29 11:16:48'),
+(215,1,0,'ExecKernelCacheClearer: Successfully cleared cache for prod env admin','',0,1,NULL,1,0,1,'2026-12-29 11:16:49','2026-12-29 11:16:49'),
+(216,1,0,'ExecKernelCacheClearer: Successfully warmed up cache for admin env prod','',0,1,NULL,1,0,1,'2026-12-29 11:16:52','2026-12-29 11:16:52');
 /*!40000 ALTER TABLE `ps_log` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -11096,37 +11009,6 @@ INSERT INTO `ps_manufacturer_shop` VALUES
 (1,1),
 (2,1);
 /*!40000 ALTER TABLE `ps_manufacturer_shop` ENABLE KEYS */;
-UNLOCK TABLES;
-COMMIT;
-SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `ps_mbo_api_config`
---
-
-DROP TABLE IF EXISTS `ps_mbo_api_config`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `ps_mbo_api_config` (
-  `id_mbo_api_config` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `config_key` varchar(255) DEFAULT NULL,
-  `config_value` varchar(255) DEFAULT NULL,
-  `ps_version` varchar(255) DEFAULT NULL,
-  `mbo_version` varchar(255) DEFAULT NULL,
-  `applied` tinyint(1) NOT NULL DEFAULT 0,
-  `date_add` datetime NOT NULL,
-  PRIMARY KEY (`id_mbo_api_config`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `ps_mbo_api_config`
---
-
-SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
-LOCK TABLES `ps_mbo_api_config` WRITE;
-/*!40000 ALTER TABLE `ps_mbo_api_config` DISABLE KEYS */;
-/*!40000 ALTER TABLE `ps_mbo_api_config` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -11426,7 +11308,7 @@ INSERT INTO `ps_module` VALUES
 (1,'ps_linklist',1,'7.0.1'),
 (2,'blockreassurance',1,'5.1.4'),
 (3,'blockwishlist',1,'3.0.2'),
-(4,'psgdpr',1,'1.4.3'),
+(4,'psgdpr',1,'1.4.6'),
 (5,'ps_contactinfo',1,'3.3.3'),
 (6,'ps_languageselector',1,'2.1.3'),
 (7,'ps_currencyselector',1,'2.1.1'),
@@ -11444,9 +11326,9 @@ INSERT INTO `ps_module` VALUES
 (19,'ps_emailsubscription',1,'2.8.3'),
 (20,'ps_socialfollow',1,'2.3.3'),
 (21,'ps_customeraccountlinks',1,'3.2.0'),
-(22,'productcomments',1,'8.0.0'),
+(22,'productcomments',1,'9.0.1'),
 (23,'ps_categorytree',1,'3.0.2'),
-(25,'contactform',1,'4.4.3'),
+(25,'contactform',1,'5.0.0'),
 (26,'ps_sharebuttons',1,'2.1.3'),
 (27,'dashproducts',1,'2.2.1'),
 (28,'ps_dataprivacy',1,'2.1.1'),
@@ -11455,7 +11337,7 @@ INSERT INTO `ps_module` VALUES
 (31,'dashtrends',1,'2.1.3'),
 (32,'statsforecast',1,'2.1.0'),
 (33,'ps_classic_edition',1,'1.0.2'),
-(34,'ps_wirepayment',1,'2.2.1'),
+(34,'ps_wirepayment',1,'3.0.0'),
 (35,'statssales',1,'2.1.1'),
 (36,'ps_crossselling',1,'2.0.3'),
 (37,'statsstock',1,'2.0.2'),
@@ -11472,14 +11354,12 @@ INSERT INTO `ps_module` VALUES
 (48,'ps_emailalerts',1,'3.0.1'),
 (49,'statscarrier',1,'2.1.0'),
 (50,'statsregistrations',1,'2.1.0'),
-(51,'ps_facebook',1,'1.38.17'),
 (52,'ps_accounts',1,'8.0.9'),
 (53,'ps_categoryproducts',1,'1.0.8'),
 (54,'statsbestvouchers',1,'2.1.0'),
 (55,'gsitemap',1,'5.0.0'),
 (56,'statsnewsletter',1,'2.1.0'),
 (57,'statsdata',1,'2.1.2'),
-(58,'ps_mbo',1,'5.2.2'),
 (59,'dashgoals',1,'2.0.4'),
 (60,'statscatalog',1,'2.0.5'),
 (61,'ps_faviconnotificationbo',1,'2.1.4'),
@@ -11487,17 +11367,16 @@ INSERT INTO `ps_module` VALUES
 (63,'ps_viewedproduct',1,'1.2.5'),
 (64,'dashactivity',1,'2.1.1'),
 (65,'statsbestmanufacturers',1,'2.0.4'),
-(66,'psxmarketingwithgoogle',1,'1.75.5'),
 (67,'pagesnotfound',1,'3.0.0'),
 (68,'statssearch',1,'2.1.0'),
 (69,'ps_brandlist',1,'1.0.5'),
 (70,'ps_themecusto',1,'1.2.5'),
 (71,'ps_checkpayment',1,'2.1.0'),
-(72,'ps_cashondelivery',1,'2.0.1'),
+(72,'ps_cashondelivery',1,'3.0.0'),
 (73,'ps_distributionapiclient',1,'2.1.1'),
 (74,'statsbestcategories',1,'2.1.0'),
 (75,'ps_eventbus',1,'4.0.13'),
-(76,'ps_facetedsearch',1,'4.0.3');
+(76,'ps_facetedsearch',1,'5.1.0');
 /*!40000 ALTER TABLE `ps_module` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -11721,10 +11600,6 @@ INSERT INTO `ps_module_access` VALUES
 (1,734),
 (1,735),
 (1,736),
-(1,749),
-(1,750),
-(1,751),
-(1,752),
 (1,769),
 (1,770),
 (1,771),
@@ -11749,10 +11624,6 @@ INSERT INTO `ps_module_access` VALUES
 (1,806),
 (1,807),
 (1,808),
-(1,837),
-(1,838),
-(1,839),
-(1,840),
 (1,845),
 (1,846),
 (1,847),
@@ -11781,10 +11652,6 @@ INSERT INTO `ps_module_access` VALUES
 (1,874),
 (1,875),
 (1,876),
-(1,885),
-(1,886),
-(1,887),
-(1,888),
 (1,889),
 (1,890),
 (1,891),
@@ -12324,9 +12191,6 @@ INSERT INTO `ps_module_group` VALUES
 (50,1,1),
 (50,1,2),
 (50,1,3),
-(51,1,1),
-(51,1,2),
-(51,1,3),
 (52,1,1),
 (52,1,2),
 (52,1,3),
@@ -12345,9 +12209,6 @@ INSERT INTO `ps_module_group` VALUES
 (57,1,1),
 (57,1,2),
 (57,1,3),
-(58,1,1),
-(58,1,2),
-(58,1,3),
 (59,1,1),
 (59,1,2),
 (59,1,3),
@@ -12369,9 +12230,6 @@ INSERT INTO `ps_module_group` VALUES
 (65,1,1),
 (65,1,2),
 (65,1,3),
-(66,1,1),
-(66,1,2),
-(66,1,3),
 (67,1,1),
 (67,1,2),
 (67,1,3),
@@ -12542,14 +12400,12 @@ INSERT INTO `ps_module_shop` VALUES
 (48,1,7),
 (49,1,7),
 (50,1,7),
-(51,1,7),
 (52,1,7),
 (53,1,7),
 (54,1,7),
 (55,1,7),
 (56,1,7),
 (57,1,7),
-(58,1,7),
 (59,1,7),
 (60,1,7),
 (61,1,7),
@@ -12557,7 +12413,6 @@ INSERT INTO `ps_module_shop` VALUES
 (63,1,7),
 (64,1,7),
 (65,1,7),
-(66,1,7),
 (67,1,7),
 (68,1,7),
 (69,1,7),
@@ -13647,7 +13502,7 @@ CREATE TABLE `ps_pagenotfound` (
   `date_add` datetime NOT NULL,
   PRIMARY KEY (`id_pagenotfound`),
   KEY `date_add` (`date_add`)
-) ENGINE=InnoDB AUTO_INCREMENT=424 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=472 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -14080,7 +13935,55 @@ INSERT INTO `ps_pagenotfound` VALUES
 (420,1,1,'/24-cart_default/kawa-mielona-espresso-tradizionale.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-28 13:12:44'),
 (421,1,1,'/28-cart_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-28 13:12:44'),
 (422,1,1,'/28-cart_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-28 13:12:49'),
-(423,1,1,'/28-cart_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-28 13:13:09');
+(423,1,1,'/28-cart_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-28 13:13:09'),
+(424,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:37:32'),
+(425,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:37:32'),
+(426,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:37:32'),
+(427,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:37:32'),
+(428,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:37:32'),
+(429,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:37:33'),
+(430,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:37:33'),
+(431,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:37:33'),
+(432,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:37:33'),
+(433,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:01'),
+(434,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:01'),
+(435,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:01'),
+(436,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:01'),
+(437,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:01'),
+(438,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:01'),
+(439,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:01'),
+(440,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:02'),
+(441,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:02'),
+(442,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:04'),
+(443,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:04'),
+(444,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:04'),
+(445,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:04'),
+(446,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:04'),
+(447,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:04'),
+(448,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:04'),
+(449,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:04'),
+(450,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-28 16:38:04'),
+(451,1,1,'/c/8-category_default/home-accessories.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 16:38:09'),
+(452,1,1,'/11-home_default/brown-bear-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 16:38:09'),
+(453,1,1,'/9-home_default/mountain-fox-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 16:38:09'),
+(454,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 16:38:09'),
+(455,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 16:38:09'),
+(456,1,1,'/23-home_default/pack-mug-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 16:38:09'),
+(457,1,1,'/22-home_default/customizable-mug.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 16:38:09'),
+(458,1,1,'/13-home_default/hummingbird-cushion.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 16:38:09'),
+(459,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/8-home-accessories','2026-12-28 16:38:10'),
+(460,1,1,'/28-cart_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/koszyk?action=show','2026-12-28 16:38:13'),
+(461,1,1,'/28-small_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/zamowienie','2026-12-28 16:39:16'),
+(462,1,1,'/28-small_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/zamowienie','2026-12-28 17:10:28'),
+(463,1,1,'/3-home_default/the-best-is-yet-to-come-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-29 09:52:14'),
+(464,1,1,'/5-home_default/today-is-a-good-day-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-29 09:52:14'),
+(465,1,1,'/7-home_default/mug-the-adventure-begins.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-29 09:52:14'),
+(466,1,1,'/28-home_default/kawa-ziarnista-brazylia-santos-100-arabica.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-29 09:52:15'),
+(467,1,1,'/1-home_default/hummingbird-printed-t-shirt.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-29 09:52:15'),
+(468,1,1,'/21-home_default/brown-bear-printed-sweater.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-29 09:52:15'),
+(469,1,1,'/8-home_default/mug-today-is-a-good-day.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-29 09:52:15'),
+(470,1,1,'/4-home_default/the-adventure-begins-framed-poster.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-29 09:52:15'),
+(471,1,1,'/6-home_default/mug-the-best-is-yet-to-come.jpg','https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/','2026-12-29 09:52:15');
 /*!40000 ALTER TABLE `ps_pagenotfound` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -20117,17 +20020,17 @@ INSERT INTO `ps_tab` VALUES
 (32,2,4,NULL,'AdminStats','',1,1,'assessment','Stats','Admin.Navigation.Menu'),
 (33,0,3,NULL,'IMPROVE','',1,1,'','Improve','Admin.Navigation.Menu'),
 (34,33,0,NULL,'AdminParentModulesSf','',1,1,'extension','Modules','Admin.Navigation.Menu'),
-(35,34,4,NULL,'AdminModulesSf','',1,1,'','Module Manager','Admin.Navigation.Menu'),
+(35,34,1,NULL,'AdminModulesSf','',1,1,'','Module Manager','Admin.Navigation.Menu'),
 (36,35,0,NULL,'AdminModulesManage','',1,1,'','Modules','Admin.Navigation.Menu'),
 (37,35,1,NULL,'AdminModulesNotifications','',1,1,'','Alerts','Admin.Navigation.Menu'),
 (38,35,2,NULL,'AdminModulesUpdates','',1,1,'','Updates','Admin.Navigation.Menu'),
 (39,33,1,NULL,'AdminParentThemes','',1,1,'desktop_mac','Design','Admin.Navigation.Menu'),
 (40,157,1,'','AdminThemes','',1,1,'','Theme & Logo','Admin.Navigation.Menu'),
-(41,39,3,NULL,'AdminParentMailTheme','',1,1,'','Email Theme','Admin.Navigation.Menu'),
+(41,39,2,NULL,'AdminParentMailTheme','',1,1,'','Email Theme','Admin.Navigation.Menu'),
 (42,41,0,NULL,'AdminMailTheme','',1,1,'','Email Theme','Admin.Navigation.Menu'),
-(43,39,4,NULL,'AdminCmsContent','',1,1,'','Pages','Admin.Navigation.Menu'),
-(44,39,5,NULL,'AdminModulesPositions','',1,1,'','Positions','Admin.Navigation.Menu'),
-(45,39,6,NULL,'AdminImages','',1,1,'','Image Settings','Admin.Navigation.Menu'),
+(43,39,3,NULL,'AdminCmsContent','',1,1,'','Pages','Admin.Navigation.Menu'),
+(44,39,4,NULL,'AdminModulesPositions','',1,1,'','Positions','Admin.Navigation.Menu'),
+(45,39,5,NULL,'AdminImages','',1,1,'','Image Settings','Admin.Navigation.Menu'),
 (46,33,2,NULL,'AdminParentShipping','',1,1,'local_shipping','Shipping','Admin.Navigation.Menu'),
 (47,46,0,NULL,'AdminCarriers','',1,1,'','Carriers','Admin.Navigation.Menu'),
 (48,46,1,NULL,'AdminShipping','',1,1,'','Preferences','Admin.Navigation.Menu'),
@@ -20194,32 +20097,30 @@ INSERT INTO `ps_tab` VALUES
 (109,108,0,NULL,'AdminSecurity','admin_security',1,1,'','Security','Admin.Navigation.Menu'),
 (110,108,1,NULL,'AdminSecuritySessionEmployee','admin_security_sessions_employee_list',1,1,'','Employee Sessions','Admin.Navigation.Menu'),
 (111,108,2,NULL,'AdminSecuritySessionCustomer','admin_security_sessions_customer_list',1,1,'','Customer Sessions','Admin.Navigation.Menu'),
-(112,-1,2,NULL,'AdminQuickAccesses','',1,1,'','Quick Access','Admin.Navigation.Menu'),
+(112,-1,1,NULL,'AdminQuickAccesses','',1,1,'','Quick Access','Admin.Navigation.Menu'),
 (113,0,5,NULL,'DEFAULT','',1,1,'','More','Admin.Navigation.Menu'),
-(114,-1,3,NULL,'AdminPatterns','',1,1,'','',''),
-(115,39,7,'ps_linklist','AdminLinkWidget','admin_link_block_list',1,1,'','Link List','Modules.Linklist.Admin'),
+(114,-1,2,NULL,'AdminPatterns','',1,1,'','',''),
+(115,39,6,'ps_linklist','AdminLinkWidget','admin_link_block_list',1,1,'','Link List','Modules.Linklist.Admin'),
 (116,0,6,'blockreassurance','AdminBlockListing','',0,1,'',NULL,NULL),
-(117,34,5,'blockwishlist','WishlistConfigurationAdminParentController','',0,1,'',NULL,NULL),
+(117,34,2,'blockwishlist','WishlistConfigurationAdminParentController','',0,1,'',NULL,NULL),
 (118,117,1,'blockwishlist','WishlistConfigurationAdminController','',1,1,'',NULL,NULL),
 (119,117,2,'blockwishlist','WishlistStatisticsAdminController','',1,1,'',NULL,NULL),
-(120,-1,4,'psgdpr','AdminAjaxPsgdpr','',1,1,'',NULL,NULL),
-(121,-1,5,'psgdpr','AdminDownloadInvoicesPsgdpr','',1,1,'',NULL,NULL),
-(122,-1,6,'ps_imageslider','AdminConfigureSlides','',1,1,'',NULL,NULL),
+(120,-1,3,'psgdpr','AdminAjaxPsgdpr','',1,1,'',NULL,NULL),
+(121,-1,4,'psgdpr','AdminDownloadInvoicesPsgdpr','',1,1,'',NULL,NULL),
+(122,-1,5,'ps_imageslider','AdminConfigureSlides','',1,1,'',NULL,NULL),
 (123,0,0,'ps_classic_edition','HOME','',1,1,'','Welcome','Modules.Classicedition.Admin'),
 (124,123,1,'ps_classic_edition','AdminPsClassicEditionHomepageController','ps_classic_edition_homepage',1,1,'support_agent','Care Center','Modules.Classicedition.Admin'),
 (125,0,7,'ps_classic_edition','AdminPsClassicEditionPsAcademyController','',0,1,'',NULL,NULL),
-(126,-1,7,'ps_checkout','AdminAjaxPrestashopCheckout','',1,1,'',NULL,NULL),
-(127,-1,8,'ps_checkout','AdminPaypalOnboardingPrestashopCheckout','',1,1,'',NULL,NULL),
-(128,34,6,'psshipping','PsshippingHomeController','',0,1,'','Homepage','Modules.Pshipping.Admin'),
+(126,-1,6,'ps_checkout','AdminAjaxPrestashopCheckout','',1,1,'',NULL,NULL),
+(127,-1,7,'ps_checkout','AdminPaypalOnboardingPrestashopCheckout','',1,1,'',NULL,NULL),
+(128,34,3,'psshipping','PsshippingHomeController','',0,1,'','Homepage','Modules.Pshipping.Admin'),
 (129,0,8,'psshipping','PsshippingCarrierController','',0,1,'',NULL,NULL),
 (130,0,9,'psshipping','PsshippingConfigurationController','',0,1,'',NULL,NULL),
 (131,0,10,'psshipping','PsshippingKeycloakAuthController','',0,1,'',NULL,NULL),
 (132,0,11,'psshipping','PsshippingOrdersController','',0,1,'',NULL,NULL),
 (133,0,12,'psshipping','PsshippingFaqController','',0,1,'',NULL,NULL),
-(134,-1,9,'ps_googleanalytics','AdminGanalyticsAjax','',1,1,'',NULL,NULL),
+(134,-1,8,'ps_googleanalytics','AdminGanalyticsAjax','',1,1,'',NULL,NULL),
 (135,33,5,'','Marketing','',1,1,'campaign',NULL,NULL),
-(136,135,1,'ps_facebook','AdminPsfacebookModule','',1,1,'',NULL,NULL),
-(137,-1,10,'ps_facebook','AdminAjaxPsfacebook','',1,1,'',NULL,NULL),
 (138,0,13,'ps_accounts','AdminAjaxPsAccounts','',0,1,'',NULL,NULL),
 (139,0,14,'ps_accounts','AdminAjaxV2PsAccounts','',0,1,'',NULL,NULL),
 (140,0,15,'ps_accounts','AdminOAuth2PsAccounts','',0,1,'',NULL,NULL),
@@ -20228,18 +20129,9 @@ INSERT INTO `ps_tab` VALUES
 (143,0,18,'ps_accounts','AdminLogin','',0,1,'',NULL,NULL),
 (144,0,19,'ps_accounts','SfAdminOAuth2PsAccounts','',0,1,'',NULL,NULL),
 (145,0,20,'ps_accounts','SfAdminLoginPsAccounts','',0,1,'',NULL,NULL),
-(146,34,3,'ps_mbo','AdminPsMboModuleParent','',1,1,'',NULL,NULL),
-(147,146,2,'ps_mbo','AdminPsMboModule','',1,1,'',NULL,NULL),
-(148,146,1,'ps_mbo','AdminPsMboSelection','',0,1,'','Modules in the spotlight','Modules.Mbo.Modulesselection'),
-(149,-1,0,'ps_mbo','AdminPsMboRecommended','',1,1,'',NULL,NULL),
-(150,39,2,'ps_mbo','AdminPsMboTheme','',1,1,'','Themes Catalog','Modules.Mbo.Themescatalog'),
-(151,34,2,'ps_mbo','ApiPsMbo','',0,1,'',NULL,NULL),
-(152,34,0,'ps_mbo','ApiSecurityPsMbo','',0,1,'',NULL,NULL),
-(153,-1,11,'dashgoals','AdminDashgoals','',1,1,'',NULL,NULL),
-(154,-1,12,'ps_faviconnotificationbo','AdminConfigureFaviconBo','',1,1,'',NULL,NULL),
-(155,135,2,'psxmarketingwithgoogle','AdminPsxMktgWithGoogleModule','',1,1,'',NULL,NULL),
-(156,-1,13,'psxmarketingwithgoogle','AdminAjaxPsxMktgWithGoogle','',1,1,'',NULL,NULL),
-(157,39,0,'','AdminThemesParent','',1,1,'','Theme & Logo','Admin.Navigation.Menu'),
+(153,-1,9,'dashgoals','AdminDashgoals','',1,1,'',NULL,NULL),
+(154,-1,10,'ps_faviconnotificationbo','AdminConfigureFaviconBo','',1,1,'',NULL,NULL),
+(157,39,1,'','AdminThemesParent','',1,1,'','Theme & Logo','Admin.Navigation.Menu'),
 (158,157,2,'ps_themecusto','AdminPsThemeCustoConfiguration','',1,1,'',NULL,NULL),
 (159,157,3,'ps_themecusto','AdminPsThemeCustoAdvanced','',1,1,'',NULL,NULL),
 (160,0,21,'ps_distributionapiclient','AdminPsdistributionapiclientCommunity','',1,1,'','Community','Modules.Distributionapiclient.Admin'),
@@ -20542,10 +20434,6 @@ INSERT INTO `ps_tab_lang` VALUES
 (134,2,'Google Analytics'),
 (135,1,'Marketing'),
 (135,2,'Marketing'),
-(136,1,'Facebook & Instagram'),
-(136,2,'Facebook & Instagram'),
-(137,1,'ps_facebook'),
-(137,2,'ps_facebook'),
 (138,1,'AdminAjaxPsAccounts (Konto PrestaShop)'),
 (138,2,'AdminAjaxPsAccounts (Konto PrestaShop)'),
 (139,1,'AdminAjaxV2PsAccounts (Konto PrestaShop)'),
@@ -20562,28 +20450,10 @@ INSERT INTO `ps_tab_lang` VALUES
 (144,2,'SfAdminOAuth2PsAccounts'),
 (145,1,'SfAdminLoginPsAccounts'),
 (145,2,'SfAdminLoginPsAccounts'),
-(146,1,'Marketplace'),
-(146,2,'Marketplace'),
-(147,1,'Marketplace'),
-(147,2,'Marketplace'),
-(148,1,'Moduły w centrum uwagi'),
-(148,2,'Modules in the spotlight'),
-(149,1,'Modules recommandés'),
-(149,2,'Modules recommandés'),
-(150,1,'Katalog szablonów'),
-(150,2,'Themes Catalog'),
-(151,1,'MBO Api'),
-(151,2,'MBO Api'),
-(152,1,'MBO Api Security'),
-(152,2,'MBO Api Security'),
 (153,1,'Dashgoals'),
 (153,2,'Dashgoals'),
 (154,1,'Order Notifications on the Favicon'),
 (154,2,'Order Notifications on the Favicon'),
-(155,1,'Google'),
-(155,2,'Google'),
-(156,1,'psxmarketingwithgoogle'),
-(156,2,'psxmarketingwithgoogle'),
 (157,1,'Motyw i Logo'),
 (157,2,'Theme & Logo'),
 (158,1,'Pages Configuration'),
@@ -22130,4 +22000,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-28 13:28:07
+-- Dump completed on 2026-12-29 10:32:17
