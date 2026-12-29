@@ -8,6 +8,30 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+## L07 G2. Konta, role, 2FA i limit logowań
+
+### Macierz ról i uprawnień (zasada najmniejszych uprawnień)
+
+| Rola (Profil) | Co może (zakres uprawnień) | Czego nie może (ograniczenia) | Kto ją ma (konto) |
+| :--- | :--- | :--- | :--- |
+| **Administrator** | Pełny dostęp: sklep, zamówienia, katalog, moduły, konfiguracja, zespół i uprawnienia. | — | `demo@ziarnoikawa.pl` (John Doe) |
+| **Kierownik sklepu** | Pulpit, zamówienia (wraz z fakturami, zwrotami, listami przewozowymi i koszykami — bez usuwania historii), katalog (produkty, kategorie, rabaty, magazyn), klienci (bez usuwania), obsługa klienta i statystyki. | Brak dostępu do modułów, wyglądu, płatności, wysyłki oraz ustawień zaawansowanych (zespół, uprawnienia, baza danych, API). | `kierownik@ziarnoikawa.pl` (Adam Kierownik) |
+| **Redaktor (blog)** | Pulpit, podgląd produktów i kategorii oraz dostęp do sekcji **Ulepszanie → Wygląd** (strony CMS). | Brak dostępu do zamówień, danych klientów, płatności, modułów, statystyk i ustawień zaawansowanych. | `Redaktor@ziarnoikawa.pl` (Tomek Redaktor) |
+
+### Weryfikacja dostępu
+- Utworzono dwa nowe profile (`Kierownik sklepu`, `Redaktor (blog)`) i przypisano im testowe konta pracowników z silnymi hasłami.
+- Poprawność ograniczeń zweryfikowano logując się na oba konta przez panel administracyjny w oknie incognito — menu boczne zawiera wyłącznie sekcje przypisane do danej roli (udokumentowane zrzutami ekranu).
+
+### 2FA (TOTP) i limit prób logowania
+- Wskazana w instrukcji wtyczka *Two-Factor* (`wordpress.org`) oraz narzędzia do blokady po błędnych hasłach dotyczą platformy WordPress.
+- PrestaShop 9.0.3 nie posiada natywnego modułu 2FA (TOTP) ani wbudowanego limitu prób logowania w panelu (a moduł *Marketplace* został wcześniej usunięty w ramach ograniczania powierzchni ataku w **G1**). Przywróciłem go, aby sprawdzić, czy są darmowe moduły F2A.
+
+#### Użycie AI
+Pomoc w dobraniu uprawnień dla ról pracowników oraz przygotowaniu macierzy ról do dokumentacji.
+
+
+
+
 ## L07 G1 Inwentaryzacja i aktualizacje
 
 - **Core:** PrestaShop `9.0.3` (dystrybucja `classic 3.0`)
@@ -101,7 +125,7 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 </details>
 
 ### Podsumowanie (G1)
-- **Usunięte nieużywane moduły:** *PS Social with Facebook and Instagram*, *Marketing with Google*, *PrestaShop Marketplace in your Back Office*, *Update Assistant* — zostawiono tylko moduły potrzebne do działania sklepu.
+- **Usunięte nieużywane moduły:** *PS Social with Facebook and Instagram*, *Marketing with Google*, *Update Assistant* — zostawiono tylko moduły potrzebne do działania sklepu.
 - **Zaktualizowane moduły:** w zakładce *Moduły* zaktualizowano aktywne moduły: *Oficjalna zgodność z RODO*, *Formularz kontaktowy*, *Nawigacja fasetowa*, *Płatności elektroniczne*, *Płatność przy odbiorze*.
 - **Motywy:** zostawiono aktywny `Classic 3.0.5` oraz jeden zapasowy `Hummingbird 1.0.1`.
 - **Auto-update:** PrestaShop 9 nie ma wbudowanego mechanizmu automatycznych aktualizacji — aktualizacje core i modułów wykonuje się ręcznie po wcześniejszym wykonaniu kopii zapasowej, żeby uniknąć awarii sklepu.
