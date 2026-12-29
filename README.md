@@ -8,6 +8,19 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+## L07 G3
+  *Tryb debugowania* - wyłączony
+
+  *Katalog panelu admina* - zmieniony z domyślnego `/admin` na losową nazwę
+
+  *Katalog instalacyjny* `/install` usunięty
+  
+  *Dane dostępowe* przechowywane w plikach konfiguracyjnych po stronie serwera nie w repozytorium.
+
+- `screenshoots mp3/L07-G3-katalog-panelu-admina.png`
+- `screenshoots mp3/L07-G2-Tryb-debug-folder-install.png`
+
+
 ## L07 G2. Konta, role, 2FA i limit logowań
 
 ### Macierz ról i uprawnień (zasada najmniejszych uprawnień)
