@@ -8,13 +8,21 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+## L07 G4
+- `screenshoots mp3/L07-G4-blokada-dostepu.png`
+- `screenshoots mp3/L07-G4-blokada-httaccess.png`
+- `screenshoots mp3/L07-G4-Blokada-PHP.png`
+- `screenshoots mp3/L07-G4-uprawnienia-katalogi.png`
+
+
+
 ## L07 G3
   *Tryb debugowania* - wyłączony
 
   *Katalog panelu admina* - zmieniony z domyślnego `/admin` na losową nazwę
 
   *Katalog instalacyjny* `/install` usunięty
-  
+
   *Dane dostępowe* przechowywane w plikach konfiguracyjnych po stronie serwera nie w repozytorium.
 
 - `screenshoots mp3/L07-G3-katalog-panelu-admina.png`
