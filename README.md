@@ -8,6 +8,107 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+## L07 G1 Inwentaryzacja i aktualizacje
+
+- **Core:** PrestaShop `9.0.3` (dystrybucja `classic 3.0`)
+- **Motywy:** `Classic 3.0.5` (aktywny), `Hummingbird 1.0.1` (zapasowy)
+- **Auto-update:** brak natywnej opcji w PrestaShop 9 — aktualizacje wykonuje się ręcznie po backupie.
+
+<details>
+## L07 G1 Inwentaryzacja i aktualizacje
+
+| Komponent | Typ / kategoria | Wersja | Źródło | Status aktualizacji |
+| :--- | :--- | :--- | :--- | :--- |
+| PrestaShop | Core | `9.0.3` (dystr. `classic 3.0`) | prestashop.com / Docker | Aktualny |
+| Classic | Motyw (aktywny) | `3.0.5` | PrestaShop SA and Contributors | Aktualny |
+| Hummingbird | Motyw (zapasowy) | `1.0.1` | PrestaShop Team | Aktualny |
+| Pulpit Produktów | Moduł (Administration) | `v2.2.1` | PrestaShop | Aktualny |
+| Blok Ochrona danych osobowych | Moduł (Administration) | `v2.1.1` | PrestaShop | Aktualny |
+| Zasoby API PrestaShop | Moduł (Administration) | `v0.3.0` | PrestaShop | **Dostępna aktualizacja** |
+| Szczegóły produktu | Moduł (Administration) | `v2.1.4` | PrestaShop | Aktualny |
+| Pulpit Trendów | Moduł (Administration) | `v2.1.3` | PrestaShop | Aktualny |
+| Panel statystyk | Moduł (Administration) | `v2.1.0` | PrestaShop | Aktualny |
+| PrestaShop Classic Edition | Moduł (Administration) | `v1.0.2` | PrestaShop | Aktualny |
+| Sprzedaż i zamówienia | Moduł (Administration) | `v2.1.1` | PrestaShop | Aktualny |
+| Dostępne ilości | Moduł (Administration) | `v2.0.2` | PrestaShop | Aktualny |
+| Ocena katalogu | Moduł (Administration) | `v2.0.4` | PrestaShop | Aktualny |
+| Wykresy NVD3 | Moduł (Administration) | `v2.0.3` | PrestaShop | Aktualny |
+| Wyświetlanie prostej tabeli HTML | Moduł (Administration) | `v2.0.3` | PrestaShop | Aktualny |
+| Najlepsi klienci | Moduł (Administration) | `v2.1.0` | PrestaShop | Aktualny |
+| Najlepsi dostawcy | Moduł (Administration) | `v2.0.3` | PrestaShop | Aktualny |
+| Google Analytics | Moduł (Administration) | `v5.0.3` | PrestaShop | **Dostępna aktualizacja** |
+| Najlepsze produkty | Moduł (Administration) | `v2.1.0` | PrestaShop | **Dostępna aktualizacja** |
+| Informacje o zarejestrowanych klientach | Moduł (Administration) | `v2.1.0` | PrestaShop | Aktualny |
+| Powiadomienia poczty | Moduł (Administration) | `v3.0.1` | PrestaShop | Aktualny |
+| Rozkład sposobu dostawy | Moduł (Administration) | `v2.1.0` | PrestaShop | Aktualny |
+| Konta klientów | Moduł (Administration) | `v2.1.0` | PrestaShop | Aktualny |
+| Konto PrestaShop | Moduł (Administration) | `v8.0.9` | PrestaShop | **Dostępna aktualizacja** |
+| Najlepsze bony rabatowe | Moduł (Administration) | `v2.1.0` | PrestaShop | Aktualny |
+| Mapa strony Google | Moduł (Administration) | `v5.0.0` | PrestaShop | Aktualny |
+| Newsletter | Moduł (Administration) | `v2.1.0` | PrestaShop | Aktualny |
+| Kopalnia danych dla statystyk | Moduł (Administration) | `v2.1.2` | PrestaShop | Aktualny |
+| PrestaShop Marketplace in your Back Office | Moduł (Administration) | `v5.2.2` | PrestaShop | **Dostępna aktualizacja** |
+| Pulpit Celów | Moduł (Administration) | `v2.0.4` | PrestaShop | **Dostępna aktualizacja** |
+| Statystyki katalogu | Moduł (Administration) | `v2.0.5` | PrestaShop | Aktualny |
+| Pokaż powiadomienia o nowych zamówieniach | Moduł (Administration) | `v2.1.4` | PrestaShop | Aktualny |
+| Pulpit Aktywności | Moduł (Administration) | `v2.1.1` | PrestaShop | **Dostępna aktualizacja** |
+| Najlepsze marki | Moduł (Administration) | `v2.0.4` | PrestaShop | Aktualny |
+| Strony nie znalezione | Moduł (Administration) | `v3.0.0` | PrestaShop | **Dostępna aktualizacja** |
+| Wyszukiwarka sklepu | Moduł (Administration) | `v2.1.0` | PrestaShop | **Dostępna aktualizacja** |
+| Najlepsze kategorie | Moduł (Administration) | `v2.1.0` | PrestaShop | Aktualny |
+| PrestaShop EventBus | Moduł (Administration) | `v4.0.13` | PrestaShop | **Dostępna aktualizacja** |
+| Update Assistant | Moduł (Administration) | `v7.6.7` | PrestaShop | Niezainstalowany |
+| Lista dostawców | Moduł (Design & Navigation) | `v1.0.7` | PrestaShop | Aktualny |
+| Blok - ostatnio przeglądane produkty | Moduł (Design & Navigation) | `v1.2.5` | PrestaShop | **Dostępna aktualizacja** |
+| Lista marek | Moduł (Design & Navigation) | `v1.0.5` | PrestaShop | Aktualny |
+| Theme Customization | Moduł (Design & Navigation) | `v1.2.5` | PrestaShop | Aktualny |
+| Sprzedaż łączona | Moduł (Promotions & Marketing) | `v2.0.3` | PrestaShop | Aktualny |
+| PS Social with Facebook and Instagram | Moduł (Promotions & Marketing) | `v1.38.17` | PrestaShop | **Dostępna aktualizacja** |
+| Produkty tej samej kategorii | Moduł (Promotions & Marketing) | `v1.0.8` | PrestaShop | **Dostępna aktualizacja** |
+| Marketing with Google | Moduł (Promotions & Marketing) | `v1.75.5` | PrestaShop | **Dostępna aktualizacja** |
+| Płatności elektroniczne | Moduł (Payment) | `v2.2.1` | PrestaShop | **Dostępna aktualizacja** |
+| PrestaShop Checkout | Moduł (Payment) | `v9.4.3.3` | PrestaShop | **Dostępna aktualizacja** |
+| Czek | Moduł (Payment) | `v2.1.0` | PrestaShop | Aktualny |
+| Płatność przy odbiorze | Moduł (Payment) | `v2.0.1` | PrestaShop | **Dostępna aktualizacja** |
+| PrestaShop Shipping | Moduł (Shipping & Logistics) | `v2.0.9` | PrestaShop | Aktualny |
+| Klient dystrybucji API | Moduł (Traffic & Marketplaces) | `v2.1.1` | PrestaShop | Aktualny |
+| Lista linków | Moduł (Theme modules) | `v7.0.1` | PrestaShop | Aktualny |
+| Łącze klienta „Zaloguj się” | Moduł (Theme modules) | `v2.0.5` | PrestaShop | Aktualny |
+| Odnośniki do mediów społecznościowych | Moduł (Theme modules) | `v2.3.3` | PrestaShop | **Dostępna aktualizacja** |
+| Baner | Moduł (Theme modules) | `v2.1.2` | PrestaShop | **Dostępna aktualizacja** |
+| Blok nowych produktów | Moduł (Theme modules) | `v1.0.5` | PrestaShop | **Dostępna aktualizacja** |
+| Blok najczęściej kupowanych | Moduł (Theme modules) | `v1.0.7` | PrestaShop | **Dostępna aktualizacja** |
+| Formularz kontaktowy | Moduł (Theme modules) | `v4.4.3` | PrestaShop | **Dostępna aktualizacja** |
+| Oficjalna zgodność z RODO | Moduł (Theme modules) | `v1.4.3` | PrestaShop | **Dostępna aktualizacja** |
+| Menu główne | Moduł (Theme modules) | `v2.3.6` | PrestaShop | Aktualny |
+| Produkty polecane | Moduł (Theme modules) | `v2.1.6` | PrestaShop | **Dostępna aktualizacja** |
+| Slider zdjęć | Moduł (Theme modules) | `v3.2.2` | PrestaShop | Aktualny |
+| Blok walut | Moduł (Theme modules) | `v2.1.1` | PrestaShop | Aktualny |
+| Informacje kontaktowe | Moduł (Theme modules) | `v3.3.3` | PrestaShop | **Dostępna aktualizacja** |
+| Bezpieczeństwo Klienta | Moduł (Theme modules) | `v5.1.4` | PrestaShop | **Dostępna aktualizacja** |
+| Subskrypcja biuletynu | Moduł (Theme modules) | `v2.8.3` | PrestaShop | **Dostępna aktualizacja** |
+| Łącza drzewa kategorii | Moduł (Theme modules) | `v3.0.2` | PrestaShop | Aktualny |
+| Blok wyboru języka | Moduł (Theme modules) | `v2.1.3` | PrestaShop | Aktualny |
+| Komentarze produktu | Moduł (Theme modules) | `v8.0.0` | PrestaShop | **Dostępna aktualizacja** |
+| Nawigacja fasetowa | Moduł (Theme modules) | `v4.0.3` | PrestaShop | **Dostępna aktualizacja** |
+| Moje konto - blok | Moduł (Theme modules) | `v3.2.0` | PrestaShop | Aktualny |
+| Niestandardowy blok tekstowy | Moduł (Theme modules) | `v4.2.2` | PrestaShop | Aktualny |
+| Koszyk | Moduł (Theme modules) | `v3.0.0` | PrestaShop | Aktualny |
+| Przyciski udostępniania w mediach społecznościowych | Moduł (Theme modules) | `v2.1.3` | PrestaShop | Aktualny |
+| Pasek Szukania | Moduł (Theme modules) | `v2.1.4` | PrestaShop | Aktualny |
+| Blok promocji | Moduł (Theme modules) | `v1.0.3` | PrestaShop | **Dostępna aktualizacja** |
+| Lista życzeń | Moduł (Theme modules) | `v3.0.2` | PrestaShop | **Dostępna aktualizacja** |
+</details>
+
+### Podsumowanie (G1)
+- **Usunięte nieużywane moduły:** *PS Social with Facebook and Instagram*, *Marketing with Google*, *PrestaShop Marketplace in your Back Office*, *Update Assistant* — zostawiono tylko moduły potrzebne do działania sklepu.
+- **Zaktualizowane moduły:** w zakładce *Moduły* zaktualizowano aktywne moduły: *Oficjalna zgodność z RODO*, *Formularz kontaktowy*, *Nawigacja fasetowa*, *Płatności elektroniczne*, *Płatność przy odbiorze*.
+- **Motywy:** zostawiono aktywny `Classic 3.0.5` oraz jeden zapasowy `Hummingbird 1.0.1`.
+- **Auto-update:** PrestaShop 9 nie ma wbudowanego mechanizmu automatycznych aktualizacji — aktualizacje core i modułów wykonuje się ręcznie po wcześniejszym wykonaniu kopii zapasowej, żeby uniknąć awarii sklepu.
+
+#### Użycie AI
+Pomoc w wygenerowaniu tabeli wszystkich dostępnych modułów w sklepie na podstawie zrzutu ekranu z panelu administracyjnego.
+
 ## L06 B3 Dostępność checkoutu
 # Wybór sposobu dostawy z klawiatury 2.4.7 Widoczny fokus (AA)
 - Na początku wydawało się, że nie da się przełączyć kuriera klawiszem `Tab`, ale po wejściu do grupy opcji dostawy zmiana działa poprawnie strzałkami (`↑`/`↓`). Jedyny problem to słabo widoczny fokus na wybranej opcji, więc łatwo przeoczyć, że jest już aktywna.
