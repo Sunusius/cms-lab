@@ -9,6 +9,31 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
 # L08 audyt OWASP, prawo
+
+### G2. Nagłówki bezpieczeństwa i HTTPS
+
+Sprawdziłem nagłówki HTTP zwracane przez sklep. Przed zmianą brakowało nagłówków bezpieczeństwa, a serwer ujawniał swoją wersję Apache/2.4.71 (Debian). Moduł mod_headers w kontenerze shop był już włączony.
+
+Po restarcie kontenera dopisałem zestaw nagłówków bezpieczeństwa:
+- Strict-Transport-Security: max-age=31536000; includeSubDomains
+- X-Content-Type-Options: nosniff
+- Referrer-Policy: strict-origin-when-cross-origin
+- X-Frame-Options: SAMEORIGIN
+- Permissions-Policy: camera=(), microphone=(), geolocation=()
+- Content-Security-Policy-Report-Only
+
+Ponowny test curl -sI potwierdził, że wszystkie 6 nagłówków jest wysyłanych.
+
+#### Pliki
+- screenshoots mp3/L08-G2-naglowki-przed.png
+- screenshoots mp3/L08-G2-naglowki-po.png
+
+#### Użycie AI
+- Pomoc w opisaniu wyników testu „przed” i „po” do README.
+
+
+
+
 ## L08 G1 Skan własnego sklepu.
 - Przeskanowałem swój sklep Prestashop w Codespaces za pomocą OWASP ZAP baseline w dockerze.
 - **Podsumowanie wyniku:**
