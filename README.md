@@ -10,6 +10,23 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 
 # L08 audyt OWASP, prawo
 
+### B1. Test kontroli dostępu (A01) na dwóch kontach
+
+Przeprowadziłem test IDOR oraz dostępu do zasobów chronionych na dwóch kontach klientów w PrestaShop 9:
+- **Zamówienie klienta B Pawel klientB:** złożyłem zamówienie NCGOXCRZJ 65,81 zł i zanotowałem jego adres.
+- **Próba podglądu z konta klienta A Testowe Testowy:** po wklejeniu tego samego adresu sklep nie pokazał cudzego zamówienia i przekierował na stronę 404 – „Szukana strona nie została odnaleziona.”).
+- **Panel administratora:** próba wejścia jako zwykły klient kończy się przekierowaniem do logowania panelu admina.
+- **Endpointy API bez klucza:** /api/orders oraz /api/customers zwróciły HTTP/1.1 401 Unauthorized.
+
+**Wniosek:** kontrola pozytywna.
+
+#### Pliki i dowody
+- screenshoots mp3/L08-B1-zam.test1.png
+- screenshoots mp3/L08-B1-zam.test2.png
+- screenshoots mp3/L08-B1-endpoint.png
+
+
+
 
 ### G4. Szkielet raportu z audytu
 
