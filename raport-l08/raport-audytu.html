@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Raport z audytu bezpieczeństwa sklepu PrestaShop 9</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      color: #222;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      background: #fff;
+    }
+    h1 {
+      font-size: 24px;
+      border-bottom: 2px solid #1f2937;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 28px;
+      color: #1f2937;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 4px;
+    }
+    .meta {
+      color: #4b5563;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .p-wysoki { background: #fee2e2; color: #991b1b; }
+    .p-sredni { background: #fef3c7; color: #92400e; }
+    .p-niski { background: #e0f2fe; color: #075985; }
+    .s-ok { color: #166534; font-weight: 600; }
+    .s-todo { color: #9a3412; font-weight: 600; }
+    ul { margin: 8px 0 8px 20px; }
+    li { margin-bottom: 4px; }
+    .attach img {
+      max-width: 100%;
+      border: 1px solid #d1d5db;
+      margin: 8px 0 18px;
+      page-break-inside: avoid;
+    }
+    @media print {
+      body { padding: 0; max-width: 100%; }
+      tr, .attach { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<article lang="pl">
+  <h1>Raport z audytu bezpieczeństwa sklepu Ziarno i Kawa (PrestaShop 9)</h1>
+  <p class="meta">Autor: <strong>Mateusz Gierałtowski</strong> · Data: 30.12.2026 · Wersja: 1.0</p>
+
+  <h2>1. Zakres i zgoda</h2>
+  <p>
+    Audyt objął testową instalację sklepu internetowego <strong>PrestaShop 9</strong> uruchomioną lokalnie
+    w środowisku Docker na platformie GitHub Codespaces (<code>http://localhost:8080/</code> oraz tymczasowy adres
+    udostępniony przez Codespaces). Sprawdzono stronę główną, wyszukiwarkę produktów, logowanie do panelu
+    administratora, nagłówki HTTP, konfigurację serwera Apache / <code>.htaccess</code> oraz podstawowe wymagania RODO.
+    Nie testowano ataków typu DoS, nie modyfikowano danych produkcyjnych i nie skanowano usług zewnętrznych.
+    Zgoda na przeprowadzenie testów dotyczy wyłącznie własnego środowiska laboratoryjnego w ramach zajęć L07 i L08.
+  </p>
+
+  <h2>2. Metoda</h2>
+  <ul>
+    <li><strong>Skan automatyczny:</strong> pasywny skan OWASP ZAP (<code>zap-baseline.py</code>) z zadania G1.</li>
+    <li><strong>Weryfikacja nagłówków:</strong> narzędzie <code>curl -sI</code> przed i po zmianach w <code>.htaccess</code> (G2).</li>
+    <li><strong>Testy ręczne:</strong> lista kontrolna oparta o OWASP Top 10 (kontrola dostępu A01, test XSS w wyszukiwarce, misconfiguration) oraz przegląd wymagań RODO i licencji (G3).</li>
+  </ul>
+
+  <h2>3. Podsumowanie dla zarządu</h2>
+  <p>
+    Przeprowadzony audyt wykazał, że sklep nie zawiera obecnie krytycznych podatności umożliwiających bezpośrednie
+    przejęcie konta administratora lub wykonanie kodu JavaScript w wyszukiwarce. Część problemów wykrytych wcześniej
+    (w L07 oraz G2) została już naprawiona. Do wdrożenia pozostają przede wszystkim drobniejsze utwardzenia
+    konfiguracji (ukrycie wersji Apache, analiza ostrzeżeń ZAP) oraz kwestie zgodności prawnej (baner cookies przed
+    uruchomieniem sklepu produkcyjnego). Łącznie udokumentowano <strong>6 znalezisk</strong>:
+    0 krytycznych, 2 wysokie (oba zabezpieczone), 2 średnie oraz 2 niskie.
+  </p>
+
+  <h2>4. Znaleziska</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Opis i dowód</th>
+        <th scope="col">OWASP</th>
+        <th scope="col">Priorytet</th>
+        <th scope="col">Rekomendacja</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F-01</strong></td>
+        <td>
+          <strong>Brak nagłówków bezpieczeństwa HTTP.</strong><br>
+          Przed zmianą serwer nie wysyłał HSTS, <code>X-Content-Type-Options</code>,
+          <code>Referrer-Policy</code>, <code>X-Frame-Options</code>, <code>Permissions-Policy</code>
+          ani CSP.<br>
+          <em>Dowód:</em> <code>L08-G2-naglowki-przed.png</code>, <code>L08-G2-naglowki-po.png</code>.
+        </td>
+        <td>A05 (Security Misconfiguration)</td>
+        <td><span class="badge p-sredni">Średni</span></td>
+        <td>
+          Utrzymać dodane nagłówki w <code>.htaccess</code>. Po pełnym wdrożeniu HTTPS i testach płatności
+          przełączyć <code>Content-Security-Policy-Report-Only</code> na tryb wymuszający.
+        </td>
+        <td><span class="s-ok">Naprawione</span></td>
+      </tr>
+      <tr>
+        <td><strong>F-02</strong></td>
+        <td>
+          <strong>Ujawnianie wersji serwera HTTP.</strong><br>
+          W odpowiedzi <code>curl -sI http://localhost:8080/</code> widoczny jest nagłówek
+          <code>Server: Apache/2.4.71 (Debian)</code>.<br>
+          <em>Dowód:</em> <code>L08-G2-naglowki-przed.png</code>.
+        </td>
+        <td>A05 (Security Misconfiguration)</td>
+        <td><span class="badge p-niski">Niski</span></td>
+        <td>
+          Dodać w konfiguracji Apache dyrektywy <code>ServerTokens Prod</code> oraz
+          <code>ServerSignature Off</code>, aby ukryć dokładny numer wersji.
+        </td>
+        <td><span class="s-todo">Do naprawy</span></td>
+      </tr>
+      <tr>
+        <td><strong>F-03</strong></td>
+        <td>
+          <strong>Ostrzeżenia ze skanu pasywnego OWASP ZAP.</strong><br>
+          Wynik skanu G1: <code>PASS: 53</code>, <code>WARN-NEW: 15</code>, <code>FAIL-NEW: 0</code>.
+          Główne ostrzeżenia dotyczyły braku tokenów Anti-CSRF (10202), braku SRI (90003) i nagłówka
+          COEP (90004), częściowo na stronach <code>404</code>.<br>
+          <em>Dowód:</em> <code>raport-l08/zap-wynik.txt</code>, <code>L08-G1-skan-sklepu.png</code>.
+        </td>
+        <td>A06 / A05</td>
+        <td><span class="badge p-niski">Niski</span></td>
+        <td>
+          Przejrzeć alerty z <code>zap-raport.html</code>, dodać atrybuty SRI dla zewnętrznych zasobów
+          i zweryfikować tokeny CSRF na formularzach niestandardowych.
+        </td>
+        <td><span class="s-todo">Do naprawy</span></td>
+      </tr>
+      <tr>
+        <td><strong>F-04</strong></td>
+        <td>
+          <strong>Brak banera zgód cookies (CMP).</strong><br>
+          PrestaShop 9 nie posiada domyślnie banera blokującego skrypty analityczne/marketingowe przed
+          wyrażeniem zgody przez użytkownika.<br>
+          <em>Dowód:</em> przegląd sklepu w trybie incognito (G3).
+        </td>
+        <td>Zgodność prawna / RODO</td>
+        <td><span class="badge p-sredni">Średni</span></td>
+        <td>
+          Przed wdrożeniem produkcyjnym zainstalować moduł CMP zgodny z RODO i blokować skrypty
+          śledzące do momentu uzyskania zgody.
+        </td>
+        <td><span class="s-todo">Do naprawy</span></td>
+      </tr>
+      <tr>
+        <td><strong>F-05</strong></td>
+        <td>
+          <strong>Ryzyko błędnej konfiguracji (debug, /install, listowanie katalogów).</strong><br>
+          W ramach zabezpieczania sklepu w L07 wyłączono tryb debugowania, usunięto folder instalacyjny
+          <code>/install</code>, zmieniono nazwę panelu admina i zablokowano listowanie katalogów.<br>
+          <em>Dowód:</em> <code>L07-G3-Tryb-debug-folder-install.png</code>,
+          <code>L07-G4-blokada-htaccess.png</code>, <code>L07-G4-Blokada-PHP.png</code>.
+        </td>
+        <td>A05 (Security Misconfiguration)</td>
+        <td><span class="badge p-wysoki">Wysoki</span></td>
+        <td>
+          Regularnie sprawdzać po aktualizacjach, czy tryb debugowania pozostaje wyłączony
+          i czy katalog <code>/install</code> nie wrócił na serwer.
+        </td>
+        <td><span class="s-ok">Naprawione</span></td>
+      </tr>
+      <tr>
+        <td><strong>F-06</strong></td>
+        <td>
+          <strong>Kontrola dostępu do panelu admina (A01) i odporność wyszukiwarki na XSS.</strong><br>
+          Zalogowany klient testowy (<code>Testowe Testowy</code>) po wejściu na adres panelu admina
+          został przekierowany na stronę logowania. Wpisanie <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>
+          w wyszukiwarce nie wywołało skryptu.<br>
+          <em>Dowód:</em> <code>L08-G3-test-z-kontatest-do-admina.png</code>,
+          <code>L08-G3-script-alert.png</code>.
+        </td>
+        <td>A01 (Broken Access Control) / A03</td>
+        <td><span class="badge p-wysoki">Wysoki</span></td>
+        <td>
+          Utrzymać zasadę najmniejszych uprawnień dla ról pracowników (<em>Redaktor</em>, <em>Kierownik</em>)
+          oraz powtarzać testy kontroli dostępu po każdej zmianie modułów.
+        </td>
+        <td><span class="s-ok">Naprawione / OK</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. Rekomendacje i plan działań</h2>
+  <ul>
+    <li><strong>Krótkoterminowe (tydzień):</strong> ukrycie wersji Apache (<code>ServerTokens Prod</code>), weryfikacja ostrzeżeń ZAP o najwyższej istotności.</li>
+    <li><strong>Średnioterminowe (miesiąc):</strong> wdrożenie modułu banera cookies (CMP) przed startem produkcji oraz przetestowanie pełnej polityki CSP w trybie wymuszającym.</li>
+    <li><strong>Ciągłe:</strong> regularne kopie zapasowe (jak w L07), aktualizacje PrestaShop 9 i modułów oraz okresowe skany OWASP ZAP.</li>
+  </ul>
+
+  <h2>6. Zgodność: RODO, licencje, dostępność</h2>
+  <ul>
+    <li><strong>RODO:</strong> w stopce sklepu znajdują się linki do <em>Polityki prywatności</em> i <em>Regulaminu</em>; w sklepie obecny jest moduł <code>psgdpr</code> do eksportu i usuwania danych klientów. Do podpisania przed produkcją: umowy powierzenia z hostingiem, operatorem płatności, firmą kurierską i dostawcą SMTP.</li>
+    <li><strong>Licencje:</strong> PrestaShop 9 (OSL 3.0), fonty systemowe i z domyślnego motywu (OFL), zdjęcia demonstracyjne / własne z prawem do użytku komercyjnego.</li>
+    <li><strong>Dostępność:</strong> podstawowa struktura semantyczna motywu; w przyszłości warto sprawdzić kontrast przycisków oraz etykiety pól formularzy (WCAG 2.1 AA).</li>
+  </ul>
+
+  <h2>Załączniki: wyniki skanów, zrzuty nagłówków</h2>
+  <p>Pliki dowodowe znajdują się w repozytorium w katalogach <code>raport-l08/</code> oraz <code>screenshoots mp3/</code>.</p>
+  <div class="attach">
+    <p><strong>Nagłówki bezpieczeństwa po wdrożeniu (G2):</strong></p>
+    <img src="../screenshoots mp3/L08-G2-naglowki-po.png" alt="Nagłówki bezpieczeństwa po zmianie">
+  </div>
+  <div class="attach">
+    <p><strong>Wynik pasywnego skanu OWASP ZAP (G1):</strong></p>
+    <img src="../screenshoots mp3/L08-G1-skan-sklepu.png" alt="Wynik skanu OWASP ZAP">
+  </div>
+  <div class="attach">
+    <p><strong>Test A01 – przekierowanie klienta testowego do logowania (G3):</strong></p>
+    <img src="../screenshoots mp3/L08-G3-test-z-kontatest-do-admina.png" alt="Blokada dostępu do panelu admina">
+  </div>
+  <div class="attach">
+    <p><strong>Test XSS w wyszukiwarce (G3):</strong></p>
+    <img src="../screenshoots mp3/L08-G3-script-alert.png" alt="Test XSS w wyszukiwarce">
+  </div>
+</article>
+
+</body>
+</html>
