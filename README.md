@@ -10,6 +10,56 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 
 # L08 audyt OWASP, prawo
 
+### G3. Przegląd OWASP Top 10 i RODO
+
+Sprawdziłem ręcznie najważniejsze rzeczy z listy kontrolnej w swoim sklepie PrestaShop 9 (opierając się też na tym, co zrobiłem w L07 oraz wynikach z G1 i G2).
+
+#### 1. Checklista OWASP Top 10
+| Co sprawdzałem | Jak testowałem | Wynik |
+| :--- | :--- | :--- |
+| **A01 – Broken Access Control** | Założyłem testowe konto klienta (Testowe Testowy) i spróbowałem wejść na bezpośredni link do panelu admina (/admin857moskbgtrzive5jet/). | Sklep nie wpuścił do panelu i od razu przekierował na stronę logowania. |
+| **Injection i XSS** | Wpisałem w wyszukiwarkę sklepu `<script>alert(1)</script>`. | Nie wyskoczył żaden alert, sklep potraktował to jak zwykły tekst i pokazał wyniki. |
+| **Security Misconfiguration** | Debug, folder /install, listowanie katalogów, nagłówki HTTP. | (zrobione w L07 i G2) – debug wyłączony, /install usunięty, listowanie zablokowane, nagłówki bezpieczeństwa dodane. Do zrobienia - ukrycie wersji Apache/2.4.71. |
+| **Podatne komponenty** | Wynik pasywnego skanu ZAP z zadania G1. | Do obserwacji – PASS: 53, WARN-NEW: 15, FAIL-NEW: 0 (głównie ostrzeżenia typu brak tokenów Anti-CSRF 10202, brak SRI 90003 i COEP 90004, część na 404). |
+
+#### 2. RODO w sklepie
+- **Polityka prywatności i regulamin:** **OK** – linki są widoczne na dole w stopce sklepu.
+- **Baner cookies:** **Do wdrożenia** – PrestaShop 9 nie ma takiego banera od razu po instalacji, trzeba by dołożyć osobny moduł (na razie w środowisku testowym i tak nie ma zewnętrznych trackerów reklamowych).
+- **Eksport i usuwanie danych:** **OK** – w katalogu modules jest moduł psgdpr (sprawdzone przez docker compose exec shop ls modules | grep -i gdpr).
+- **Dostawcy do umów powierzenia**
+  - hosting / serwer (teraz Docker w Codespaces)
+  - operator płatności (np. PayU / Przelewy24 / Stripe)
+  - firma kurierska (np. InPost / DPD)
+  - poczta e-mail (SMTP do wysyłania powiadomień)
+
+#### 3. Szkic rejestru czynności przetwarzania
+| Czynność | Po co | Jakie dane | Kto ma dostęp | Jak długo trzymamy |
+| :--- | :--- | :--- | :--- | :--- |
+| **Zamówienie** | Sprzedaż, wysyłka, reklamacje | Imię, nazwisko, adres, e-mail, telefon, historia zakupów | Kurier, operator płatności, księgowość | 5 lat (faktury) / do przedawnienia roszczeń |
+| **Konto klienta** | Szybsze zakupy i podgląd zamówień | Imię, nazwisko, e-mail, zahaszowane hasło, adresy | Hosting | Do usunięcia konta przez klienta |
+| **Formularz kontaktowy** | Odpowiedź na wiadomość | Imię, e-mail, treść wiadomości | Hosting, dostawca poczty | Do 12 miesięcy od zakończenia sprawy |
+
+#### 4. Licencje
+- **Silnik:** PrestaShop 9 (OSL 3.0).
+- **Zdjęcia:** przykładowe z dema PrestaShop / własne lub darmowe z licencją komercyjną.
+- **Fonty:** systemowe i domyślne z motywu (OFL).
+
+#### Pliki i dowody
+- screenshoots mp3/L08-G3-konto testowe.jpeg
+- screenshoots mp3/L08-G3-test-z-kontatest-do-admina.png
+- screenshoots mp3/L08-G3-script-alert.png
+- screenshoots mp3/L08-G3-gdpr-modul.png
+
+#### Użycie AI
+- Pomoc w opisaniu wyników testów do README.
+- Pomoc przy stworzeniu szkicu tabeli
+
+
+
+
+
+
+
 ### G2. Nagłówki bezpieczeństwa i HTTPS
 
 Sprawdziłem nagłówki HTTP zwracane przez sklep. Przed zmianą brakowało nagłówków bezpieczeństwa, a serwer ujawniał swoją wersję Apache/2.4.71 (Debian). Moduł mod_headers w kontenerze shop był już włączony.
