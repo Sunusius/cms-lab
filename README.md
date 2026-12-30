@@ -10,6 +10,18 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 
 # L08 audyt OWASP, prawo
 
+
+### G4. Szkielet raportu z audytu
+
+Przygotowałem raport z audytu bezpieczeństwa sklepu **PrestaShop 9** na podstawie szablonu
+
+#### Pliki
+- raport-l08/raport-audytu.html
+- raport-l08/Raport z audytu bezpieczeństwa sklepu PrestaShop 9.pdf
+
+
+
+
 ### G3. Przegląd OWASP Top 10 i RODO
 
 Sprawdziłem ręcznie najważniejsze rzeczy z listy kontrolnej w swoim sklepie PrestaShop 9 (opierając się też na tym, co zrobiłem w L07 oraz wynikach z G1 i G2).
