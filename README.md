@@ -8,6 +8,32 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+## B1. Kopia 3-2-1 i test odtworzenia
+
+Zrobiłem kopię zapasową sklepu PrestaShop 9 (baza danych + najważniejsze pliki) zgodnie z regułą 3-2-1, a potem przetestowałem jej odtworzenie, żeby sprawdzić, czy faktycznie działa i ile to zajmuje.
+
+### Plan kopii 3-2-1
+
+| Co | Jak często | Gdzie (3 kopie / 2 nośniki / 1 offsite) | Retencja | Kto odpowiada |
+| :--- | :--- | :--- | :--- | :--- |
+| **Baza danych** (zrzut SQL ps_*) | Raz dziennie i przed większymi zmianami | 1. Codespaces (backup/)<br>2. Dysk lokalny (pobrany plik)<br>3. Prywatna chmura (offsite) | 7 dni lokalnie, 30 dni w chmurze | Administrator sklepu |
+| **Pliki sklepu** (parameters.php, img, upload, themes, modules, .htaccess) | Raz w tygodniu i przed aktualizacjami | 1. Codespaces (backup/)<br>2. Dysk lokalny (pobrany plik)<br>3. Prywatna chmura (offsite) | 4 tygodnie lokalnie, 3 miesiące w chmurze | Administrator sklepu |
+
+### Wykonanie kopii i test odtworzenia
+- **Zrobione pliki:**
+  - backup/db-20261230-1104.sql (1.2 MB — sprawdzone grepem, że to tabele ps_* PrestaShopu)
+  - backup/ps-files-20261230-1104.tar.gz (52 MB)
+- **Jak testowałem:** żeby nie zepsuć działającego sklepu, odtworzyłem bazę do nowej, pustej bazy prestashop_restore_test w kontenerze db (zaimportowały się 294 tabele + nagłówek, razem 295 linii z SHOW TABLES). Archiwum z plikami rozpakowałem do pustego katalogu /tmp/ps_restore_test — wszystkie foldery (app, img, modules, themes, upload) i .htaccess były na miejscu. Po teście bazę testową i folder tymczasowy usunąłem.
+- **RTO (czas odtworzenia):** **105 s** (przy ręcznym wklejaniu poleceń w terminalu).
+- **RPO (ile danych można stracić):** maks. 24 h dla bazy (przy codziennej kopii) i 7 dni dla plików, a przy kopii robionej tuż przed zmianą 0.
+
+#### Dowody
+- screenshoots mp3/L07-B1-Kopia-zapasowa.png
+- screenshoots mp3/L07-B1-test odtworzenia i pomiar.png
+
+##### Użycie Ai
+- Pomoc w przygotowaniu bezpiecznego testu z pomiarem RTO oraz sformatowanie tabeli pod plan 3-2-1 w README.
+
 ## L07 G4
 - `screenshoots mp3/L07-G4-blokada-dostepu.png`
 - `screenshoots mp3/L07-G4-blokada-httaccess.png`
