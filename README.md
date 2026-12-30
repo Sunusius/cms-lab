@@ -8,6 +8,32 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
 
+# L08 audyt OWASP, prawo
+## L08 G1 Skan własnego sklepu.
+- Przeskanowałem swój sklep Prestashop w Codespaces za pomocą OWASP ZAP baseline w dockerze.
+- **Podsumowanie wyniku:**
+  - PASS: 53
+  - WARN-NEW: 15
+  - FAIL-NEW: 0
+
+**Przykładowe ostrzeżenia do analizy w raporcie (G4):**
+  - Brak tokenów Anti-CSRF 10202
+  - Brak atrybutu Subresource Integrity 90003
+  - Brak nagłówka Cross-Origin-Embedder-Policy 90004
+  - Identyfikacja odpowiedzi zarządzania sesją 10112
+  - Wykrycie nowoczesnej aplikacji webowej 10109
+
+  #### Pliki i dowody
+- `raport-l08/zap-wynik.txt`
+- `raport-l08/zap-raport.html`
+- `screenshoots mp3/L08-G1-skan-sklepu.png`
+
+### Uzycie AI
+- Pomoc przy poleceniach w terminalu dla OWASP ZAP baseline
+- Podsumowanie wyników i wyjaśnienie.
+
+
+
 ## B1. Kopia 3-2-1 i test odtworzenia
 
 Zrobiłem kopię zapasową sklepu PrestaShop 9 (baza danych + najważniejsze pliki) zgodnie z regułą 3-2-1, a potem przetestowałem jej odtworzenie, żeby sprawdzić, czy faktycznie działa i ile to zajmuje.
