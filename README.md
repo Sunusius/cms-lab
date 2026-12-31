@@ -7,8 +7,33 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 - **Login:** demo@ziarnoikawa.pl
 - **Hasło:** kawa1234
 - **Baza danych:** prestashop (użytkownik: ps / ps123456, root: root1234)
+- **Projekt MP3:** znajduje się w branch `mp3`
 
 # L08 audyt OWASP, prawo
+
+## B3. Publikacja na HTTPS i securityheaders.com
+
+Udostępniłem tymczasowo port 8080 w GitHub Codespaces jako Public, sprawdziłem certyfikat TLS oraz wykonałem skan nagłówków na securityheaders.com, a następnie przywróciłem widoczność portu na Private.
+
+#### Certyfikat TLS
+- Wystawiony dla: app.github.dev (Microsoft Corporation)
+- Wystawiony przez: DigiCert Global G2 TLS RSA SHA256 2020 CA1 (DigiCert Inc)
+- Okres ważności: 11 grudnia 2026 – 22 marca 2027
+
+#### Wynik skanu securityheaders.com
+- Adres: https://congenial-zebra-q7jjrprgwj5rf466x-8080.app.github.dev/
+- Data skanu: 31 Dec 2026 13:43:16 UTC
+- Ocena: D
+- Obecny nagłówek: X-Content-Type-Options
+- Brakujące nagłówki: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, Referrer-Policy, Permissions-Policy
+
+Uwagagi: w odpowiedzi Raw Headers widnieje server: Kestrel oraz cookies Tunnels.Relay.WebForwarding.Cookies. Skaner prawdopodobnie odebrał odpowiedź warstwy pośredniczącej tunelu GitHub Codespaces, a nie bezpośrednio nagłówki z pliku htaccess serwera Apache wewnątrz kontenera.
+
+#### Pliki
+- screenshoots mp3/L08-B3-certyfikat.png
+- screenshoots mp3/L08-B3-securityheaders.png
+##### Użycie AI
+- Zredagowanie mojego raportu w Readme.
 
 ### B2. Od CSP Report-Only do egzekwowania
 
@@ -64,7 +89,7 @@ Sprawdziłem ręcznie najważniejsze rzeczy z listy kontrolnej w swoim sklepie P
 | Co sprawdzałem | Jak testowałem | Wynik |
 | :--- | :--- | :--- |
 | **A01 – Broken Access Control** | Założyłem testowe konto klienta (Testowe Testowy) i spróbowałem wejść na bezpośredni link do panelu admina (/admin857moskbgtrzive5jet/). | Sklep nie wpuścił do panelu i od razu przekierował na stronę logowania. |
-| **Injection i XSS** | Wpisałem w wyszukiwarkę sklepu `<script>alert(1)</script>`. | Nie wyskoczył żaden alert, sklep potraktował to jak zwykły tekst i pokazał wyniki. |
+| **Injection i XSS** | Wpisałem w wyszukiwarkę sklepu <script>alert(1)</script>. | Nie wyskoczył żaden alert, sklep potraktował to jak zwykły tekst i pokazał wyniki. |
 | **Security Misconfiguration** | Debug, folder /install, listowanie katalogów, nagłówki HTTP. | (zrobione w L07 i G2) – debug wyłączony, /install usunięty, listowanie zablokowane, nagłówki bezpieczeństwa dodane. Do zrobienia - ukrycie wersji Apache/2.4.71. |
 | **Podatne komponenty** | Wynik pasywnego skanu ZAP z zadania G1. | Do obserwacji – PASS: 53, WARN-NEW: 15, FAIL-NEW: 0 (głównie ostrzeżenia typu brak tokenów Anti-CSRF 10202, brak SRI 90003 i COEP 90004, część na 404). |
 
