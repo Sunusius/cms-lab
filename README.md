@@ -10,6 +10,23 @@ Sklep internetowy oparty na PrestaShop 9 w środowisku Docker / GitHub Codespace
 
 # L08 audyt OWASP, prawo
 
+### B2. Od CSP Report-Only do egzekwowania
+
+Zebrałem naruszenia z konsoli przeglądarki. Podczas przeklikania 4 widoków: strony głównej, kategorii, strony produktu oraz checkoutu - koszyka.
+
+#### Zebrane naruszenia
+- script-src unsafe-eval, wbudowane skrypty PrestaShop 9 bottom-*.js, jQuery Migrate 3.5.2 zgłaszały naruszenie dyrektywy script-src self unsafe-inline z powodu braku unsafe-eval.
+- connect-src (fallback default-src self) moduł blockreassurance próbował łączyć się z błędnymi adresami https (brak nazwy domeny w URL, dodatkowo błąd ERR_NAME_NOT_RESOLVED.
+
+#### Wprowadzona zmiana
+W pliku /var/www/html/.htaccess linia 145, dyrektywa Header always set usunąłem ogólne https: z img-src i przełączyłem nagłówek z Content-Security-Policy-Report-Only na Content-Security-Policy
+
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'
+#### Czego nie udało się usunąć i dlaczego
+- unsafe-inline w script-src i style-src jest wymagane przez domyślne szablony i moduły PrestaShop 9. Usunięcie tej dyrektywy bez przebudowy szablonu zepsułoby działanie sklepu.
+- unsafe-eval celowo nie zostało dodane, aby nie osłabiać ochrony przed atakami XSS.
+
+
 ### B1. Test kontroli dostępu (A01) na dwóch kontach
 
 Przeprowadziłem test IDOR oraz dostępu do zasobów chronionych na dwóch kontach klientów w PrestaShop 9:
